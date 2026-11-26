@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide MAGI-2</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide MAGI-2 · m_wrld_d">
+<meta property="og:description" content="Mes 3 prompts de test, le comparatif avec Seedance 2.5, les réglages Higgsfield et un constructeur de prompt.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/magi-2/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/magi-2/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/magi-2/thumb.png">
+<meta name="description" content="Le guide complet MAGI-2 : mes 3 prompts de test, le comparatif avec Seedance 2.5, les réglages Higgsfield et un constructeur de prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guide d'AI filmmaker, net, calme, concret, tutoiement
+   IDEA: la fiche technique d'un labo vidéo posée sur la planche à points de ses miniatures
+   PICTURE: le Reel en tête, puis des comparateurs à volet MAGI-2 / Seedance sur ses vrais tests
+   COLOUR and TYPE: blanc à points, encre #111114, violet #6D28D9, halo lavande ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono
+   LAYOUT: colonne de lecture 760px, widgets élargis à 1080px, CTA Skool + WhatsApp en cartes doubles répétées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+</style></head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · MAGI-2 × Higgsfield</div>
+  <h1><span class="serif s1">Le guide</span><span class="mg">MAGI-2</span><span class="blk s3">Prompts · réglages · comparatif</span></h1>
+  <p class="lead">Le nouveau modèle vidéo de Sand.ai est dispo sur Higgsfield : <b>1080p natif, de 4 à 30 s, son natif</b>, et <b>6,4 fois moins cher que Seedance 2.5</b> en 1080p. Voici mes 3 prompts de test, le comparatif image par image, mes réglages et un constructeur pour écrire les tiens.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="url(#bg1)"/></svg><img src="media/perso/15_hero_power.webp" alt="Le personnage de m_wrld_d, pose avec les lunettes"></div>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s"></i></div>
+  <div class="reel"><video id="reel" src="media/magi2_reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sommaire"><a href="#essentiel">L'essentiel</a><a href="#prix">Le prix</a><a href="#tests">Mes 3 tests</a><a href="#structure">La structure</a><a href="#constructeur">Constructeur</a><a href="#reglages">Réglages</a><a href="#choisir">MAGI-2 ou Seedance</a><a href="#regles">Les 5 règles</a></nav>
+
+<div class="intro"><div class="r">
+ <div class="get">
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Mes 3 prompts de test complets, prêts à copier</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Le comparatif MAGI-2 / Seedance 2.5 sur les mêmes prompts</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Les réglages Higgsfield et le vrai prix en crédits</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Un constructeur pour écrire tes propres prompts MAGI-2</div>
+ </div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. Je teste les nouveaux modèles vidéo IA et je partage ce qui marche vraiment : mes prompts, mes réglages, mes résultats.</div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/07_cadeau.webp" alt="" loading="lazy"></div></div>
+
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Ce guide fait partie des ressources que je partage avec la communauté.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/02_diplome_skool.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/04_smartphone_bulles.webp" alt="" loading="lazy"></a>
+</div>
+
+<section id="essentiel"><div class="r">
+ <div class="mono">01 · L'essentiel</div>
+ <h2 class="serif">MAGI-2 en 30 secondes<span class="blk">Ce que le modèle sait faire</span></h2>
+ <p>MAGI-2 vient de Sand.ai, un labo vidéo basé à Pékin. Sur Higgsfield, il génère image et son en une seule passe, à partir d'un texte, d'une première image (et d'une dernière), ou de références images, vidéos et audios.</p>
+</div>
+ <div class="specs">
+  <div class="card sp"><div class="big">1080p</div><p>Natif, et c'est la seule résolution proposée.</p></div>
+  <div class="card sp"><div class="big">4 → 30 s</div><p>Par génération, à la seconde près.</p></div>
+  <div class="card sp"><div class="big">20 réf.</div><p>10 images, 5 vidéos et 5 audios (de 2 à 30 s chacun, 30 s au total).</p></div>
+  <div class="card sp"><div class="big">Son natif</div><p>Activé par défaut : bruitages, ambiance et voix générés avec l'image.</p></div>
+  <div class="card sp"><div class="big">6 formats</div><p>21:9, 16:9, 4:3, 1:1, 3:4 et 9:16 pour les Reels.</p></div>
+  <div class="card sp"><div class="big">1re + der.</div><p>Tu peux fixer la première image, et la dernière avec elle.</p></div>
+ </div>
+ <p class="note r">La version de recherche, MAGI-2 Preview (août 2026), est open source sous licence Apache 2.0 : 114 milliards de paramètres, dont 6 milliards activés à chaque étape. C'est ce qui explique un prix aussi bas.</p>
+</section>
+
+<section id="prix"><div class="shd"><div class="r">
+ <div class="mono">02 · Le prix</div>
+ <h2 class="serif">6,4 fois moins cher<span class="blk">Calcule ce que tu économises</span></h2>
+ <p>Sur Higgsfield, MAGI-2 coûte 2,5 crédits par seconde en 1080p. Seedance 2.5 en 1080p, c'est 160 crédits pour 10 secondes. Bouge les curseurs pour voir ce que ça change sur ton rythme de publication.</p>
+</div><div class="ill pop" style="--c1:#fde047;--c2:#f59e0b"><img src="media/perso/06_machoire_choc.webp" alt="" loading="lazy"></div></div>
+ <div class="card calc">
+  <div class="ctl">
+   <div><label for="cd">Durée d'une vidéo <output id="cdv">10 s</output></label><input type="range" id="cd" min="4" max="30" value="10"></div>
+   <div><label for="cn">Vidéos générées par semaine <output id="cnv">4</output></label><input type="range" id="cn" min="1" max="30" value="4"></div>
+  </div>
+  <div class="res">
+   <div><div class="mono">MAGI-2 · 1080p</div><div class="n" id="cm">25</div><div class="u">crédits la vidéo · <b id="cmm">400</b> crédits sur 4 semaines</div><div class="bar"><i id="bm" style="width:15.6%"></i></div></div>
+   <div class="sd"><div class="mono">Seedance 2.5 · 1080p</div><div class="n" id="cs">160</div><div class="u">crédits la vidéo · <b id="csm">2 560</b> crédits sur 4 semaines</div><div class="bar"><i style="width:100%;background:var(--mute)"></i></div></div>
+  </div>
+  <p class="save">Sur 4 semaines, tu gardes <b id="csave">2 160 crédits</b> en passant sur MAGI-2.</p>
+ </div>
+ <p class="note r">Tarifs Higgsfield relevés le 26 novembre 2026. Seedance 2.5 descend en 720p ou 480p pour moins cher, mais tu perds alors la définition que MAGI-2 te donne en natif.</p>
+</section>
+
+<section id="tests"><div class="shd"><div class="r">
+ <div class="mono">03 · Mes 3 tests</div>
+ <h2 class="serif">Même prompt, deux modèles<span class="blk">Fais glisser le volet pour comparer</span></h2>
+ <p>J'ai lancé exactement le même prompt sur les deux modèles, avec mes planches personnages en références. MAGI-2 est en 1080p, Seedance 2.5 en 720p. Fais glisser la poignée sur la vidéo, ou passe d'un modèle à l'autre avec les boutons.</p>
+</div><div class="ill pop" style="--c1:#c4b5fd;--c2:#8b5cf6"><img src="media/perso/09_loupe.webp" alt="" loading="lazy"></div></div>
+
+ <div class="test" id="t1">
+  <div class="thd"><span class="mono">Test 1</span><h3 class="serif" style="font-size:30px;margin:0">Action de nuit</h3><span class="mono">10 s · 5 plans · live-action</span></div>
+  <div class="card cmp">
+   <div class="stage">
+    <video class="vb" src="media/t1_seed.mp4" poster="media/t1_poster.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/t1_magi.mp4" poster="media/t1_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>MAGI-2 · 1080p</span><span class="lb r">Seedance 2.5 · 720p</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet de comparaison entre MAGI-2 et Seedance 2.5">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">MAGI-2</button><button data-m="b" aria-pressed="false">Seedance</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div>
+  <div class="r"><ul class="obs"><li>Les deux modèles enchaînent les 5 plans dans l&#x27;ordre : l&#x27;agent à l&#x27;abri derrière la berline, l&#x27;alien qui tire des quatre bras, la roulade, le tir violet, l&#x27;alien sonné.</li><li>Seedance rend plus visibles les tirs ambrés qui traversent l&#x27;image, et pousse le rayon violet en gros plan.</li><li>Les deux finissent sur l&#x27;alien sonné, ses quatre pistolets au sol, comme écrit dans le prompt.</li></ul></div>
+  <div class="card pr r">
+   <div class="oh" style="margin:0"><div><b>Le prompt, identique sur les deux modèles</b><div class="cost">Références : @image1 l&#x27;agent, @image2 l&#x27;alien, @image3 la rue. Remplace-les par tes propres planches.</div></div><button class="btn vi" id="t1-copy">Copier le prompt</button></div>
+   <div class="chips" id="t1-chips"></div>
+   <details><summary><span>Voir le prompt complet</span><span class="nchar" id="t1-n"></span></summary><pre id="t1-pre"></pre></details>
+   <p class="cost" style="margin:10px 0 0">Sur MAGI-2, ces 10 s en 1080p m&#x27;ont coûté 25 crédits. En 1080p sur Seedance 2.5, c&#x27;est 160.</p>
+  </div>
+ </div>
+ <div class="test" id="t2">
+  <div class="thd"><span class="mono">Test 2</span><h3 class="serif" style="font-size:30px;margin:0">Cartoon</h3><span class="mono">10 s · 6 plans · 3D façon Tex Avery</span></div>
+  <div class="card cmp">
+   <div class="stage">
+    <video class="vb" src="media/t2_seed.mp4" poster="media/t2_poster.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/t2_magi.mp4" poster="media/t2_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>MAGI-2 · 1080p</span><span class="lb r">Seedance 2.5 · 720p</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet de comparaison entre MAGI-2 et Seedance 2.5">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">MAGI-2</button><button data-m="b" aria-pressed="false">Seedance</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div>
+  <div class="r"><ul class="obs"><li>Dès le premier plan, MAGI-2 fait tourner les jambes de l&#x27;agent en roue, comme demandé dans le prompt ; Seedance le fait courir normalement.</li><li>Les deux tiennent la ruelle au coucher de soleil, le saut vers la corde à linge et la descente du tuyau filmée du dessus.</li><li>Regarde la voiture de police : c&#x27;est le seul élément sans référence, décrit uniquement dans le prompt.</li></ul></div>
+  <div class="card pr r">
+   <div class="oh" style="margin:0"><div><b>Le prompt, identique sur les deux modèles</b><div class="cost">Références : @image1 l&#x27;agent, @image2 et @image3 les deux policiers, @image4 la ruelle. Remplace-les par tes propres planches.</div></div><button class="btn vi" id="t2-copy">Copier le prompt</button></div>
+   <div class="chips" id="t2-chips"></div>
+   <details><summary><span>Voir le prompt complet</span><span class="nchar" id="t2-n"></span></summary><pre id="t2-pre"></pre></details>
+   <p class="cost" style="margin:10px 0 0">Sur MAGI-2, ces 10 s en 1080p m&#x27;ont coûté 25 crédits. En 1080p sur Seedance 2.5, c&#x27;est 160.</p>
+  </div>
+ </div>
+ <div class="test" id="t3">
+  <div class="thd"><span class="mono">Test 3</span><h3 class="serif" style="font-size:30px;margin:0">Bataille</h3><span class="mono">12 s · 8 plans · live-action</span></div>
+  <div class="card cmp">
+   <div class="stage">
+    <video class="vb" src="media/t3_seed.mp4" poster="media/t3_poster.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/t3_magi.mp4" poster="media/t3_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>MAGI-2 · 1080p</span><span class="lb r">Seedance 2.5 · 720p</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet de comparaison entre MAGI-2 et Seedance 2.5">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">MAGI-2</button><button data-m="b" aria-pressed="false">Seedance</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div>
+  <div class="r"><ul class="obs"><li>Les deux modèles tiennent les 8 plans dans l&#x27;ordre, de la charge jusqu&#x27;à la couronne remise sur la tête.</li><li>MAGI-2 ouvre sur le cheval qui passe flou au premier plan, comme écrit ; Seedance ouvre directement sur le champ de bataille.</li><li>Les deux réussissent l&#x27;insert de la couronne dans la boue et la plongée verticale sur l&#x27;impact.</li></ul></div>
+  <div class="card pr r">
+   <div class="oh" style="margin:0"><div><b>Le prompt, identique sur les deux modèles</b><div class="cost">Références : @image1 le roi, @image2 le champ de bataille. Remplace-les par tes propres planches.</div></div><button class="btn vi" id="t3-copy">Copier le prompt</button></div>
+   <div class="chips" id="t3-chips"></div>
+   <details><summary><span>Voir le prompt complet</span><span class="nchar" id="t3-n"></span></summary><pre id="t3-pre"></pre></details>
+   <p class="cost" style="margin:10px 0 0">Sur MAGI-2, ces 12 s en 1080p m&#x27;ont coûté 30 crédits. En 1080p sur Seedance 2.5, c&#x27;est 192.</p>
+  </div>
+ </div>
+</section>
+
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Tu veux apprendre à réaliser des plans comme ça, de A à Z ?</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/12_clap.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/05_megaphone.webp" alt="" loading="lazy"></a>
+</div>
+
+<section id="structure"><div class="shd"><div class="r">
+ <div class="mono">04 · La structure</div>
+ <h2 class="serif">Comment j'écris un prompt<span class="blk">Les blocs, dans l'ordre</span></h2>
+ <p>Mes trois prompts suivent la même ossature. Chaque bloc répond à une question que le modèle se pose ; si tu en sautes un, il devine, et c'est là que le rendu dérape.</p>
+</div><div class="ill pop" style="--c1:#a5f3fc;--c2:#22d3ee"><img src="media/perso/03_prof_baguette.webp" alt="" loading="lazy"></div></div>
+ <div class="anat r">
+  <div class="card"><code>SCENE CONTEXT</code><p>Le lieu, le moment, le genre, le rendu (live-action ou 3D cartoon) et la durée totale. Deux ou trois phrases.</p></div>
+  <div class="card"><code>ACTIVE REFERENCES</code><p>Le rôle de chaque @image : qui est le perso, comment il bouge, et ce qu'il ne faut pas reprendre (le fond gris de la planche). Le décor est un repère, jamais un cadrage à copier.</p></div>
+  <div class="card"><code>LOCATION MAP</code><p>Qui est où, à combien de mètres, et la ligne d'action : un perso toujours à gauche de l'écran, l'autre à droite. La caméra ne la traverse jamais.</p></div>
+  <div class="card"><code>FORMAT MODE</code><p>Le nombre de plans et le type de coupe : coupes franches seulement, sur les impacts, et l'action ne repart jamais à zéro.</p></div>
+  <div class="card"><code>SHOT 1 … SHOT N</code><p>Pour chaque plan, horodaté : le premier frame, la caméra, l'optique (84°, 47°, 29°, 18°) et l'action. Le premier frame évite les plans vides.</p></div>
+  <div class="card"><code>PHYSICS</code><p>Le poids des corps, des armes, de la boue ou des tissus. C'est ce qui rend un coup crédible.</p></div>
+  <div class="card"><code>LIGHTING</code><p>La lumière prise sur l'image de décor, toujours en contre-jour ou de côté, jamais de lumière plate de face.</p></div>
+  <div class="card"><code>AUDIO</code><p>La liste des sons diégétiques, dans l'ordre où ils arrivent. Pas de musique : je la mets au montage.</p></div>
+  <div class="card"><code>POSITIVE CONSTRAINTS</code><p>Les garde-fous : personne ne regarde l'objectif, jamais de plan centré de face, la caméra bouge à chaque plan, pas de texte à l'écran.</p></div>
+ </div>
+</section>
+
+<section id="constructeur"><div class="shd"><div class="r">
+ <div class="mono">05 · Constructeur</div>
+ <h2 class="serif">Écris ton prompt MAGI-2<span class="blk">La structure se remplit toute seule</span></h2>
+ <p>Choisis le rendu, la durée et le nombre de plans : les horodatages, les angles de caméra et les optiques se calculent tout seuls. Il te reste à décrire la scène et l'action de chaque plan, en anglais comme dans mes prompts.</p>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#ec4899"><img src="media/perso/11_laptop_bobines.webp" alt="" loading="lazy"></div></div>
+ <div class="card bld">
+  <div>
+   <div class="f"><label for="bScene">La scène en une ou deux phrases</label><textarea id="bScene">A rooftop at night above a neon city. A courier on a hoverboard escapes a police drone between the antennas.</textarea></div>
+   <div class="f"><label for="bLook">Rendu</label><select id="bLook"><option value="live">Live-action photoréaliste</option><option value="toon">Animation 3D cartoon (Tex Avery)</option><option value="grain">Film d'époque en 35 mm</option></select></div>
+   <div class="f"><label for="bDur">Durée <output id="bDurV">10 s · 25 crédits</output></label><input type="range" id="bDur" min="4" max="30" value="10"></div>
+   <div class="f"><label for="bShots">Nombre de plans <output id="bShotsV">4</output></label><input type="range" id="bShots" min="1" max="8" value="4"></div>
+   <div class="f"><span class="lab">Références</span><label class="tg"><input type="checkbox" id="bChar" checked> J'ai une planche personnage (@image1)</label><label class="tg"><input type="checkbox" id="bLoc" checked> J'ai une image de décor</label></div>
+   <div class="f"><label for="bLight">Lumière</label><select id="bLight"><option value="night">Nuit mouillée, néons</option><option value="sunset">Coucher de soleil chaud</option><option value="dawn">Aube froide et fumée</option><option value="soft">Intérieur, lumière douce</option></select></div>
+   <div class="f"><label for="bSound">Son</label><select id="bSound"><option value="d">Bruitages seulement</option><option value="v">Bruitages + une réplique</option></select></div>
+  </div>
+  <div class="out"><div class="oh"><span class="mono" id="bCount"></span><button class="btn vi" id="bCopy">Copier le prompt</button></div><pre id="bOut"></pre></div>
+ </div>
+</section>
+
+<section id="reglages"><div class="shd"><div class="r">
+ <div class="mono">06 · Réglages</div>
+ <h2 class="serif">Mes réglages sur Higgsfield<span class="blk">Ce que je touche, ce que je laisse</span></h2>
+</div><div class="ill peek pop"><img src="media/perso/08_coucou_bord.webp" alt="" loading="lazy"></div></div>
+ <div class="card set r"><table class="stack">
+  <thead><tr><th>Réglage</th><th>Ma valeur</th><th>Pourquoi</th></tr></thead>
+  <tbody>
+   <tr><td>Modèle</td><td>MAGI-2</td><td>Dans la liste des modèles vidéo de Higgsfield.</td></tr>
+   <tr><td>Résolution</td><td>1080p</td><td>C'est la seule disponible, et c'est déjà du natif.</td></tr>
+   <tr><td>Durée</td><td>Celle du prompt</td><td>La même que « Total duration » dans ton prompt, pour que les horodatages tombent juste.</td></tr>
+   <tr><td>Format</td><td>9:16 ou 16:9</td><td>9:16 pour un Reel, 16:9 pour un plan de film à recadrer au montage.</td></tr>
+   <tr><td>Son</td><td>Activé</td><td>Tu récupères les bruitages synchronisés ; la musique se met au montage.</td></tr>
+   <tr><td>Enhance prompt</td><td>Désactivé</td><td>Sinon le modèle réécrit ton prompt, et ta structure part avec.</td></tr>
+   <tr><td>Références</td><td>Planche + décor</td><td>En images de référence. Attention : la première image ne se combine pas avec des références.</td></tr>
+   <tr><td>Seed</td><td>Notée</td><td>Garde la seed d'un bon résultat pour le relancer en ne changeant qu'un détail.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="choisir"><div class="r">
+ <div class="mono">07 · MAGI-2 ou Seedance</div>
+ <h2 class="serif">Lequel pour ton projet ?<span class="blk">Coche ce dont tu as besoin</span></h2>
+</div>
+ <div class="card ch">
+  <div class="needs" id="needs">
+   <button data-n="hd" aria-pressed="true">Du 1080p au meilleur prix</button>
+   <button data-n="long" aria-pressed="false">Des plans jusqu'à 30 s avec le son</button>
+   <button data-n="4k" aria-pressed="false">Du 4K</button>
+   <button data-n="refs" aria-pressed="false">Plus de 10 images de référence</button>
+   <button data-n="edit" aria-pressed="false">Modifier ou prolonger une vidéo existante</button>
+   <button data-n="draft" aria-pressed="false">Un brouillon 480p avant la version finale</button>
+  </div>
+  <div class="verd" aria-live="polite"><div class="blk" id="vName">MAGI-2</div><p id="vWhy"></p></div>
+ </div>
+</section>
+
+<section id="regles"><div class="r">
+ <div class="mono">08 · Les 5 règles</div>
+ <h2 class="serif">Ce qui fait la différence<span class="blk">À garder en tête à chaque prompt</span></h2>
+ <ol class="rules">
+  <li class="card"><h3>Donne un rôle à chaque référence</h3><p>@image1 fixe l'identité du perso, @image2 le lieu comme repère, pas comme cadrage. Dis aussi ce qu'il ne faut pas reprendre, comme le fond gris de ta planche.</p></li>
+  <li class="card"><h3>Désigne tes persos par leur référence</h3><p>Jamais par un prénom : toujours @image1, @image2. Et ne redécris pas un perso qui vient d'une planche, cite-la.</p></li>
+  <li class="card"><h3>Pose la carte et la ligne d'action</h3><p>Qui est où, à quelle distance, qui est à gauche de l'écran. La caméra ne traverse jamais la ligne : tes raccords restent lisibles.</p></li>
+  <li class="card"><h3>Un plan = premier frame, caméra, optique, action</h3><p>Horodaté, avec des coupes franches sur les impacts. Des angles radicaux : au ras du sol, plongée verticale, macro, contre-plongée.</p></li>
+  <li class="card"><h3>Bannis ce qui fait « IA »</h3><p>Personne ne regarde l'objectif, jamais de plan centré de face, la caméra bouge à chaque plan, et seulement du son diégétique.</p></li>
+ </ol>
+ <div class="five card"><div class="mono" style="margin-bottom:10px">La méthode en cinq lignes</div><ol>
+  <li>Prépare ta planche personnage et une image de décor.</li>
+  <li>Écris ton prompt avec la structure, ou pars du constructeur.</li>
+  <li>Sur Higgsfield : MAGI-2, la durée du prompt, ton format, son activé, enhance désactivé.</li>
+  <li>Garde la seed des bons résultats et ne change qu'un détail à la fois.</li>
+  <li>Passe sur Seedance seulement pour le 4K, plus de 10 références ou l'édition de vidéo.</li>
+ </ol></div>
+ <div class="five card"><div class="mono" style="margin-bottom:4px">Ta checklist avant de lancer</div><div class="chk" id="chk">
+  <label><input type="checkbox"><span>Chaque @image a un rôle écrit</span></label>
+  <label><input type="checkbox"><span>La durée du prompt = la durée réglée</span></label>
+  <label><input type="checkbox"><span>Les horodatages des plans se suivent sans trou</span></label>
+  <label><input type="checkbox"><span>Une ligne d'action, jamais traversée</span></label>
+  <label><input type="checkbox"><span>Aucun regard caméra, aucun plan centré de face</span></label>
+  <label><input type="checkbox"><span>Enhance prompt désactivé</span></label>
+ </div></div>
+</div></section>
+
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Le guide t'a servi ? La suite se passe ici.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/10_double_pouce.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/01_pointe_vers_le_bas.webp" alt="" loading="lazy"></a>
+</div>
+
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Specs et tarifs relevés sur Higgsfield le 26 novembre 2026 · MAGI-2 Preview : <a href="https://huggingface.co/sand-ai/MAGI-2-preview" target="_blank" rel="noopener">huggingface.co/sand-ai/MAGI-2-preview</a></footer>
+</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const P={"t1": "SCENE CONTEXT\nNight, a wet downtown street just after the rain. A gunfight between a secret agent and a furious slug-like alien. Photoreal live-action sci-fi action comedy, real time, high-end anamorphic feature film look, fine film grain. Total duration: 10 seconds.\n\nACTIVE REFERENCES\n@image1: the secret agent. 100% matches @image1: same face, hair, mustache, sunglasses, suit, earpiece, gloves, badge and chrome sidearm. He holds the chrome sidearm in his right hand for the entire scene. He moves like an over-trained elite operative: explosive, precise, controlled, charismatic, zero wasted motion. Do not take the grey studio background from @image1.\n@image2: the alien. 100% matches @image2: same slug body, four arms, four ray guns, belt, skin, spots and face. Personality: petulant, furious, indignant, constantly grumbling. Do not take the grey studio background from @image2.\n@image3: location reference only. It defines the street, the black sedan parked at the left curb, the steaming manhole, the brick facades, the fire escapes, the neon diner sign, the streetlights and the wet asphalt. It is a geography and lighting guide, not a camera angle or a framing to reproduce.\n\nLOCATION MAP\nThe black sedan from @image3 is parked at the left curb, nose toward the near end of the street. @image1 shelters on the near side of the sedan, the car body between him and the alien. @image2 stands 12 meters farther down the street, in the middle of the road, right next to the steaming manhole. Line of action: in every shot @image1 is on screen-left and fires toward screen-right; @image2 is on screen-right and fires toward screen-left. The camera never crosses this line.\n\nFORMAT MODE\nCONTROLLED MULTI-SHOT SEQUENCE: 5 shots joined by HARD CUTS only. No dissolves, no fades, no transitions. Same characters, same street, same lighting, same wet surfaces in every shot. The action never resets after a cut.\n\nSHOT 1 — 0:00 to 0:02.5 — Agent under fire\nFirst frame: @image1 already crouched low, his back pressed against the front wheel of the black sedan, sidearm held upright beside his face, head turned toward screen-right. No empty frame.\nCamera: fast crash push-in at ground level, from 2 meters down to 60 cm from his face, low angle, 8° dutch tilt. His face sits in the left third of the frame. The camera is moving from frame one.\nOptics: 84° wide-angle character, camera physically close. Razor focus on his sunglasses and mustache. Sparks in the foreground fall into soft blur; the street behind him stays readable but soft.\nAction: amber blaster bolts slam into the sedan's hood and windshield right above his head: metal punched with glowing holes, safety glass bursting into granules, sparks raining on his shoulders. He does not flinch. One quick thumb movement checks the sidearm, calm breath, jaw tight.\n\nSHOT 2 — 0:02.5 to 0:04.5 — Alien firing like a maniac — HARD CUT\nFirst frame: @image2 already in the middle of the street beside the steaming manhole, all four arms firing.\nCamera: low on the right sidewalk, 8 meters from the alien, three-quarter view, slow push-in with a small camera jolt on every shot fired. @image2 sits in the right third of the frame, facing screen-left toward the sedan. Its eyes stay on the sedan; it never looks into the lens.\nOptics: 29° short telephoto, camera far from the subject. Razor focus on the alien's face and the four ray guns. The steam, the streetlights and the neon behind it compress into creamy bokeh. The blurred edge of a trash can occupies the lower-left foreground.\nAction: the four arms fire wildly in every direction, each ray gun recoiling, amber bolts streaking toward screen-left. Its body wobbles like jelly with every recoil, slime drips from its arms. It screams furious alien gibberish, mouth stretched wide, saliva strings flying. One wild bolt hits the neon sign, which sparks and dies. It stomps its puddle-foot in frustration, splashing slime.\n\nSHOT 3 — 0:04.5 to 0:06.5 — The roll — HARD CUT\nFirst frame: @image1 already launching out from behind the sedan.\nCamera: at asphalt level, 20 cm above the wet road, 1.5 meters from him, lateral tracking move toward screen-right at his exact speed.\nOptics: 84° wide-angle character. A puddle in the extreme foreground, soft; @image1 razor-sharp in the midground; the sedan and the street stay visible to the frame edges.\nAction: he dives forward toward screen-right into a fast shoulder roll across the wet asphalt while amber bolts hit the road behind him and kick up water. Water sprays from the roll, his jacket flares and follows his body. He comes out of the roll on one knee, perfectly balanced, sidearm already rising in a two-handed grip, aimed toward screen-right. Sunglasses stay on.\n\nSHOT 4 — 0:06.5 to 0:07.5 — The shot — HARD CUT\nFirst frame: @image1 on one knee, two-handed grip, aiming toward screen-right.\nCamera: extreme low-angle close-up, 50 cm below and beside the chrome barrel, 10° dutch tilt, tiny push-in. The barrel cuts through the lower-right of the frame, his face sits in the upper-left third.\nOptics: 84° wide-angle character, camera physically close. The chrome barrel looms large and soft in the foreground; razor focus on his sunglasses and mustache.\nAction: he fires once. A thick violet energy bolt bursts from the barrel with a heavy recoil jolt through his arms. The violet flash lights his face, his sunglasses and the wet ground. His expression stays ice-cold.\n\nSHOT 5 — 0:07.5 to 0:10 — Alien hit — HARD CUT\nFirst frame: @image2 beside the manhole, still firing, as the violet bolt enters the frame from screen-left.\nCamera: low, 10 meters from the alien, three-quarter view from the agent's side of the street, slow push-in.\nOptics: 29° short telephoto. Razor focus on @image2; the street and the steam behind it compress into soft bokeh.\nAction: the alien sees the bolt coming, eyes bulging, and tries to dodge by leaning its whole body sideways, far too slowly. The violet bolt hits it square in the middle of the body: violet impact flash, a burst of slime, a sizzling smoking scorch. The impact shoves it 2 meters backward, sliding on its puddle-foot; its four arms flail and all four ray guns fly out of its hands and clatter onto the asphalt. It ends slumped and swaying, eyes crossed, smoke rising from the scorch, and lets out a long outraged, indignant groan. Breathing beat: the last half second holds on its offended face while the camera keeps drifting slowly.\n\nPHYSICS\nBolts are glowing projectiles that cast moving light on the wet surfaces. Metal and glass take real damage. The roll has real weight transfer, friction and water spray. The alien's body has jelly-like mass and inertia: it wobbles, lags and slowly settles. Slime is thick and sticky. The ray guns have weight when they fall.\n\nLIGHTING\nLighting from @image3: sodium-orange streetlights from above, red and cyan neon spill, cool moonlit fill, volumetric haze through the steam. The amber bolts and the violet shot act as moving light sources. Faces are lit by rim and practical light only; no flat front light, no beauty fill. Deep blacks, rich contrast.\n\nAUDIO\nDiegetic sound only: sharp high-pitched blaster zaps, bolts punching through car metal, glass bursting, crackling sparks, the alien's furious gurgling gibberish (no real words), slime splats, the agent's controlled breathing, the splash and rustle of the roll on wet asphalt, a rising charge whine then a deep heavy boom for the violet shot, a wet sizzling impact, four ray guns clattering on the asphalt, the alien's long indignant groan, the steam hiss. No music, no human dialogue, no subtitles.\n\nPOSITIVE CONSTRAINTS\nTwo characters only, no extra people. Nobody ever looks into the lens. Off-center composition in every shot, never a centered frontal frame. The camera is moving in every shot, never static. Hard cuts only. No on-screen text, no logos. Sharp clarity, natural colors, stable picture.", "t2": "SCENE CONTEXT\nSunset in a 1940s cartoon city back alley. A frantic police chase: a secret agent escapes two police officers and their police car by climbing, zip-lining and sliding through the alley. Premium 3D animated feature, ultra-caricatured grotesque 1940s Tex Avery slapstick energy: extreme squash and stretch, anticipation, smear frames, cartoon physics that stay readable and weighty. Total duration: 10 seconds.\n\nACTIVE REFERENCES\n@image1: the agent. 100% matches @image1. Moves like an over-trained cartoon acrobat: fast, smug, elastic, always one step ahead. His sunglasses stay on.\n@image2: the round police officer. 100% matches @image2. He drives the police car. Personality: furious, clumsy, out of breath.\n@image3: the tall police officer. 100% matches @image3. Brass whistle in her teeth for the whole scene. Personality: fierce, relentless, ridiculous.\n@image4: location reference only: the brick alley, its fire escapes on both walls, the laundry line with socks stretched between them, the drainpipes, the lamp post, the trash can, the wooden crates, the red hydrant, the banana peel, the cobblestones and the sunset at the far end. It is a geography and lighting guide, not a camera angle or a framing to reproduce.\nDo not take the grey studio backgrounds from @image1, @image2 or @image3.\n\nPOLICE CAR (no reference, keep it identical in every shot)\nA round, bulbous 1940s cartoon police sedan: black body with white doors, an oversized chrome grille shaped like a grimace, a red rotating siren light on the roof, bouncy rubbery suspension. @image2 drives, @image3 sits in the passenger seat.\n\nLOCATION MAP\nThe alley runs from the sunset street at the far end to the near end where the camera starts. The wooden crates and the hydrant stand against the right wall at the near end; the trash can stands against the left wall at the near end; the banana peel lies in the middle of the cobblestones. Fire escapes climb both walls; the laundry line links the right fire escape to the left fire escape at third-floor height. A drainpipe runs down the left wall from the roof to the ground. Escape route: @image1 runs toward the near end, climbs the right fire escape, crosses the alley on the laundry line from right to left, slides down the left drainpipe and runs out of the near end.\n\nFORMAT MODE\nCONTROLLED MULTI-SHOT SEQUENCE: 6 shots joined by HARD CUTS only, cut exactly on the jumps and the impacts. No dissolves, no fades, no transitions. Same characters, same alley, same sunset light in every shot. The action never resets after a cut. Real time, except the two slow-motion beats written below.\n\nSHOT 1 — 0:00 to 0:01.8 — The chase\nFirst frame: @image1 already sprinting toward the camera down the middle of the alley, the police car 6 meters behind him, siren spinning. No empty frame.\nCamera: at cobblestone level, 1.5 meters in front of @image1, racing backward at his speed with a 10° dutch tilt. @image1 in the left third, the car looming in the right half.\nOptics: 84° wide-angle, camera physically close. Razor focus on @image1; the car slightly soft behind him; the sunset street at the far end melts into warm bokeh.\nAction: @image1's legs spin into a cartoon wheel-blur, tie flapping over his shoulder, mustache streaming back in the wind. The police car bounces and stretches over the cobblestones; @image2 is squashed against the windshield, teeth clenched, gripping the wheel; @image3 leans far out of the passenger window blowing her whistle, her long nose pointing at him.\n\nSHOT 2 — 0:01.8 to 0:03.6 — The leap and the climb — HARD CUT on the jump\nFirst frame: @image1 planting his foot on top of the wooden crates against the right wall.\nCamera: on the cobblestones at the foot of the right wall, pointing almost straight up the brick facade in a vertical low angle, tilting up with him.\nOptics: 84° wide-angle. Razor focus on @image1; the fire escape and the sunset sky stay readable around him.\nAction: he springs off the crates in a huge stretched leap. Slow motion from 0:02.3 to 0:02.9 at 20% speed at the top of the leap: body fully stretched, mustache floating, sunglasses lifting one centimeter off his face. Snap back to full speed: the sunglasses slap back on, he grabs the bottom of the fire escape and scrambles up two floors of iron stairs like a coiled spring, rattling every step.\n\nSHOT 3 — 0:03.6 to 0:05.0 — Cops below — HARD CUT\nFirst frame: the police car arriving fast at the near end of the alley.\nCamera: low on the left sidewalk, side view, slow push-in.\nOptics: 29° short telephoto, camera far from the car. Razor focus on the car and the two officers; the brick wall behind compresses into soft bokeh.\nAction: the front wheel rolls over the banana peel; the car spins into a 90° sideways skid and slams to a halt below the right fire escape, its body squashing like an accordion and springing back. The passenger door bursts open: @image3 unfolds her endless legs and launches herself onto the fire escape ladder, three rungs per stride. @image2 tries to jump out of the driver's door and gets stuck in the door frame by his belly, kicking his stubby legs, cheeks inflated with rage.\n\nSHOT 4 — 0:05.0 to 0:06.6 — The laundry line — HARD CUT on the jump\nFirst frame: @image1 jumping from the right fire escape toward the laundry line.\nCamera: floating in mid-air at third-floor height, side view from the near end, lateral tracking from screen-right to screen-left at his speed.\nOptics: 84° wide-angle. Razor focus on @image1; the two brick walls and the sunset at the far end stay visible behind him.\nAction: he whips off his tie, throws it over the laundry line and zips across the alley from right to left hanging from it, the socks flying off the line around him. Behind him, @image3 grabs the line with both hands to follow; the line sags dangerously under her.\n\nSHOT 5 — 0:06.6 to 0:08.4 — The drainpipe slide — HARD CUT\nFirst frame: @image1 landing on the left fire escape and grabbing the drainpipe.\nCamera: at the top of the drainpipe, pointing straight down the left wall in a vertical top-down view.\nOptics: 84° wide-angle. Focus follows @image1 as he slides away from the lens toward the cobblestones far below.\nAction: he wraps his long legs around the drainpipe and slides down it like a fire pole, rappelling with his shoes bouncing off the bricks, friction sparks flying from his gloves. Far below, the squashed police car and @image2 still stuck in the door look tiny.\n\nSHOT 6 — 0:08.4 to 0:10.0 — Landing and escape — HARD CUT on the impact\nFirst frame: @image1's shoes hitting the cobblestones beside the trash can.\nCamera: on the cobblestones, 1 meter from him, low angle, slow drift toward screen-left.\nOptics: 84° wide-angle. Razor focus on @image1 in the foreground; the police car and the officers in the background fall into soft focus but stay readable.\nAction: slow motion from 0:08.4 to 0:08.8 on the landing: he crouches deep, jacket tails flaring, dust puffing from the cobblestones. Full speed: he stands, straightens his sunglasses with one finger, throws a smug grin toward the cops, then dashes out of frame screen-left, leaving a cartoon dust cloud in his shape. In the background, the laundry line snaps and @image3 drops head-first into the trash can with a clang, while @image2 is still wriggling in the car door.\n\nPHYSICS\nCartoon physics with real weight: anticipation before every jump, squash on every landing, stretch on every leap, overshoot and settle. The car has mass and rubbery suspension. Cloth, the tie and the socks follow through. Dust, sparks and socks follow gravity.\n\nLIGHTING\nSunset from @image4: low saturated orange-pink sky at the far end of the alley, long purple shadows, warm rim light on every edge, volumetric rays through the dust, soft bounce from the bricks. The red siren light sweeps over the walls. No flat front light.\n\nAUDIO\nDiegetic cartoon sound effects only: police siren wailing, shrill whistle blasts, rapid cartoon footsteps, tire screech, the squelchy slip of the banana peel, an accordion crunch and a boing as the car squashes, the fire escape rattling, a whoosh on the slow-motion leap, the zip of the tie on the line, a friction squeal on the drainpipe, a thud on the landing, a whoosh as he dashes off, a metal clang when @image3 lands in the trash can, @image2's furious grunts. No music, no dialogue, no subtitles.\n\nPOSITIVE CONSTRAINTS\nOnly these three characters, no extra people. Nobody ever looks into the lens. Off-center composition in every shot, never a centered frontal frame. The camera is moving in every shot, never static. Hard cuts only. No on-screen text, no logos.", "t3": "SCENE CONTEXT\nA great medieval battle between the armies of two kingdoms on a muddy plain at dawn. Everywhere: sword fights, knights charging on horseback, catapults hurling stones, spears thrown through the air. In the middle of it, the king fights hand to hand. Photoreal live-action historical war epic, real time except the slow-motion beats written below, large-format film look, fine film grain. Total duration: 12 seconds.\n\nACTIVE REFERENCES\n@image1: the king. 100% matches @image1: same face, hair, mustache, sunglasses, crown, armor, cape and broadsword. His sunglasses stay on for the entire scene. He fights like an over-trained war king: heavy, explosive, precise, terrifyingly calm. Do not take the grey studio background from @image1.\n@image2: location reference only: the muddy plain, the broken lances and arrows, the shield in the mud, the purple-and-gold banner, the burning siege engines, the armies, the cavalry and the castle on the hill. It is a geography and lighting guide, not a camera angle or a framing to reproduce.\n\nARMIES AND ENEMY KNIGHT\nThe king's soldiers wear purple-and-gold surcoats over steel. The enemy army wears crimson-and-black surcoats over steel. The enemy knight fighting the king: a stocky brute with a thick red beard, a flattened broken nose and small furious eyes, an open-face round steel helmet, dented plate armor under a torn crimson-and-black surcoat, a heavy longsword. Only one king: no other soldier wears purple enamelled plate or a crown, and @image1 never appears twice.\n\nLOCATION MAP\nThe king fights in the open mud in the middle of the battle, 2 meters from the purple-and-gold banner leaning on its splintered pole. The burning siege engines are on his left, the cavalry charge and the castle on the hill on his right. Line of action: in every shot the king is on screen-left and the enemy knight on screen-right. The camera never crosses this line.\n\nFORMAT MODE\nCONTROLLED MULTI-SHOT SEQUENCE: 8 shots joined by HARD CUTS only, cut on the blows and the impacts. No dissolves, no fades, no transitions. Same characters, same mud, same light, same smoke in every shot. The action never resets after a cut.\n\nSHOT 1 — 0:00 to 0:02.2 — Into the battle\nFirst frame: a galloping war horse already crossing the frame 1 meter in front of the lens.\nCamera: at mud level, 40 cm above the ground, fast push-in through the battle, 8° dutch tilt.\nOptics: 84° wide-angle, camera physically close. The horse's legs and hooves loom huge and pass in a blur, mud clods flying past the lens. As the horse clears, razor focus lands on @image1 in the midground, left third of the frame.\nAction: @image1 swings his broadsword two-handed and smashes an enemy soldier's sword aside in a burst of sparks. Behind him, a catapult stone arcs over the battlefield and crashes in the distance, spears fly overhead, cavalry thunders across the plain.\n\nSHOT 2 — 0:02.2 to 0:04.6 — The duel — HARD CUT\nFirst frame: @image1 facing the enemy knight, blades crossed.\nCamera: 6 meters away behind the fighting crowd, handheld lateral move toward screen-right, low angle.\nOptics: 29° short telephoto, close framing through lens reach. Razor focus on @image1 and the enemy knight; fighting soldiers and a passing horse in the foreground cross the frame as huge soft dark shapes; the smoke and the castle behind compress into creamy bokeh.\nAction: @image1 parries two heavy blows, the blades ringing and sparking, then kicks the enemy knight in the chest and sends him stumbling back two steps through the mud. The enemy knight roars and comes back swinging.\n\nSHOT 3 — 0:04.6 to 0:05.6 — The crown falls — HARD CUT on the swing\nFirst frame: the enemy knight's longsword already swinging horizontally at head height.\nCamera: low angle, 2 meters from @image1, slight push-in.\nOptics: 47° normal lens. Razor focus on the crown.\nAction: slow motion at 25% speed: @image1 leans back sharply under the blade; the tip clips the crown off his head. The crown spins away through the air, flashing gold against the bright smoky sky.\n\nSHOT 4 — 0:05.6 to 0:06.3 — Insert — HARD CUT\nFirst frame: the crown falling toward a mud puddle.\nCamera: macro insert at mud level, 40 cm from the puddle, tiny push-in.\nOptics: 29° detail lens. Razor focus on the crown; the mud and the boots behind melt into bokeh.\nAction: slow motion snapping back to real time: the crown slams into the puddle, a ring of mud splashes up, the gold half covered in dirt.\n\nSHOT 5 — 0:06.3 to 0:07.3 — The look — HARD CUT\nFirst frame: close-up of @image1's face, head bowed toward the crown in the mud.\nCamera: low-angle three-quarter profile, very slow push-in, his face in the left third.\nOptics: 18° telephoto, camera 6 meters away. Razor focus on the sunglasses and the mustache; the battle behind dissolves into a soft color wash of smoke and fire.\nAction: breathing beat. He slowly lifts his head and turns it toward the enemy knight on screen-right. Jaw locked, one heavy breath through the nose. The battle noise drops away for a moment.\n\nSHOT 6 — 0:07.3 to 0:09.0 — The grab and the lift — HARD CUT\nFirst frame: @image1 already lunging toward the enemy knight, broadsword hanging in his left hand.\nCamera: at mud level below them, 1.5 meters away, looking up in a strong low angle, slow push-in.\nOptics: 84° wide-angle. Both fighters razor-sharp, silhouetted against the bright smoky sky.\nAction: in one dry snap, @image1's right gauntlet clamps the enemy knight's throat. He lifts him straight off the ground with one arm, the enemy's boots 40 cm above the mud, legs kicking, mud dripping from his boots, both hands clawing at the gauntlet, eyes bulging. @image1 holds him up for half a second, perfectly still.\n\nSHOT 7 — 0:09.0 to 0:10.0 — The slam — HARD CUT on the impact\nFirst frame: the enemy knight already falling toward the mud, @image1's hand still on his throat.\nCamera: directly overhead, a vertical top-down view, with a hard camera jolt on the impact.\nOptics: 47° normal lens. Razor focus on the impact.\nAction: @image1 slams him down into the mud with brutal dry force. The mud explodes outward in a ring, armor crunches, the enemy knight's sword flies out of his hand. He lies stunned, half sunk in the mud, as @image1 releases his throat.\n\nSHOT 8 — 0:10.0 to 0:12.0 — The crown back on — HARD CUT\nFirst frame: the muddy crown in the puddle in the foreground.\nCamera: at mud level beside the crown, tilting up with it as it rises, 6° dutch tilt.\nOptics: 84° wide-angle. Focus follows the crown from the puddle up to his head; the stunned enemy knight lies soft in the background.\nAction: @image1's right gauntlet enters the frame and picks the crown up from the mud, gives it one sharp shake, and places it back on his head with calm authority. He straightens up and turns his head back toward the battle on screen-right, broadsword low in his left hand. A cavalry horse thunders across the background behind him.\n\nPHYSICS\nArmor and swords have real weight and inertia; every blow transfers through the body. Horses have real mass, mud sprays from every hoof. Mud is thick, wet and sticky: it splashes, clings and drips. The crown is heavy metal and lands with weight. The lift shows real strain: the king's arm locked, his stance planted deep in the mud.\n\nLIGHTING\nFrom @image2: low cold dawn sun behind the smoke, god rays through drifting ash, overcast silver sky, warm glow of the fires on the left. Camera on the shadow side: faces in shadow with sharp rim light on helmets, armor edges, the crown and the sunglasses. Expose for the sky. No flat front light.\n\nAUDIO\nDiegetic sound only: the roar of the battle, clashing steel, shouts and war cries with no intelligible words, thundering hooves and neighing horses, a catapult release and a distant crash, spears whistling, ringing blade parries, a heavy kick on armor, the crown's metallic clink then a thick mud splash, the battle noise dipping during the look, the enemy knight's choked gasp, a brutal crunch of armor and an explosion of mud on the slam, the king's heavy breathing. No music, no dialogue, no subtitles.\n\nPOSITIVE CONSTRAINTS\nOnly one king. Nobody ever looks into the lens. Off-center composition in every shot, never a centered frontal frame. The camera is moving in every shot, never static. Hard cuts only. No on-screen text, no logos. Sharp clarity, natural colors, stable picture."};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=v=>v.toLocaleString("fr-FR",{maximumFractionDigits:1});
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+/* son du Reel */
+const hv=$("#reel"),sb=$("#snd");
+sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* prompts */
+for(const k of Object.keys(P)){
+  const txt=P[k];$("#"+k+"-pre").textContent=txt;$("#"+k+"-n").textContent=txt.length.toLocaleString("fr-FR")+" caractères";
+  const lines=txt.split("\n").map(l=>l.trim()).filter(l=>/^[A-Z][A-Z0-9 ]{3,}( —|$)/.test(l));
+  const shots=lines.filter(l=>l.startsWith("SHOT")).length;const heads=[];
+  for(const l of lines){const h=l.split(" —")[0];if(h.startsWith("SHOT")){if(!heads.includes("PLANS"))heads.push("PLANS")}else heads.push(h)}
+  $("#"+k+"-chips").innerHTML=heads.map(h=>"<span>"+(h==="PLANS"?shots+" PLANS":h)+"</span>").join("");
+  $("#"+k+"-copy").addEventListener("click",e=>copyText(txt,e.currentTarget));
+}
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)vis.observe(c);
+}
+/* apparition des persos */
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+/* calculateur */
+const cd=$("#cd"),cn=$("#cn");
+function calc(){const d=+cd.value,n=+cn.value,m=2.5*d,s=16*d;$("#cdv").textContent=d+" s";$("#cnv").textContent=n;$("#cm").textContent=fmt(m);$("#cs").textContent=fmt(s);$("#cmm").textContent=fmt(m*n*4);$("#csm").textContent=fmt(s*n*4);$("#csave").textContent=fmt((s-m)*n*4)+" crédits";$("#bm").style.width=(m/s*100)+"%"}
+cd.addEventListener("input",calc);cn.addEventListener("input",calc);calc();
+/* constructeur */
+const LOOK={live:"Photoreal live-action film, large-format cinema look, fine film grain.",toon:"Premium 3D animated feature, ultra-caricatured 1940s Tex Avery slapstick energy: extreme squash and stretch, anticipation, smear frames, cartoon physics that stay readable and weighty.",grain:"Period film shot on 35mm, natural halation, organic film grain, soft highlight roll-off."};
+const LIGHT={night:"Night just after the rain: sodium-orange streetlights from above, red and cyan neon spill, cool moonlit fill, volumetric haze. Faces lit by rim and practical light only, no flat front light. Deep blacks, rich contrast.",sunset:"Sunset: low saturated orange-pink sky, long purple shadows, warm rim light on every edge, volumetric rays through the dust, soft bounce from the walls. No flat front light.",dawn:"Cold dawn: low sun behind the smoke, god rays through drifting ash, overcast silver sky. Camera on the shadow side: sharp rim light on every edge. Expose for the sky. No flat front light.",soft:"One soft overhead key slightly in front, warm neutral; the shadow side falls about two stops darker; a faint cool rim light separates the subject from the background. No flat front light."};
+const CAM=[["at ground level, 40 cm above the floor, fast push-in, 8° dutch tilt.","84° wide-angle, camera physically close. Razor focus on the subject in the left third of the frame."],["low angle, 6 meters away behind foreground elements, handheld lateral move toward screen-right.","29° short telephoto. Foreground shapes pass huge and soft; the background compresses into creamy bokeh."],["extreme close-up on a key detail, tiny push-in.","29° detail lens. Razor focus on the detail; everything behind melts into bokeh."],["directly overhead, a vertical top-down view, slow push-in.","47° normal lens. Razor focus on the action."],["strong low angle, 1.5 meters away, looking up, slow push-in.","84° wide-angle. The subject razor-sharp against the sky."],["lateral tracking at the subject's speed, 20 cm above the ground.","84° wide-angle. A soft element in the extreme foreground, the subject razor-sharp in the midground."],["three-quarter profile from 6 meters away, very slow push-in.","18° telephoto. Razor focus on the eyes; the background dissolves into a soft color wash."],["at floor level, tilting up with the action, 6° dutch tilt.","84° wide-angle. Focus follows the action."]];
+const ts=t=>{const m=Math.floor(t/60),s=t-m*60;let r=s.toFixed(1).replace(/\.0$/,"");if(s<10)r="0"+r;return m+":"+r};
+function build(){
+  const d=+$("#bDur").value,n=+$("#bShots").value,ch=$("#bChar").checked,lc=$("#bLoc").checked,scene=$("#bScene").value.trim()||"[Describe the place, the moment and what happens.]";
+  $("#bDurV").textContent=d+" s · "+fmt(2.5*d)+" crédits";$("#bShotsV").textContent=n;
+  const L=[];
+  L.push("SCENE CONTEXT",scene+" "+LOOK[$("#bLook").value]+" Total duration: "+d+" seconds.","");
+  if(ch||lc){L.push("ACTIVE REFERENCES");let k=1;if(ch){L.push("@image1: the main character. 100% matches @image1. He moves like [how he moves: explosive, precise, elastic…]. Do not take the grey studio background from @image1.");k++}
+    if(lc)L.push("@image"+k+": location reference only: [the key elements of the place]. It is a geography and lighting guide, not a camera angle or a framing to reproduce.");L.push("")}
+  L.push("LOCATION MAP","[Where everyone stands, with distances in meters.] Line of action: in every shot "+(ch?"@image1":"the main character")+" stays on screen-left. The camera never crosses this line.","");
+  L.push("FORMAT MODE",n>1?"CONTROLLED MULTI-SHOT SEQUENCE: "+n+" shots joined by HARD CUTS only, cut on the actions and the impacts. No dissolves, no fades, no transitions. Same characters, same place, same light in every shot. The action never resets after a cut.":"SINGLE CONTINUOUS SHOT, no cuts. The camera keeps moving from the first frame to the last.","");
+  const seg=d/n;
+  for(let i=0;i<n;i++){const c=CAM[i%CAM.length];L.push("SHOT "+(i+1)+" — "+ts(i*seg)+" to "+ts((i+1)*seg)+" — [shot title]"+(i?" — HARD CUT":""),"First frame: [what is already happening on the first frame, never an empty frame].","Camera: "+c[0],"Optics: "+c[1],"Action: [what happens in this shot, beat by beat].","")}
+  L.push("PHYSICS","Bodies and objects have real weight and inertia; every impact transfers through the body. Cloth, hair, dust and water follow through.","");
+  L.push("LIGHTING",(lc?"From the location reference: ":"")+LIGHT[$("#bLight").value],"");
+  L.push("AUDIO",$("#bSound").value==="d"?"Diegetic sound only: [list the sounds in the order they happen]. No music, no dialogue, no subtitles.":"Diegetic sound plus one spoken line in natural French. No music, no subtitles.\nCharacter says: \"[ta réplique]\"","");
+  L.push("POSITIVE CONSTRAINTS","Nobody ever looks into the lens. Off-center composition in every shot, never a centered frontal frame. The camera is moving in every shot, never static."+(n>1?" Hard cuts only.":"")+" No on-screen text, no logos.");
+  const out=L.join("\n");$("#bOut").textContent=out;$("#bCount").textContent=out.length.toLocaleString("fr-FR")+" caractères";return out;
+}
+for(const id of ["bScene","bLook","bDur","bShots","bChar","bLoc","bLight","bSound"])$("#"+id).addEventListener("input",build);
+$("#bCopy").addEventListener("click",e=>copyText(build(),e.currentTarget));build();
+/* choix du modèle */
+const NEED={hd:["m","le 1080p natif à 2,5 crédits la seconde"],long:["b","les deux vont de 4 à 30 s avec le son natif"],"4k":["s","Seedance 2.5 monte en 4K, MAGI-2 s'arrête au 1080p"],refs:["s","Seedance accepte jusqu'à 30 images de référence, MAGI-2 en prend 10"],edit:["s","Seedance a des modes pour modifier ou prolonger une vidéo"],draft:["s","Seedance fait un brouillon 480p à finaliser sous 7 jours"]};
+function choose(){const on=$$("#needs button").filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.n);
+  const s=on.filter(n=>NEED[n][0]==="s");const name=s.length?"Seedance 2.5":"MAGI-2";
+  const why=on.length?on.map(n=>NEED[n][1]).join(" ; "):"coche au moins un besoin";
+  $("#vName").textContent=name;$("#vWhy").textContent=(s.length?"Parce que ":"MAGI-2 suffit : ")+why+".";}
+$$("#needs button").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));choose()}));choose();
+/* checklist */
+const KEY="magi2-check";let st=[];try{st=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+$$("#chk input").forEach((i,k)=>{i.checked=!!st[k];i.addEventListener("change",()=>{st[k]=i.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}})});
+}
+</script>
+</body></html>
