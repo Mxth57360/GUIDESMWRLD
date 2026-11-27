@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Zack D · un short 3D avec une seule invite</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kit Zack D · m_wrld_d">
+<meta property="og:description" content="Refaire un short façon Zack D Films avec une seule invite dans Claude : le skill zack-d-style, l&#x27;invite et mes 7 prompts exacts (Seedream 5.5 + MAGI-2).">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/zack-d-kit-ct4aahlhth/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/zack-d-kit-ct4aahlhth/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/zack-d-kit-ct4aahlhth/thumb.png">
+<meta name="description" content="Refaire un short façon Zack D Films avec une seule invite dans Claude : le skill zack-d-style, l&#x27;invite et mes 7 prompts exacts (Seedream 5.5 + MAGI-2).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guide d'AI filmmaker, net, calme, concret, tutoiement
+   IDEA: la fiche technique d'un labo vidéo posée sur la planche à points de ses miniatures
+   PICTURE: le Reel en tête, puis des comparateurs à volet MAGI-2 / Seedance sur ses vrais tests
+   COLOUR and TYPE: blanc à points, encre #111114, violet #6D28D9, halo lavande ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono
+   LAYOUT: colonne de lecture 760px, widgets élargis à 1080px, CTA Skool + WhatsApp en cartes doubles répétées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+</style>
+<style>
+.snd{display:none!important}
+.zstep{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.zstep.wide{grid-template-columns:minmax(0,1fr)}
+.zstep figure{margin:0}
+.zstep figure img{width:100%;display:block;border-radius:14px;box-shadow:0 20px 40px -28px var(--sh),0 0 0 1px var(--line)}
+.zstep .card{padding:16px 16px 14px}
+.zstep pre{max-height:300px;overflow:auto}
+.zstep .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.zstep .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.zbadge{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--v);background:var(--vs);border-radius:8px;padding:4px 8px;margin-bottom:8px}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dl2{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px}
+.dl2 svg{width:18px;height:18px}
+.res{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+#inv2{max-height:440px!important;overflow:auto}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0;line-height:1.5}
+.res img{width:100%;border-radius:14px;display:block;box-shadow:0 20px 40px -28px var(--sh),0 0 0 1px var(--line)}
+@media(max-width:640px){.zstep{grid-template-columns:minmax(0,1fr)}.zstep figure{max-width:240px}.res{grid-template-columns:minmax(0,1fr)}.res .vid9{max-width:260px}}
+</style></head><body>
+</head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · Zack D × Claude</div>
+  <h1><span class="serif s1">Le kit</span><span class="mg" style="font-size:clamp(60px,9vw,118px)">ZACK D</span><span class="blk s3">Une invite · un skill · MAGI-2</span></h1>
+  <p class="lead">Zack D Films, c'est <b>près de 30 millions d'abonnés et 84 milliards de vues</b> avec des shorts 3D qui répondent à une question bizarre. Voici comment j'ai fait mon propre épisode avec <b>une seule invite dans Claude</b> : le branchement Higgsfield, le skill à installer, l'invite, et les 7 prompts exacts de l'épisode de l'ascenseur.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="url(#bg1)"/></svg><img src="media/perso/13_hero_showman.webp" alt=""></div>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s"></i></div>
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header><nav class="nav" aria-label="Sommaire"><a href="#essentiel">L&#x27;essentiel</a><a href="#recette">La recette</a><a href="#brancher">Brancher Higgsfield</a><a href="#skill">Le skill</a><a href="#invite">L&#x27;invite</a><a href="#prompts">Mes 7 prompts</a><a href="#resultat">Le résultat</a><a href="#regles">Les règles</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>Le branchement Higgsfield à Claude, en une minute</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Le skill zack-d-style prêt à installer</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>L'invite unique et mes 7 prompts exacts</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Les règles du format et ta checklist</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. Je teste les nouveaux outils IA et je partage ce qui marche vraiment : mes prompts, mes réglages, mes résultats.</div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/12_clap.webp" alt=""></div></div>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Ce guide fait partie des ressources que je partage avec la communauté.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/02_diplome_skool.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/04_smartphone_bulles.webp" alt=""></a>
+</div>
+<section id="essentiel"><div class="r">
+ <div class="mono">01 · L'essentiel</div>
+ <h2 class="serif">Zack D en chiffres<span class="blk">Et ce que coûte un épisode</span></h2>
+ <p>Zack D Films publie des shorts 3D d'environ 30 secondes qui expliquent un truc du quotidien en partant d'une question bizarre. C'est l'une des plus grosses chaînes de shorts au monde, et derrière il y a une vraie équipe d'animateurs. Avec Claude et Higgsfield, tu peux sortir un épisode dans le même esprit en quelques minutes.</p>
+</div><div class="specs"><div class="card sp"><div class="big">30 M</div><p>d'abonnés sur sa chaîne YouTube (29,9 M le 27 novembre 2026).</p></div><div class="card sp"><div class="big">84 Md</div><p>de vues au total : 84 166 685 702 sur sa page YouTube.</p></div><div class="card sp"><div class="big">≈ 5 / jour</div><p>shorts publiés en moyenne d'après Social Blade.</p></div><div class="card sp"><div class="big">1 invite</div><p>dans Claude pour lancer les assets, le storyboard et la vidéo.</p></div><div class="card sp"><div class="big">15 s</div><p>la durée de mon épisode, en une seule génération MAGI-2.</p></div><div class="card sp"><div class="big">≈ 38</div><p>crédits Higgsfield pour 15 s de MAGI-2 (devis du 27 novembre), plus les images Seedream.</p></div></div></section>
+<section id="recette"><div class="shd"><div class="r">
+ <div class="mono">02 · La recette</div>
+ <h2 class="serif">Ce qui fait un short Zack D<span class="blk">Les 5 ingrédients</span></h2>
+ <ol class="rules"><li class="card"><h3>Une question bizarre</h3><p>Dès la première seconde : « Que se passe-t-il quand… », « Pourquoi… ». Ton cerveau veut la réponse, donc tu restes.</p></li><li class="card"><h3>Un mini-film en 4 ou 5 plans</h3><p>Une seule action continue : le problème, la réaction, le mécanisme en gros plan, la résolution, la chute.</p></li><li class="card"><h3>Un perso 3D réaliste, à peine caricaturé</h3><p>Proportions réelles, rendu de cinématique de jeu vidéo, mais des expressions poussées : choc, puis blasé.</p></li><li class="card"><h3>Une caméra qui ne s'arrête jamais</h3><p>Crash zoom à l'ouverture, un plan toutes les 2 à 3 secondes, des angles décentrés.</p></li><li class="card"><h3>Une voix off et des sous-titres mot à mot</h3><p>Ajoutés au montage. La vidéo générée reste muette, c'est plus simple à caler.</p></li></ol>
+</div><div class="ill pop" style="--c1:#fde68a;--c2:#c4b5fd"><img src="media/perso/03_prof_baguette.webp" alt=""></div></div></section>
+<section id="brancher"><div class="shd"><div class="r">
+ <div class="mono">03 · Brancher Higgsfield</div>
+ <h2 class="serif">Higgsfield dans Claude<span class="blk">Une adresse à coller, une minute</span></h2>
+ <p>Claude génère les images et la vidéo directement sur ton compte Higgsfield grâce au connecteur MCP. Il te faut un abonnement Higgsfield payant ; chaque génération lancée depuis Claude utilise tes crédits.</p>
+ <div class="card cpy"><code id="mcpu">https://mcp.higgsfield.ai/mcp</code><button class="btn vi" data-copy="mcpu">Copier l'adresse</button></div>
+ <div class="card" style="padding:18px;margin-top:14px"><ol class="stp">
+  <li>Dans Claude (site ou application ordinateur), ouvre <b>Personnaliser → Connecteurs</b> (ou <b>Paramètres → Connecteurs</b> selon ta version).</li>
+  <li>Clique sur <b>+</b> puis <b>Ajouter un connecteur personnalisé</b>. Nomme-le <b>Higgsfield</b> et colle l'adresse.</li>
+  <li>Clique sur <b>Connecter</b> et autorise ton compte Higgsfield dans la fenêtre qui s'ouvre.</li>
+  <li>Ouvre une nouvelle conversation et vérifie que le connecteur Higgsfield est activé dans le menu des outils.</li></ol></div>
+</div><div class="ill pop" style="--c1:#bae6fd;--c2:#a78bfa"><img src="media/perso/17_branche_mcp.webp" alt=""></div></div></section>
+<section id="skill"><div class="r">
+ <div class="mono">04 · Le skill</div>
+ <h2 class="serif">Le skill zack-d-style<span class="blk">Toute la méthode dans un fichier</span></h2>
+ <p>Le skill, c'est un fichier d'instructions que Claude charge tout seul quand tu lui demandes un short « façon Zack D ». Il contient toute la méthode : l'histoire en 4 ou 5 plans, les gabarits de prompts pour la planche et les décors, le storyboard, et la structure du prompt MAGI-2. C'est ce qui te permet ensuite d'envoyer une invite de trois lignes.</p>
+ <div class="card" style="padding:18px;margin-top:14px"><div class="mono" style="margin-bottom:8px">L'installer</div><ol class="stp">
+  <li>Télécharge le fichier <b>zack-d-style.zip</b> ci-dessous. Ne le décompresse pas.</li>
+  <li>Dans Claude, ouvre <b>Paramètres → Capacités</b> et vérifie que l'exécution de code et la création de fichiers est activée.</li>
+  <li>Va dans <b>Personnaliser → Skills</b>, clique sur <b>+</b>, puis <b>Créer un skill → Importer un skill</b>, et choisis le ZIP.</li>
+  <li>Le skill apparaît dans ta liste : vérifie qu'il est activé.</li></ol>
+  <div class="dlrow"><a class="dl2" href="media/zack-d-style.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Télécharger zack-d-style.zip</a></div></div>
+ <div class="prs"><div class="card"><div class="ph"><div><b>Le contenu du skill (SKILL.md)</b><p>Pour le lire, ou le recréer toi-même dans un dossier zack-d-style.</p></div><button class="btn vi" data-copy="skillmd">Copier le fichier</button></div><pre id="skillmd" style="max-height:340px;overflow:auto">---
+name: zack-d-style
+description: Crée un short vertical de 10 à 15 s façon Zack D Films (explainer 3D réaliste qui répond à une question bizarre) avec le connecteur Higgsfield — planche perso et décors en Seedream 5.5, storyboard, puis vidéo MAGI-2. À utiliser quand on demande un short « façon Zack D », un explainer 3D ou un « que se passe-t-il quand… ».
+---
+
+# Zack D style : un sujet, un short
+
+Tu reçois un sujet ou une question. Tu fais tout, dans cet ordre, avec le connecteur Higgsfield, **sans poser de question**, et tu montres chaque résultat au fur et à mesure. Si le connecteur Higgsfield n&#x27;est pas actif, dis-le et arrête-toi.
+
+## 1. L&#x27;histoire (avant toute génération)
+
+- Formule une **question bizarre** que le spectateur a besoin de fermer (« Que se passe-t-il quand… », « Pourquoi… », « Comment… »).
+- Écris une seule action continue de **15 s en 4 à 5 plans** : le problème, la réaction du perso, le mécanisme (gros plan), la résolution, puis une chute comique.
+- Ton léger et familial : **personne n&#x27;est blessé**, pas de sang, pas de violence. Un gag (café renversé, chute sur les fesses) plutôt qu&#x27;un accident.
+- Pour chaque plan, note ce qu&#x27;on voit, l&#x27;angle et le mouvement de caméra. Écris le tout en 6 lignes maximum.
+- Liste les références à créer : **1 planche perso** + **2 à 4 décors ou mécanismes**.
+
+## 2. Les assets : Seedream 5.5, résolution 2K
+
+Lance-les en parallèle. Planche perso en 16:9, décors et mécanismes en 9:16. Écris les prompts en anglais.
+
+**Planche perso** — garde ce gabarit et remplace seulement les crochets :
+
+```
+Character turnaround sheet in the look of viral realistic 3D explainer shorts: a realistic 3D CG human rendered like a modern video-game cinematic or a character-creator 3D model. Real adult proportions, natural head size, realistic skin with fine pores and a slightly smooth CG finish, real hair strands, realistic fabric folds. Light caricature that stays believable: [1 or 2 slightly exaggerated features], an ordinary everyman face. [Age, build, hair, face details]. [Outfit, top to bottom]. [The prop he holds, and in which hand]. Layout on one sheet, left to right: full-body front view, full-body three-quarter view, full-body side profile, full-body back view, all in a relaxed neutral pose, same scale, feet on the same baseline. Right side of the sheet: three head close-ups of the same man: bored neutral; strong shock with eyes wide open, eyebrows raised high and mouth open; stunned deadpan with half-lidded eyes and lips pressed flat. Bright clean midday light, crisp sharp render, soft contact shadows. Plain bright sky-blue gradient seamless background. No text, no labels, no logos, no watermark.
+```
+
+**Décors et mécanismes** — un prompt par élément : décrire le lieu ou la pièce mécanique avec des matériaux et des dimensions réels, un angle lisible, puis finir par :
+`Render style: clean semi-realistic 3D CGI, crisp detail, slightly glossy materials, saturated natural colors. No people, no text, no labels, no logos, no watermark.`
+Pour un mécanisme, une vue en coupe (cutaway) sur fond bleu ciel dégradé marche très bien.
+
+## 3. Le storyboard : Seedream 5.5, 2K, 16:9
+
+Une planche de 5 cases verticales 9:16 côte à côte, numérotées de 1 à 5, en prévisualisation 3D couleur. Passe la planche perso en `image_references` pour que le perso soit le même. Le storyboard sert à valider le découpage : **ne le passe pas à la vidéo**.
+
+## 4. La vidéo : MAGI-2
+
+Réglages : **15 s, 9:16, 1080p, generate_audio false, enhance_prompt false**. En `image_references`, dans cet ordre : la planche perso = `@image1`, puis chaque décor ou mécanisme (`@image2`, `@image3`…). Pas de `start_image` (incompatible avec les références sur MAGI-2).
+
+Écris le prompt en anglais avec ces sections, dans cet ordre :
+
+- `SCENE CONTEXT` : le sujet en une phrase, « Look of viral realistic 3D explainer shorts: a realistic 3D CG human rendered like a modern video-game cinematic, real adult proportions », rythme comique, « nobody gets hurt ».
+- `ACTIVE REFERENCES` : une ligne par `@imageN`. Pour un décor : « landmark reference, not a camera angle or framing ». Pour un mécanisme : « mechanism design only ».
+- `FORMAT MODE` : « CONTROLLED MULTI-SHOT SEQUENCE: [N] shots, HARD CUTS only, no fades, no dissolves. One continuous event in real time; every cut continues the action and nothing resets. No text, no captions, no subtitles, no logos on screen. »
+- `ACTION TIMING` : un bloc par plan, horodaté (`0:00 to 0:02.5`…). Pour chaque plan : le lieu et sa référence, ce qui est déjà visible au premier frame, la position exacte de la caméra, le champ en degrés (84° large, 29° gros plan), le mouvement de caméra, l&#x27;action seconde par seconde, puis `HARD CUT`.
+- `PHYSICS` : poids, inertie, liquides, étincelles.
+- `LIGHTING` : source, direction, même lumière d&#x27;un plan à l&#x27;autre dans le même lieu.
+- `POSITIVE CONSTRAINTS` : même visage et même tenue dans tous les plans, ton comique et sans danger, compositions décentrées, « sharp clarity, natural colors, stable picture, no ghosting, no flickering ».
+
+## Règles du style
+
+1. Le premier plan bouge dès la première image : crash zoom ou travelling rapide, jamais un plan fixe.
+2. Un plan toutes les 2 à 3 s, et la caméra bouge dans chacun.
+3. Le perso ne regarde jamais la caméra. Compositions décentrées, jamais de plan frontal centré.
+4. Rendu 3D réaliste de cinématique de jeu vidéo, lumière claire de midi : pas de rendu pâte à modeler ni jouet.
+5. Les expressions viennent de la planche : choc (yeux écarquillés, sourcils levés, bouche ouverte), puis blasé (paupières mi-closes, lèvres pincées).
+6. Si une génération est refusée par la modération, enlève tout ce qui évoque une blessure (sang, coupure, liquide rouge) et refais.
+
+## Ce que tu rends
+
+Dans l&#x27;ordre : l&#x27;histoire en 6 lignes, les 4 à 5 images d&#x27;assets, le storyboard, puis la vidéo. Termine par tous les prompts utilisés, chacun dans son propre bloc de code. Rappelle que la voix off et les sous-titres mot à mot s&#x27;ajoutent au montage.
+</pre></div></div>
+</div></section>
+<section id="invite"><div class="shd"><div class="r">
+ <div class="mono">05 · L'invite</div>
+ <h2 class="serif">Une seule invite<span class="blk">Copie, colle, change le sujet</span></h2>
+ <p>Avec le skill installé et Higgsfield branché, c'est tout ce que tu envoies. Change juste la question. Claude écrit l'histoire, crée la planche et les décors, fait le storyboard et lance la vidéo MAGI-2, en te montrant chaque étape.</p><div class="prs"><div class="card"><div class="ph"><div><b>L'invite, avec le skill</b><p>Trois lignes. Remplace la question par ton sujet.</p></div><button class="btn vi" data-copy="inv1">Copier le prompt</button></div><pre id="inv1">Utilise le skill zack-d-style.
+Sujet : Que se passe-t-il quand le câble d&#x27;un ascenseur lâche ?
+Short de 15 s, vertical, sans son. Enchaîne tout sans me poser de questions et montre-moi chaque résultat au fur et à mesure.</pre></div><div class="card"><div class="ph"><div><b>L'invite complète, sans le skill</b><p>Si tu ne veux pas installer le skill : tous les prompts de l'épisode d'un coup. C'est celle que j'ai envoyée.</p></div><button class="btn vi" data-copy="inv2">Copier le prompt</button></div><pre id="inv2">Fais-moi un short façon explainer 3D, 15 secondes, vertical, sans son : « Que se passe-t-il quand le câble d&#x27;un ascenseur lâche ? »
+
+Utilise Higgsfield. Enchaîne tout sans me poser de questions et montre-moi chaque résultat au fur et à mesure. Utilise les prompts ci-dessous tels quels, sans les reformuler.
+
+ÉTAPE 1 : 5 assets avec Seedream 5.5 en résolution 2K, dans cet ordre.
+
+ASSET 1, planche perso, format 16:9 :
+Character turnaround sheet in the look of viral realistic 3D explainer shorts: a realistic 3D CG human rendered like a modern video-game cinematic or a character-creator 3D model. Real adult proportions, natural head size, realistic skin with fine pores and a slightly smooth CG finish, real hair strands, realistic fabric folds. Light caricature that stays believable: slightly strong jaw, thick expressive eyebrows, an ordinary everyman face. One man in his mid-thirties, average build, short tousled dark-brown hair, short dark stubble beard, brown eyes. Light-blue short-sleeve button-up shirt tucked into dark grey chino trousers, brown belt, white sneakers. He holds a white disposable coffee cup with a brown plastic lid in his right hand. Layout on one sheet, left to right: full-body front view, full-body three-quarter view, full-body side profile, full-body back view, all in a relaxed neutral pose, same scale, feet on the same baseline. Right side of the sheet: three head close-ups of the same man: bored neutral; strong shock with eyes wide open, eyebrows raised high and mouth open; stunned deadpan with half-lidded eyes and lips pressed flat. Bright clean midday light, crisp sharp render, soft contact shadows. Plain bright sky-blue gradient seamless background. No text, no labels, no logos, no watermark.
+
+ASSET 2, cabine d&#x27;ascenseur, format 9:16 :
+Interior of a small modern passenger elevator cabin, empty, built as a clean stylized 3D CGI set for an educational explainer animation. Brushed stainless-steel walls on all three sides, black rubber floor with a subtle grid texture, a round steel handrail at hip height on three walls, a vertical button panel with round white backlit buttons and a small red digital floor display on the right side wall, a flat white LED ceiling panel, closed brushed-steel sliding doors with a thin center gap. Cabin about 1.6 meters wide, 1.4 meters deep, 2.3 meters high. View from the back corner at chest height toward the closed doors, wide perspective, straight vertical lines, deep focus. Soft cool-white overhead light, clean reflections on the steel. Render style: clean semi-realistic 3D CGI, simple readable shapes, slightly glossy materials, saturated natural colors. No people, no text, no logos, no watermark.
+
+ASSET 3, coupe de la cage d&#x27;ascenseur, format 9:16 :
+Vertical cutaway cross-section of a building&#x27;s elevator shaft, clean stylized 3D CGI engineering explainer illustration, full height from the machine room at the top to the pit at the bottom. The front wall of the shaft is cut away to reveal the inside: a small stainless-steel elevator cabin hanging in the middle of the shaft from several thick braided steel hoist ropes that run straight up to a large grooved drive sheave and motor in the machine room. Two vertical T-shaped steel guide rails run the full height on the left and right shaft walls, with the cabin frame&#x27;s guide shoes on them. A concrete counterweight runs on its own rails along the back wall. At the top, a small separate speed governor wheel whose thin steel rope runs down the shaft to a lever on the cabin&#x27;s top frame. Two yellow spring buffers in the pit. Grey concrete shaft walls, floor slabs visible as horizontal sections. Side-on view, everything readable, soft even daylight-studio lighting, clean edges, slightly glossy metal, saturated natural colors, plain bright sky-blue gradient background outside the building section. No people, no text, no labels, no arrows, no logos, no watermark.
+
+ASSET 4, limiteur de vitesse, format 9:16 :
+Close-up of an elevator overspeed governor at the top of a shaft, clean stylized 3D CGI engineering explainer render. A round grooved steel sheave about 40 cm wide on a horizontal axle mounted on a red-painted steel bracket; two heavy steel flyweights hinged on the sheave face are swung outward and caught on a notched steel ratchet ring, locking the sheave. A thin braided steel governor rope wraps the groove and drops straight down into the dark shaft below. Light motion-blur streaks on the rim. Camera at the sheave&#x27;s height, slight low three-quarter angle, the sheave fills the upper two thirds of the frame, the rope leads the eye downward, razor focus on the mechanism, soft background. Machine-room light from above-left, cool shadows. Render style: clean semi-realistic 3D CGI, crisp mechanical detail, slightly glossy metal, saturated natural colors. No people, no text, no labels, no logos, no watermark.
+
+ASSET 5, parachute de sécurité sur le rail, format 9:16 :
+Extreme close-up of an elevator safety gear clamping onto a guide rail, clean stylized 3D CGI engineering explainer render. A vertical T-shaped polished steel guide rail runs top to bottom through the left third of the frame. Mounted on the steel side frame of an elevator cabin, a chunky steel safety gear housing grips the rail blade: two hardened steel wedges with knurled gripping faces are pulled upward by a linkage rod and jammed against both sides of the rail. Bright orange sparks and small metal shavings spray from the contact point; fresh bright scrape marks on the rail below the wedges. Dark grey concrete shaft wall behind, soft focus. Camera 0.6 meters from the gear, low side angle, razor focus on the wedges. Warm spark light on the steel, cool ambient fill. Render style: clean semi-realistic 3D CGI, crisp mechanical detail, slightly glossy metal. No people, no text, no labels, no logos, no watermark.
+
+ÉTAPE 2 : le storyboard avec Seedream 5.5 en 2K, format 16:9, avec l&#x27;asset 1 en image_references (@image1). Il sert juste à visualiser le découpage, ne le passe pas à la vidéo.
+Five-panel storyboard sheet for a 15-second vertical short: five tall 9:16 panels side by side in one row on a white sheet, thin black borders, each panel numbered 1 to 5 in a small black circle at its top-left corner, no other text. Quick but clean colored 3D previs frames. The man from @image1 appears in panels 2 and 5, 100% matching @image1. Panel 1: inside a concrete elevator shaft, low angle from the cabin roof looking up at thick steel hoist ropes snapping apart, broken strands whipping. Panel 2: inside a brushed-steel elevator cabin, low dutch angle, the man floating a few centimeters above the floor in free fall with an extreme panic face, his coffee rising out of the cup as a floating brown blob. Panel 3: close-up at the top of the shaft, a steel governor sheave with flyweights flung outward, locked. Panel 4: close-up on the cabin side, steel safety wedges biting into a T-shaped guide rail in a burst of orange sparks. Panel 5: high angle inside the cabin, the man sitting on the floor, coffee splashed over his face and shirt, stunned deadpan face.
+
+ÉTAPE 3 : la vidéo avec MAGI-2. Réglages : 15 secondes, 9:16, 1080p, generate_audio false, enhance_prompt false. En image_references, dans cet ordre : asset 1 = @image1, asset 2 = @image2, asset 3 = @image3, asset 4 = @image4, asset 5 = @image5. Pas de start_image.
+
+SCENE CONTEXT
+A 15-second silent educational 3D explainer short: what happens when the hoist cables of a passenger elevator break. Look of viral realistic 3D explainer shorts: a realistic 3D CG human rendered like a modern video-game cinematic, real adult proportions, inside a clean realistic 3D elevator and shaft. Bright clean light, crisp sharp render, saturated natural colors. Fast comedic pacing, exaggerated but believable facial acting. Light family-friendly physical comedy: nobody gets hurt.
+
+ACTIVE REFERENCES
+@image1: the only character, exactly as on the character sheet: face, stubble, hair, outfit and white lidded coffee cup, cup in his right hand. 100% matches the reference.
+@image2: elevator cabin interior. Materials, layout, button panel and light only; a landmark reference, not a camera angle or framing.
+@image3: elevator shaft cutaway. Shaft geography only: hoist cables above the cabin, T-shaped guide rails on the left and right walls, governor rope to the cabin top frame; not framing.
+@image4: overspeed governor sheave with flyweights and ratchet ring. Mechanism design only.
+@image5: safety gear wedges gripping the guide rail. Mechanism design only.
+
+FORMAT MODE
+CONTROLLED MULTI-SHOT SEQUENCE: five shots, HARD CUTS only, no fades, no dissolves. One continuous event in real time; every cut continues the action and nothing resets. @image1 is the only person in the whole video. No text, no captions, no subtitles, no logos on screen.
+
+ACTION TIMING
+0:00 to 0:02.5, the cables break. Inside the shaft on the cabin roof, geography from @image3. Camera at the front-left corner of the cabin roof, 0.5 meters high, tilted up 60 degrees along the bundle of braided steel hoist cables rising toward the sheave far above. 84° wide field of view, deep focus, cable lines converge strongly upward, the bundle runs from the lower-right toward the upper-left third, never centered. The first frame is already moving. 0:00 to 0:01.2: fast crash push-in, the camera rushes 1.5 meters up along the cables toward a point 3 meters above the roof where the steel strands are already fraying. 0:01.2 to 0:02.5: the cables break apart one after another at that point; the loose cable ends spring upward in fast heavy arcs; the cabin roof drops away below the camera; a few thin steel strands and grey dust drift down. HARD CUT.
+0:02.5 to 0:06, weightless inside. Cabin interior from @image2, the cabin is now falling. First frame: @image1 already in frame, standing 0.5 meters from the right side wall next to the button panel, body in three-quarter profile facing screen-left toward the closed doors, coffee cup in his right hand. Camera low in the back-left corner at knee height, tilted up, 15 degree dutch angle, 84° intimate wide field, 1 meter from him; his upper body fills the right two thirds of the frame, ceiling light and steel walls visible around him. 0:02.5 to 0:04: his sneakers lift 10 centimeters off the floor, shirt and hair float upward, his face snaps into the shock expression from @image1: eyes wide open, eyebrows raised high, mouth open; his eyes stay locked on the coffee cup. 0:04 to 0:06: the coffee rises out of the cup as one wobbling light caramel-colored latte bubble with a white milk-foam top and a few small round latte droplets, floating 20 centimeters above the cup; the lid pops off and drifts. The camera makes a slow 20 degree orbit to the right around him with a constant light shake from the fall. He never looks at the camera. HARD CUT.
+0:06 to 0:08.5, the governor locks. Machine room at the top of the shaft, mechanism from @image4. First frame: the governor sheave already spinning very fast with a motion-blurred rim in the upper-left of the frame; its thin steel rope drops down the right side of the frame into the dark shaft. 29° field of view, camera 1 meter from the sheave, low three-quarter angle, razor focus on the sheave, soft background. 0:06 to 0:07.2: fast push-in of 40 centimeters toward the sheave as the two heavy flyweights swing outward. 0:07.2 to 0:08.5: the flyweights clack into the notched ratchet ring with a hard visible jolt; the sheave stops dead; the governor rope pulls taut and vibrates. HARD CUT.
+0:08.5 to 0:11.5, the safety brakes grip. Inside the shaft beside the cabin&#x27;s left side frame, mechanism from @image5, rail from @image3. First frame: the T-shaped steel guide rail runs vertically through the left third of the frame, the cabin side frame and safety gear housing in the center, both moving down fast. 29° field of view, camera 0.8 meters from the gear at side angle, traveling down with the cabin at the same speed so the gear stays in frame while the rail and concrete wall streak upward with motion blur. 0:08.5 to 0:09.5: the linkage rod jerks upward and the two steel wedges slide up and clamp both sides of the rail blade. 0:09.5 to 0:11.5: a dense shower of bright orange sparks and tiny metal shavings sprays from the wedges, the streaking rail slows down hard, bright scrape marks appear on the rail, and the camera decelerates with the cabin to a final jolt. HARD CUT.
+0:11.5 to 0:15, the landing. Cabin interior from @image2, the cabin has just stopped with a jolt. First frame: @image1 in mid-air in the left half of the frame, dropping toward the floor, the latte bubble hanging above his head. Camera high in the upper-right corner of the cabin, looking down at 50 degrees, 84° intimate wide field, 1.2 meters from him. 0:11.5 to 0:12.5: he plops down sitting on the rubber floor, unharmed, back against the left wall, legs stretched forward, and the latte bubble splashes onto his hair and shoulders like a comic pie gag: light caramel coffee and white milk foam on top of his head, a few beige foam dots on his cheeks, a wet light-beige patch on his light-blue shirt. 0:12.5 to 0:15: slow 50 centimeter push-in toward his face. Stunned deadpan expression from @image1: eyes half-lidded, lips pressed flat, one eyebrow twitching, a small blob of milk foam sliding off his hair; his eyes look down at the empty cup still in his right hand, never at the camera. Hold the expression to the last frame.
+
+PHYSICS
+Real weight and inertia: steel cables spring back with mass; while the cabin falls his body and the latte float relative to the cabin; the final stop drops him onto the floor; the latte is thick and foamy, splashes in soft round blobs, light caramel and white only; sparks fly in ballistic arcs and fade.
+
+LIGHTING
+Cabin: cool white overhead LED panel from above, soft shadows under his brows, clean steel reflections, same light direction in both cabin shots. Shaft: dim cool ambient with a top-down beam from the machine room; sparks add warm orange flashes on the steel. No flat front light.
+
+POSITIVE CONSTRAINTS
+@image1 keeps the same face, stubble, hair, shirt, trousers and sneakers in both cabin shots, and the cup stays in his right hand. Playful, harmless comedy tone from start to end. Off-center compositions in every shot, never a centered frontal shot. Sharp clarity, natural colors, stable picture, no ghosting, no flickering.</pre></div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/16_chef_orchestre.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Tu veux apprendre à monter des vidéos comme celle-là, de A à Z ?</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/12_clap.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/05_megaphone.webp" alt=""></a>
+</div>
+<section id="prompts"><div class="r">
+ <div class="mono">06 · Mes 7 prompts</div>
+ <h2 class="serif">Les prompts de l'épisode<span class="blk">5 assets, le storyboard, la vidéo</span></h2>
+ <p>Les prompts exacts de mon épisode, dans l'ordre où Claude les a lancés. Ils sont en anglais : c'est ce qui marche le mieux avec Seedream et MAGI-2. Pour ton propre sujet, garde la structure et change le contenu.</p><div class="zstep"><figure><img src="media/a1_planche.webp" alt="1 · La planche perso" loading="lazy"></figure><div class="card"><div class="ph"><div><b>1 · La planche perso</b><p>Seedream 5.5 · 2K · 16:9. Ta référence @image1 pour la vidéo.</p></div><button class="btn vi" data-copy="pr1">Copier le prompt</button></div><pre id="pr1">Character turnaround sheet in the look of viral realistic 3D explainer shorts: a realistic 3D CG human rendered like a modern video-game cinematic or a character-creator 3D model. Real adult proportions, natural head size, realistic skin with fine pores and a slightly smooth CG finish, real hair strands, realistic fabric folds. Light caricature that stays believable: slightly strong jaw, thick expressive eyebrows, an ordinary everyman face. One man in his mid-thirties, average build, short tousled dark-brown hair, short dark stubble beard, brown eyes. Light-blue short-sleeve button-up shirt tucked into dark grey chino trousers, brown belt, white sneakers. He holds a white disposable coffee cup with a brown plastic lid in his right hand. Layout on one sheet, left to right: full-body front view, full-body three-quarter view, full-body side profile, full-body back view, all in a relaxed neutral pose, same scale, feet on the same baseline. Right side of the sheet: three head close-ups of the same man: bored neutral; strong shock with eyes wide open, eyebrows raised high and mouth open; stunned deadpan with half-lidded eyes and lips pressed flat. Bright clean midday light, crisp sharp render, soft contact shadows. Plain bright sky-blue gradient seamless background. No text, no labels, no logos, no watermark.</pre></div></div><div class="zstep"><figure><img src="media/a2_cabine.webp" alt="2 · Le décor : la cabine" loading="lazy"></figure><div class="card"><div class="ph"><div><b>2 · Le décor : la cabine</b><p>Seedream 5.5 · 2K · 9:16. @image2.</p></div><button class="btn vi" data-copy="pr2">Copier le prompt</button></div><pre id="pr2">Interior of a small modern passenger elevator cabin, empty, built as a clean stylized 3D CGI set for an educational explainer animation. Brushed stainless-steel walls on all three sides, black rubber floor with a subtle grid texture, a round steel handrail at hip height on three walls, a vertical button panel with round white backlit buttons and a small red digital floor display on the right side wall, a flat white LED ceiling panel, closed brushed-steel sliding doors with a thin center gap. Cabin about 1.6 meters wide, 1.4 meters deep, 2.3 meters high. View from the back corner at chest height toward the closed doors, wide perspective, straight vertical lines, deep focus. Soft cool-white overhead light, clean reflections on the steel. Render style: clean semi-realistic 3D CGI, simple readable shapes, slightly glossy materials, saturated natural colors. No people, no text, no logos, no watermark.</pre></div></div><div class="zstep"><figure><img src="media/a3_cage.webp" alt="3 · La cage en coupe" loading="lazy"></figure><div class="card"><div class="ph"><div><b>3 · La cage en coupe</b><p>Seedream 5.5 · 2K · 9:16. @image3 : la géographie du lieu.</p></div><button class="btn vi" data-copy="pr3">Copier le prompt</button></div><pre id="pr3">Vertical cutaway cross-section of a building&#x27;s elevator shaft, clean stylized 3D CGI engineering explainer illustration, full height from the machine room at the top to the pit at the bottom. The front wall of the shaft is cut away to reveal the inside: a small stainless-steel elevator cabin hanging in the middle of the shaft from several thick braided steel hoist ropes that run straight up to a large grooved drive sheave and motor in the machine room. Two vertical T-shaped steel guide rails run the full height on the left and right shaft walls, with the cabin frame&#x27;s guide shoes on them. A concrete counterweight runs on its own rails along the back wall. At the top, a small separate speed governor wheel whose thin steel rope runs down the shaft to a lever on the cabin&#x27;s top frame. Two yellow spring buffers in the pit. Grey concrete shaft walls, floor slabs visible as horizontal sections. Side-on view, everything readable, soft even daylight-studio lighting, clean edges, slightly glossy metal, saturated natural colors, plain bright sky-blue gradient background outside the building section. No people, no text, no labels, no arrows, no logos, no watermark.</pre></div></div><div class="zstep"><figure><img src="media/a4_limiteur.webp" alt="4 · Le mécanisme : le limiteur" loading="lazy"></figure><div class="card"><div class="ph"><div><b>4 · Le mécanisme : le limiteur</b><p>Seedream 5.5 · 2K · 9:16. @image4.</p></div><button class="btn vi" data-copy="pr4">Copier le prompt</button></div><pre id="pr4">Close-up of an elevator overspeed governor at the top of a shaft, clean stylized 3D CGI engineering explainer render. A round grooved steel sheave about 40 cm wide on a horizontal axle mounted on a red-painted steel bracket; two heavy steel flyweights hinged on the sheave face are swung outward and caught on a notched steel ratchet ring, locking the sheave. A thin braided steel governor rope wraps the groove and drops straight down into the dark shaft below. Light motion-blur streaks on the rim. Camera at the sheave&#x27;s height, slight low three-quarter angle, the sheave fills the upper two thirds of the frame, the rope leads the eye downward, razor focus on the mechanism, soft background. Machine-room light from above-left, cool shadows. Render style: clean semi-realistic 3D CGI, crisp mechanical detail, slightly glossy metal, saturated natural colors. No people, no text, no labels, no logos, no watermark.</pre></div></div><div class="zstep"><figure><img src="media/a5_parachute.webp" alt="5 · Le mécanisme : les parachutes" loading="lazy"></figure><div class="card"><div class="ph"><div><b>5 · Le mécanisme : les parachutes</b><p>Seedream 5.5 · 2K · 9:16. @image5.</p></div><button class="btn vi" data-copy="pr5">Copier le prompt</button></div><pre id="pr5">Extreme close-up of an elevator safety gear clamping onto a guide rail, clean stylized 3D CGI engineering explainer render. A vertical T-shaped polished steel guide rail runs top to bottom through the left third of the frame. Mounted on the steel side frame of an elevator cabin, a chunky steel safety gear housing grips the rail blade: two hardened steel wedges with knurled gripping faces are pulled upward by a linkage rod and jammed against both sides of the rail. Bright orange sparks and small metal shavings spray from the contact point; fresh bright scrape marks on the rail below the wedges. Dark grey concrete shaft wall behind, soft focus. Camera 0.6 meters from the gear, low side angle, razor focus on the wedges. Warm spark light on the steel, cool ambient fill. Render style: clean semi-realistic 3D CGI, crisp mechanical detail, slightly glossy metal. No people, no text, no labels, no logos, no watermark.</pre></div></div><div class="zstep wide"><div class="card"><div class="ph"><div><b>6 · Le storyboard</b><p>Seedream 5.5 · 2K · 16:9, avec la planche en image_references. Il ne va pas dans la vidéo.</p></div><button class="btn vi" data-copy="pr6">Copier le prompt</button></div><pre id="pr6">Five-panel storyboard sheet for a 15-second vertical short: five tall 9:16 panels side by side in one row on a white sheet, thin black borders, each panel numbered 1 to 5 in a small black circle at its top-left corner, no other text. Quick but clean colored 3D previs frames. The man from @image1 appears in panels 2 and 5, 100% matching @image1. Panel 1: inside a concrete elevator shaft, low angle from the cabin roof looking up at thick steel hoist ropes snapping apart, broken strands whipping. Panel 2: inside a brushed-steel elevator cabin, low dutch angle, the man floating a few centimeters above the floor in free fall with an extreme panic face, his coffee rising out of the cup as a floating brown blob. Panel 3: close-up at the top of the shaft, a steel governor sheave with flyweights flung outward, locked. Panel 4: close-up on the cabin side, steel safety wedges biting into a T-shaped guide rail in a burst of orange sparks. Panel 5: high angle inside the cabin, the man sitting on the floor, coffee splashed over his face and shirt, stunned deadpan face.</pre></div></div><figure style="margin:12px 0 0"><img src="media/a6_storyboard.webp" alt="Storyboard en 5 cases" loading="lazy" style="width:100%;border-radius:14px;box-shadow:0 20px 40px -28px var(--sh),0 0 0 1px var(--line)"></figure><div class="zstep wide"><div class="card"><div class="ph"><div><b>7 · La vidéo MAGI-2</b><p>15 s · 9:16 · 1080p · sans son · les 5 assets en image_references, dans l'ordre.</p></div><button class="btn vi" data-copy="pr7">Copier le prompt</button></div><pre id="pr7">SCENE CONTEXT
+A 15-second silent educational 3D explainer short: what happens when the hoist cables of a passenger elevator break. Look of viral realistic 3D explainer shorts: a realistic 3D CG human rendered like a modern video-game cinematic, real adult proportions, inside a clean realistic 3D elevator and shaft. Bright clean light, crisp sharp render, saturated natural colors. Fast comedic pacing, exaggerated but believable facial acting. Light family-friendly physical comedy: nobody gets hurt.
+
+ACTIVE REFERENCES
+@image1: the only character, exactly as on the character sheet: face, stubble, hair, outfit and white lidded coffee cup, cup in his right hand. 100% matches the reference.
+@image2: elevator cabin interior. Materials, layout, button panel and light only; a landmark reference, not a camera angle or framing.
+@image3: elevator shaft cutaway. Shaft geography only: hoist cables above the cabin, T-shaped guide rails on the left and right walls, governor rope to the cabin top frame; not framing.
+@image4: overspeed governor sheave with flyweights and ratchet ring. Mechanism design only.
+@image5: safety gear wedges gripping the guide rail. Mechanism design only.
+
+FORMAT MODE
+CONTROLLED MULTI-SHOT SEQUENCE: five shots, HARD CUTS only, no fades, no dissolves. One continuous event in real time; every cut continues the action and nothing resets. @image1 is the only person in the whole video. No text, no captions, no subtitles, no logos on screen.
+
+ACTION TIMING
+0:00 to 0:02.5, the cables break. Inside the shaft on the cabin roof, geography from @image3. Camera at the front-left corner of the cabin roof, 0.5 meters high, tilted up 60 degrees along the bundle of braided steel hoist cables rising toward the sheave far above. 84° wide field of view, deep focus, cable lines converge strongly upward, the bundle runs from the lower-right toward the upper-left third, never centered. The first frame is already moving. 0:00 to 0:01.2: fast crash push-in, the camera rushes 1.5 meters up along the cables toward a point 3 meters above the roof where the steel strands are already fraying. 0:01.2 to 0:02.5: the cables break apart one after another at that point; the loose cable ends spring upward in fast heavy arcs; the cabin roof drops away below the camera; a few thin steel strands and grey dust drift down. HARD CUT.
+0:02.5 to 0:06, weightless inside. Cabin interior from @image2, the cabin is now falling. First frame: @image1 already in frame, standing 0.5 meters from the right side wall next to the button panel, body in three-quarter profile facing screen-left toward the closed doors, coffee cup in his right hand. Camera low in the back-left corner at knee height, tilted up, 15 degree dutch angle, 84° intimate wide field, 1 meter from him; his upper body fills the right two thirds of the frame, ceiling light and steel walls visible around him. 0:02.5 to 0:04: his sneakers lift 10 centimeters off the floor, shirt and hair float upward, his face snaps into the shock expression from @image1: eyes wide open, eyebrows raised high, mouth open; his eyes stay locked on the coffee cup. 0:04 to 0:06: the coffee rises out of the cup as one wobbling light caramel-colored latte bubble with a white milk-foam top and a few small round latte droplets, floating 20 centimeters above the cup; the lid pops off and drifts. The camera makes a slow 20 degree orbit to the right around him with a constant light shake from the fall. He never looks at the camera. HARD CUT.
+0:06 to 0:08.5, the governor locks. Machine room at the top of the shaft, mechanism from @image4. First frame: the governor sheave already spinning very fast with a motion-blurred rim in the upper-left of the frame; its thin steel rope drops down the right side of the frame into the dark shaft. 29° field of view, camera 1 meter from the sheave, low three-quarter angle, razor focus on the sheave, soft background. 0:06 to 0:07.2: fast push-in of 40 centimeters toward the sheave as the two heavy flyweights swing outward. 0:07.2 to 0:08.5: the flyweights clack into the notched ratchet ring with a hard visible jolt; the sheave stops dead; the governor rope pulls taut and vibrates. HARD CUT.
+0:08.5 to 0:11.5, the safety brakes grip. Inside the shaft beside the cabin&#x27;s left side frame, mechanism from @image5, rail from @image3. First frame: the T-shaped steel guide rail runs vertically through the left third of the frame, the cabin side frame and safety gear housing in the center, both moving down fast. 29° field of view, camera 0.8 meters from the gear at side angle, traveling down with the cabin at the same speed so the gear stays in frame while the rail and concrete wall streak upward with motion blur. 0:08.5 to 0:09.5: the linkage rod jerks upward and the two steel wedges slide up and clamp both sides of the rail blade. 0:09.5 to 0:11.5: a dense shower of bright orange sparks and tiny metal shavings sprays from the wedges, the streaking rail slows down hard, bright scrape marks appear on the rail, and the camera decelerates with the cabin to a final jolt. HARD CUT.
+0:11.5 to 0:15, the landing. Cabin interior from @image2, the cabin has just stopped with a jolt. First frame: @image1 in mid-air in the left half of the frame, dropping toward the floor, the latte bubble hanging above his head. Camera high in the upper-right corner of the cabin, looking down at 50 degrees, 84° intimate wide field, 1.2 meters from him. 0:11.5 to 0:12.5: he plops down sitting on the rubber floor, unharmed, back against the left wall, legs stretched forward, and the latte bubble splashes onto his hair and shoulders like a comic pie gag: light caramel coffee and white milk foam on top of his head, a few beige foam dots on his cheeks, a wet light-beige patch on his light-blue shirt. 0:12.5 to 0:15: slow 50 centimeter push-in toward his face. Stunned deadpan expression from @image1: eyes half-lidded, lips pressed flat, one eyebrow twitching, a small blob of milk foam sliding off his hair; his eyes look down at the empty cup still in his right hand, never at the camera. Hold the expression to the last frame.
+
+PHYSICS
+Real weight and inertia: steel cables spring back with mass; while the cabin falls his body and the latte float relative to the cabin; the final stop drops him onto the floor; the latte is thick and foamy, splashes in soft round blobs, light caramel and white only; sparks fly in ballistic arcs and fade.
+
+LIGHTING
+Cabin: cool white overhead LED panel from above, soft shadows under his brows, clean steel reflections, same light direction in both cabin shots. Shaft: dim cool ambient with a top-down beam from the machine room; sparks add warm orange flashes on the steel. No flat front light.
+
+POSITIVE CONSTRAINTS
+@image1 keeps the same face, stubble, hair, shirt, trousers and sneakers in both cabin shots, and the cup stays in his right hand. Playful, harmless comedy tone from start to end. Off-center compositions in every shot, never a centered frontal shot. Sharp clarity, natural colors, stable picture, no ghosting, no flickering.</pre></div></div>
+</div></section>
+<section id="resultat"><div class="r">
+ <div class="mono">07 · Le résultat</div>
+ <h2 class="serif">L'épisode de l'ascenseur<span class="blk">15 s, une génération MAGI-2</span></h2>
+ <p>Les câbles cèdent, le perso flotte en chute libre avec son café, le limiteur se bloque, les parachutes freinent la cabine dans une gerbe d'étincelles, et il atterrit sur les fesses, couvert de latte. Au montage, j'ai ajouté la question en titre, la voix off et les sous-titres mot à mot.</p>
+ <div class="res"><div class="vid9"><video class="auto" src="media/reel.mp4" poster="media/reel_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+ <div><img src="media/a1_planche.webp" alt="La planche perso" loading="lazy"><p class="note">La planche perso. Ma première version faisait trop jouet en pâte à modeler : la clé du rendu Zack D, c'est « realistic 3D CG human, video-game cinematic, real adult proportions » avec une lumière claire de midi.</p></div></div>
+</div></section>
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono">08 · Les règles</div>
+ <h2 class="serif">Ce qui fait la différence<span class="blk">Pour que ça ressemble vraiment à du Zack D</span></h2>
+ <ol class="rules"><li class="card"><h3>Le rendu avant tout</h3><p>Demande un humain 3D réaliste de cinématique de jeu vidéo, proportions réelles. Sinon tu obtiens un perso jouet ou pâte à modeler.</p></li><li class="card"><h3>Une planche avec les expressions</h3><p>Neutre, choc, blasé : la vidéo reprend ces expressions, et le perso reste le même d'un plan à l'autre.</p></li><li class="card"><h3>Des références de lieu, pas de cadrage</h3><p>Précise que les décors servent de repères (matériaux, géographie), pas d'angle de caméra à recopier.</p></li><li class="card"><h3>Personne n'est blessé</h3><p>Pas de sang ni de liquide rouge : la modération bloque. Un gag (café, chute sur les fesses) passe très bien.</p></li><li class="card"><h3>Muet, puis montage</h3><p>Génère sans son, puis ajoute la question en titre, la voix off et les sous-titres mot à mot.</p></li></ol>
+ <div class="five card"><div class="mono" style="margin-bottom:10px">La méthode, en cinq lignes</div><ol><li>Branche Higgsfield à Claude avec l'adresse https://mcp.higgsfield.ai/mcp.</li><li>Installe le skill zack-d-style.</li><li>Envoie l'invite avec ta question.</li><li>Valide la planche, les décors et le storyboard au passage.</li><li>Monte la vidéo avec la voix off et les sous-titres.</li></ol></div>
+ <div class="five card"><div class="mono" style="margin-bottom:4px">Ta checklist avant de lancer</div><div class="chk"><label><input type="checkbox"><span>Le connecteur Higgsfield est activé dans la conversation</span></label><label><input type="checkbox"><span>Le skill zack-d-style est activé</span></label><label><input type="checkbox"><span>Ton sujet est une vraie question bizarre</span></label><label><input type="checkbox"><span>L'histoire tient en 4 ou 5 plans et 15 s</span></label><label><input type="checkbox"><span>Personne n'est blessé dans l'histoire</span></label><label><input type="checkbox"><span>Tu as assez de crédits Higgsfield</span></label></div></div>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#f9a8d4"><img src="media/perso/09_loupe.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Le guide t'a servi ? La suite se passe ici.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/10_double_pouce.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/01_pointe_vers_le_bas.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Infos relevées le 27 novembre 2026 · Chiffres Zack D Films : page YouTube et Social Blade · Connexion Higgsfield : <a href="https://higgsfield.ai/mcp" target="_blank" rel="noopener">higgsfield.ai/mcp</a> · Skills Claude : <a href="https://support.claude.com/en/articles/12512180" target="_blank" rel="noopener">support.claude.com</a> · Je ne suis pas affilié à Zack D Films.</footer>
+</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+</script>
+</body></html>
