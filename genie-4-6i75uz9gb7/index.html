@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genie 4 · lance ton propre monde</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide Genie 4 · m_wrld_d">
+<meta property="og:description" content="Le guide complet de Genie 4, le modèle de mondes de Google : l&#x27;accès dans Google AI Studio, les commandes, le coût réel et mes 3 prompts de monde prêts à copier.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/genie-4-6i75uz9gb7/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/genie-4-6i75uz9gb7/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/genie-4-6i75uz9gb7/thumb.png">
+<meta name="description" content="Le guide complet de Genie 4, le modèle de mondes de Google : l&#x27;accès dans Google AI Studio, les commandes, le coût réel et mes 3 prompts de monde prêts à copier.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guide d'AI filmmaker, net, calme, concret, tutoiement
+   IDEA: la fiche technique d'un labo vidéo posée sur la planche à points de ses miniatures
+   PICTURE: le Reel en tête, puis des comparateurs à volet MAGI-2 / Seedance sur ses vrais tests
+   COLOUR and TYPE: blanc à points, encre #111114, violet #6D28D9, halo lavande ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono
+   LAYOUT: colonne de lecture 760px, widgets élargis à 1080px, CTA Skool + WhatsApp en cartes doubles répétées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+</style>
+<style>
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.demos figure{margin:0}
+.demos .vb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 44px -30px var(--sh),0 0 0 1px var(--line)}
+.demos video{width:100%;height:100%;object-fit:cover;display:block}
+.demos figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.demos figcaption b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.demos .ev{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(12,11,16,.72);backdrop-filter:blur(8px);color:#fff;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.02em}
+.cred{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.opt{padding:20px 20px 18px}
+.opt .tg{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:8px;padding:4px 8px;margin-bottom:10px;background:var(--vs);color:var(--v)}
+.opt.mut .tg{background:var(--bg);color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.opt h3{margin:0 0 6px;font-size:21px}
+.opt p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.go2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px;margin-top:16px}
+.go2 svg{width:18px;height:18px}
+.kb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:22px}
+.keys{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px}
+.keys2{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px;margin-top:14px}
+.ky{display:grid;place-items:center;border-radius:12px;background:var(--card);box-shadow:0 5px 0 var(--line),0 0 0 1.5px var(--line);font:900 20px Archivo;font-stretch:125%;color:var(--ink);transition:transform .12s,background .12s,color .12s}
+.ky.on{transform:translateY(4px);box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--v);background:var(--v);color:#fff}
+.kb ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.kb li b{color:var(--v)}
+.wtabs .card{padding:18px}
+.wtabs .ev2{margin-top:14px}
+.wtabs .ev2 .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--vs);margin-top:8px}
+.wtabs .ev2 code{font:500 14px "JetBrains Mono",monospace;color:var(--ink);white-space:normal}
+.wtabs .ev2 .btn{flex:none}
+.calc{margin-top:20px;padding:24px}
+.calc label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.calc label span{float:right;font:600 15px "JetBrains Mono",monospace;color:var(--v)}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#7c3aed;height:28px}
+.calc .tot{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .tot b{font:900 54px Archivo;font-stretch:125%;letter-spacing:-.03em;color:var(--ink)}
+.calc .tot span{color:var(--mute);font-size:15px}
+.calc .nb{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.kb{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+</head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · Genie 4 × Google AI Studio</div>
+  <h1><span class="serif s1">Lance ton</span><span class="mg" style="font-size:clamp(54px,7.4vw,94px)">GENIE 4</span><span class="blk s3">Un monde jouable</span></h1>
+  <p class="lead">Genie 4, c'est le nouveau modèle de <b>Google DeepMind</b> : tu lui donnes une phrase ou une image, il te sort un <b>monde en 720p, avec le son</b>, dans lequel tu te balades au clavier. Et tu peux le changer en pleine partie, juste en tapant. Voici comment le lancer dans Google AI Studio, ce que ça coûte vraiment, et mes 3 prompts de monde prêts à copier.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="url(#bg1)"/></svg><img src="media/perso/14_hero_saut.webp" alt=""></div>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s"></i></div>
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header><nav class="nav" aria-label="Sommaire"><a href="#essentiel">L&#x27;essentiel</a><a href="#acces">L&#x27;accès</a><a href="#commandes">Les commandes</a><a href="#prompts">Mes prompts</a><a href="#cout">Le coût</a><a href="#usage">Mon usage</a><a href="#regles">Les règles</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>L'accès pas à pas dans Google AI Studio</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Les commandes et comment changer la scène en tapant</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>3 prompts de monde + 9 changements à taper</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Un calculateur pour savoir ce que tu vas payer</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. Je teste les nouveaux outils IA et je partage ce qui marche vraiment : mes prompts, mes réglages, mes résultats.</div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/18_hologramme_timeline.webp" alt=""></div></div>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Ce guide fait partie des ressources que je partage avec la communauté.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/02_diplome_skool.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/04_smartphone_bulles.webp" alt=""></a>
+</div>
+<section id="essentiel"><div class="r">
+ <div class="mono">01 · L'essentiel</div>
+ <h2 class="serif">Genie 4 en chiffres<span class="blk">Ce que tu obtiens, et ses limites</span></h2>
+ <p>Ce n'est pas une vidéo que tu génères puis que tu regardes : c'est un monde calculé image par image pendant que tu joues dedans. Google le pousse pour prototyper des jeux, visualiser des lieux et entraîner des robots. Tu peux partir d'une phrase, d'une image, ou des deux.</p><div class="demos">
+  <figure><div class="vb"><video class="auto" src="media/d_fox.mp4" poster="media/d_fox.jpg" muted loop playsinline preload="metadata"></video></div><figcaption><b>Tu te balades</b>W A S D pour avancer, les flèches pour regarder autour de toi.</figcaption></figure>
+  <figure><div class="vb"><video class="auto" src="media/d_magic.mp4" poster="media/d_magic.jpg" muted loop playsinline preload="metadata"></video><div class="ev">« A flash turns the peacock into a cat »</div></div><figcaption><b>Tu changes la scène en tapant</b>Une phrase en pleine partie, et le monde suit en une ou deux secondes.</figcaption></figure>
+  <figure><div class="vb"><video class="auto" src="media/d_snow.mp4" poster="media/d_snow.jpg" muted loop playsinline preload="metadata"></video><div class="ev">« Heavy, dense continuous snowfall »</div></div><figcaption><b>Même la météo</b>La neige, la pluie, la lumière : tout se change en direct, son compris.</figcaption></figure>
+ </div><p class="cred">Démos officielles · Google DeepMind</p>
+</div><div class="specs"><div class="card sp"><div class="big">720p</div><p>1280 × 720, en 16:9, à 24 images par seconde, avec le son stéréo.</p></div><div class="card sp"><div class="big">120 s</div><p>maximum par session. Le monde est le plus stable sur la première minute.</p></div><div class="card sp"><div class="big">≈ 0,10 $ / s</div><p>soit environ 6 $ la minute, son compris. Il n'y a pas de version gratuite.</p></div><div class="card sp"><div class="big">W A S D</div><p>pour te déplacer, et les flèches pour tourner la caméra.</p></div><div class="card sp"><div class="big">1 à 2 s</div><p>le temps qu'un changement tapé en pleine partie apparaisse.</p></div><div class="card sp"><div class="big">1 image</div><p>16:9 en option pour démarrer ton monde, en plus de ta phrase.</p></div></div></section>
+<section id="acces"><div class="shd"><div class="r">
+ <div class="mono">02 · L'accès</div>
+ <h2 class="serif">Le lancer dans AI Studio<span class="blk">Une clé API payante, et c'est parti</span></h2>
+ <p>Il y a deux façons d'utiliser Genie 4. Ce guide suit la première : tu paies à la seconde, sans abonnement.</p>
+ <div class="two"><div class="card opt"><span class="tg">Ce guide</span><h3>Google AI Studio</h3><p>Le terrain de jeu « Live » de Google AI Studio, avec une clé API Gemini en offre payante. Tu paies chaque seconde de monde générée.</p></div>
+ <div class="card opt mut"><span class="tg">L'autre option</span><h3>Project Genie</h3><p>L'app grand public de Google, réservée aux abonnés Google AI Ultra. Pratique si tu as déjà l'abonnement.</p></div></div>
+ <div class="card" style="padding:18px;margin-top:14px"><ol class="stp">
+  <li>Va sur <b>aistudio.google.com</b> et connecte-toi avec ton compte Google.</li>
+  <li>Crée une <b>clé API</b> depuis le menu des clés (« Get API key »).</li>
+  <li>Active la <b>facturation</b> sur le projet de ta clé : Genie 4 ne marche qu'en offre payante.</li>
+  <li>Ouvre Genie 4 dans le terrain de jeu Live avec le bouton ci-dessous.</li>
+  <li>Choisis un monde de départ, ou colle un de mes prompts, avec une image 16:9 si tu veux. Lance.</li>
+  <li>Quand tu as fini, <b>arrête la session</b> avant de fermer l'onglet : tu paies chaque seconde générée.</li></ol>
+  <a class="go2" href="https://aistudio.google.com/live?model=genie-4" target="_blank" rel="noopener">Ouvrir Genie 4 dans AI Studio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+ <p class="note" style="font-size:14px;color:var(--mute);margin-top:12px">Le modèle tourne depuis les États-Unis, l'Europe de l'Ouest et le Japon : depuis la France, les commandes répondent bien. Mets aussi une alerte de budget sur ton projet Google Cloud pour ne pas avoir de surprise.</p>
+</div><div class="ill pop" style="--c1:#bae6fd;--c2:#a78bfa"><img src="media/perso/17_branche_mcp.webp" alt=""></div></div></section>
+<section id="commandes"><div class="r">
+ <div class="mono">03 · Les commandes</div>
+ <h2 class="serif">Te balader et changer le monde<span class="blk">Le clavier pour bouger, le texte pour tout le reste</span></h2>
+ <div class="card kb"><div><div class="keys"><div></div><div class="ky" data-k="w">W</div><div></div><div class="ky" data-k="a">A</div><div class="ky" data-k="s">S</div><div class="ky" data-k="d">D</div></div>
+   <div class="keys2"><div></div><div class="ky" data-k="au">↑</div><div></div><div class="ky" data-k="al">←</div><div class="ky" data-k="ad">↓</div><div class="ky" data-k="ar">→</div></div></div>
+  <ul><li><b>W A S D</b> : tu avances, tu recules, tu te décales. Ça répond en moins d'une demi-seconde.</li>
+   <li><b>Les flèches</b> : tu tournes la caméra, en haut, en bas, à gauche, à droite.</li>
+   <li><b>Le texte</b> : en pleine partie, tu tapes un changement (« il se met à pleuvoir », « un renard traverse »). Il apparaît en une ou deux secondes.</li>
+   <li><b>Les dialogues</b> : mets la réplique entre guillemets, et le perso la dit avec sa voix.</li></ul></div>
+ <div class="card" style="padding:18px;margin-top:14px"><div class="mono" style="margin-bottom:8px">Pour que tes changements passent</div><ol class="stp">
+  <li>Une phrase courte par changement, qui parle de ce que tu vois déjà à l'écran.</li>
+  <li>Attends 2 secondes avant d'en envoyer un autre, surtout s'il contredit le premier.</li>
+  <li>Si rien ne bouge, renvoie la même phrase : les impulsions courtes et répétées passent mieux.</li>
+  <li>Ne demande pas de changement de plan ou de coupe : le monde perd ses repères.</li></ol></div>
+</div></section>
+<section id="prompts"><div class="shd"><div class="r">
+ <div class="mono">04 · Mes prompts</div>
+ <h2 class="serif">3 mondes prêts à lancer<span class="blk">Et 9 changements à taper en pleine partie</span></h2>
+ <p>Ils sont en anglais : c'est ce qui marche le mieux avec Genie 4. Chaque prompt décrit ce que tu vois à la première personne, le chemin devant toi, la lumière et les sons. Colle le prompt du monde au départ, puis les changements un par un pendant la partie.</p><div class="card tabs wtabs" style="padding:clamp(16px,3vw,24px)"><div role="tablist" aria-label="Les 3 mondes"><button role="tab" aria-controls="pw1" aria-selected="true">Paris sous la pluie</button><button role="tab" aria-controls="pw2" aria-selected="false">Forêt au lever du soleil</button><button role="tab" aria-controls="pw3" aria-selected="false">Le diner américain</button></div><div role="tabpanel" id="pw1">
+   <div class="card"><div class="ph"><div><b>Le prompt du monde · Paris sous la pluie</b><p>Une ruelle de Montmartre, la nuit. Parfait pour tester la lumière et les reflets.</p></div><button class="btn vi" data-copy="w1">Copier le prompt</button></div><pre id="w1">First-person view walking slowly down a narrow cobblestone street in Montmartre, Paris, on a rainy autumn night. Wet cobblestones reflect the warm orange light of old street lamps and small café windows. Rain falls steadily, puddles ripple, a few parked scooters and green metal chairs are stacked outside a closed café. The street leads straight ahead and slightly uphill toward old stone stairs. Cinematic film look: shallow depth of field, warm and cool contrast, fine rain streaks in the lamplight. Audio: footsteps splashing on wet stone, steady rain on café awnings, water dripping from gutters, a distant scooter passing. No people, no readable signs or text.</pre>
+   <div class="ev2"><div class="mono" style="margin-top:6px">3 changements à taper en pleine partie</div><div class="row2"><code id="w1e0">The rain stops and the clouds open, moonlight shines on the wet cobblestones.</code><button class="btn vi" data-copy="w1e0">Copier</button></div><div class="row2"><code id="w1e1">A black cat runs across the street a few meters ahead.</code><button class="btn vi" data-copy="w1e1">Copier</button></div><div class="row2"><code id="w1e2">An old man with an umbrella steps out of a doorway on the right and says &quot;Bonsoir !&quot;</code><button class="btn vi" data-copy="w1e2">Copier</button></div></div></div></div><div role="tabpanel" id="pw2" hidden>
+   <div class="card"><div class="ph"><div><b>Le prompt du monde · Forêt au lever du soleil</b><p>Un sentier dans une forêt nordique. Le plus stable des trois pour un premier essai.</p></div><button class="btn vi" data-copy="w2">Copier le prompt</button></div><pre id="w2">First-person view hiking along a narrow dirt trail through a dense Nordic pine forest at sunrise. Low golden sunlight cuts through thin morning mist between tall trunks, moss and ferns cover the ground, a small stream runs along the right side of the trail. The trail leads straight ahead between the trees. Realistic, photographic, natural colors, soft volumetric light beams. Audio: footsteps on pine needles and dry twigs, birds singing, water trickling in the stream, light wind in the branches. No people, no text.</pre>
+   <div class="ev2"><div class="mono" style="margin-top:6px">3 changements à taper en pleine partie</div><div class="row2"><code id="w2e0">Light snow starts falling through the sunbeams.</code><button class="btn vi" data-copy="w2e0">Copier</button></div><div class="row2"><code id="w2e1">A red fox crosses the trail a few meters ahead.</code><button class="btn vi" data-copy="w2e1">Copier</button></div><div class="row2"><code id="w2e2">Thick fog rolls in between the trees.</code><button class="btn vi" data-copy="w2e2">Copier</button></div></div></div></div><div role="tabpanel" id="pw3" hidden>
+   <div class="card"><div class="ph"><div><b>Le prompt du monde · Le diner américain</b><p>Un décor de film vide, pour faire du repérage et tester un dialogue.</p></div><button class="btn vi" data-copy="w3">Copier le prompt</button></div><pre id="w3">First-person view standing just inside the entrance of an empty 1960s American roadside diner at night. Red vinyl booths along the windows on the left, a long chrome counter with round stools on the right, a black and white checkered floor leading straight to the kitchen door at the back. Pink and blue neon light from outside glows through rain-streaked windows, warm lamps hang over the counter. Cinematic film look, slight film grain, deep shadows. Audio: buzzing neon, rain tapping on the windows, a humming refrigerator, footsteps on the tiled floor. No people, no readable signs or text.</pre>
+   <div class="ev2"><div class="mono" style="margin-top:6px">3 changements à taper en pleine partie</div><div class="row2"><code id="w3e0">A waitress comes out of the kitchen door, looks at me and says &quot;We&#x27;re closing in five minutes.&quot;</code><button class="btn vi" data-copy="w3e0">Copier</button></div><div class="row2"><code id="w3e1">Lightning flashes outside and the lights flicker.</code><button class="btn vi" data-copy="w3e1">Copier</button></div><div class="row2"><code id="w3e2">All the neon lights outside turn red.</code><button class="btn vi" data-copy="w3e2">Copier</button></div></div></div></div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/16_chef_orchestre.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Tu veux apprendre à créer des images et des vidéos IA comme celles-là ?</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/12_clap.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/05_megaphone.webp" alt=""></a>
+</div>
+<section id="cout"><div class="shd"><div class="r">
+ <div class="mono">05 · Le coût</div>
+ <h2 class="serif">Ce que tu vas payer<span class="blk">Calcule avant de lancer</span></h2>
+ <p>Genie 4 se paie à la seconde de monde générée, son compris : environ 0,10 $ la seconde, donc à peu près 6 $ la minute et 12 $ pour une session complète de 2 minutes. Règle le calculateur sur ce que tu comptes faire.</p>
+ <div class="card calc"><label for="cs">Durée d'une session <span id="csv">60 s</span></label><input id="cs" type="range" min="10" max="120" step="10" value="60">
+  <label for="cn">Nombre de sessions <span id="cnv">3</span></label><input id="cn" type="range" min="1" max="20" step="1" value="3">
+  <div class="tot"><b id="ctot">≈ 18,00 $</b><span id="cmin">3,0 min de monde généré</span></div>
+  <p class="nb">Estimation au tarif de Google d'environ 0,10 $ par seconde, hors taxes. Ta facture réelle s'affiche dans la console Google Cloud.</p></div>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#c4b5fd"><img src="media/perso/19_pile_cartes.webp" alt=""></div></div></section>
+<section id="usage"><div class="shd"><div class="r">
+ <div class="mono">06 · Mon usage</div>
+ <h2 class="serif">Le repérage avant le tournage<span class="blk">Comment je m'en sers comme AI filmmaker</span></h2>
+ <p>Pour moi, le vrai intérêt, c'est le repérage. Avant de générer ton premier plan, tu explores ton décor comme si tu y étais : tu cherches tes angles, tu regardes où tombe la lumière, tu changes la météo pour voir ce qui rend le mieux. Ensuite, tu fais des captures des meilleurs points de vue et tu t'en sers comme références de décor pour tes images et tes vidéos.</p>
+ <div class="card" style="padding:18px;margin-top:14px"><ol class="stp">
+  <li>Décris ton décor avec un prompt de monde (le diner, par exemple).</li>
+  <li>Balade-toi et note les 3 ou 4 angles qui marchent le mieux.</li>
+  <li>Teste les variantes en tapant : jour, nuit, pluie, néons rouges.</li>
+  <li>Fais une capture d'écran de chaque angle retenu.</li>
+  <li>Utilise ces captures comme références de décor dans tes prompts image et vidéo.</li></ol></div>
+</div><div class="ill pop" style="--c1:#bbf7d0;--c2:#a78bfa"><img src="media/perso/11_laptop_bobines.webp" alt=""></div></div></section>
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono">07 · Les règles</div>
+ <h2 class="serif">Ce qui fait la différence<span class="blk">Pour des mondes qui tiennent</span></h2>
+ <ol class="rules"><li class="card"><h3>Écris à la première personne</h3><p>Décris ce que tu vois devant toi, le chemin à suivre, les matières et la lumière. Plus c'est concret, plus le monde tient.</p></li><li class="card"><h3>Mets du son dans ton prompt</h3><p>Les bruits de matières marchent le mieux : des pas sur le gravier, la pluie sur un auvent, l'eau qui clapote.</p></li><li class="card"><h3>Un seul chemin, vers l'avant</h3><p>Garde la caméra sur un chemin ou un objet. Si tu te retournes trop longtemps, les détails derrière toi peuvent changer.</p></li><li class="card"><h3>Pas de vraies personnes ni de marques</h3><p>Les prompts ou images avec des personnes réelles, des célébrités ou des marques peuvent être bloqués. Évite aussi le texte lisible : il se déforme.</p></li><li class="card"><h3>Arrête toujours ta session</h3><p>Tu paies chaque seconde. Arrête la session dès que tu as ce qu'il te faut, ne laisse pas tourner l'onglet.</p></li></ol>
+ <div class="five card"><div class="mono" style="margin-bottom:10px">La méthode, en cinq lignes</div><ol><li>Crée ta clé API dans Google AI Studio et active la facturation.</li><li>Ouvre Genie 4 dans le terrain de jeu Live.</li><li>Colle un prompt de monde, avec une image 16:9 si tu veux.</li><li>Balade-toi au clavier et tape un changement à la fois.</li><li>Arrête la session dès que tu as ce qu'il te faut.</li></ol></div>
+ <div class="five card"><div class="mono" style="margin-bottom:4px">Ta checklist avant de lancer</div><div class="chk"><label><input type="checkbox"><span>Ta clé API est en offre payante</span></label><label><input type="checkbox"><span>Une alerte de budget est en place</span></label><label><input type="checkbox"><span>Ton prompt est écrit à la première personne</span></label><label><input type="checkbox"><span>Il y a des sons dans ton prompt</span></label><label><input type="checkbox"><span>Pas de vraie personne, de marque ni de texte lisible</span></label><label><input type="checkbox"><span>Tu sais comment arrêter la session</span></label></div></div>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#f9a8d4"><img src="media/perso/09_loupe.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Le guide t'a servi ? La suite se passe ici.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/10_double_pouce.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/01_pointe_vers_le_bas.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Infos relevées le 28 novembre 2026 · Accès, commandes, limites et tarif : <a href="https://aistudio.google.com/docs/genie" target="_blank" rel="noopener">documentation Genie 4 de Google AI Studio</a> et <a href="https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/" target="_blank" rel="noopener">annonce Google du 19 novembre 2026</a> · Démos : Google DeepMind · Je ne suis pas affilié à Google.</footer>
+</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* calculateur */
+const s=$("#cs"),n=$("#cn");
+if(s&&n){const up=()=>{const sec=+s.value,nb=+n.value,t=sec*nb*0.10;$("#csv").textContent=sec+" s";$("#cnv").textContent=nb;$("#ctot").textContent="≈ "+t.toFixed(2).replace(".",",")+" $";$("#cmin").textContent=(sec*nb/60).toFixed(1).replace(".",",")+" min de monde généré"};s.addEventListener("input",up);n.addEventListener("input",up);up()}
+/* touches qui s'animent */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const seq=["w","w","d","w","a","w","au","al"];let i=0;
+if(!red)setInterval(()=>{$$(".ky").forEach(k=>k.classList.remove("on"));const k=$('.ky[data-k="'+seq[i%seq.length]+'"]');if(k)k.classList.add("on");i++},520);
+}
+</script>
+</body></html>
