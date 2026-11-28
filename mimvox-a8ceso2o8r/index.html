@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimvox · ta voix dans 60 langues</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide Mimvox · m_wrld_d">
+<meta property="og:description" content="Le guide complet de Mimvox, le repo GitHub qui clone ta voix sur ton ordi : installation sur Mac, ta voix en une minute, 60 langues, doublage de vidéos et livres audio.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/mimvox-a8ceso2o8r/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/mimvox-a8ceso2o8r/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/mimvox-a8ceso2o8r/thumb.png">
+<meta name="description" content="Le guide complet de Mimvox, le repo GitHub qui clone ta voix sur ton ordi : installation sur Mac, ta voix en une minute, 60 langues, doublage de vidéos et livres audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guide d'AI filmmaker, net, calme, concret, tutoiement
+   IDEA: la fiche technique d'un labo vidéo posée sur la planche à points de ses miniatures
+   PICTURE: le Reel en tête, puis des comparateurs à volet MAGI-2 / Seedance sur ses vrais tests
+   COLOUR and TYPE: blanc à points, encre #111114, violet #6D28D9, halo lavande ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono
+   LAYOUT: colonne de lecture 760px, widgets élargis à 1080px, CTA Skool + WhatsApp en cartes doubles répétées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+</style>
+<style>
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.demos figure{margin:0}
+.demos .vb{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 44px -30px var(--sh),0 0 0 1px var(--line)}
+.demos.v916 .vb{aspect-ratio:9/16}
+.demos.v169 .vb{aspect-ratio:16/9}
+.demos video,.demos img{width:100%;height:100%;object-fit:cover;display:block}
+.demos figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.demos figcaption b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.cred{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.shot{margin:18px 0 0}
+.shot img{width:100%;display:block;border-radius:16px;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line)}
+.shot figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.opt{padding:20px 20px 18px}
+.opt .tg{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:8px;padding:4px 8px;margin-bottom:10px;background:var(--vs);color:var(--v)}
+.opt.mut .tg{background:var(--bg);color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.opt h3{margin:0 0 6px;font-size:21px}
+.opt p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.go2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px;margin-top:16px}
+.go2 svg{width:18px;height:18px}
+.go2.ghost{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;font-size:15px;line-height:1.45}
+.tbl th{text-align:left;font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:0 12px 10px}
+.tbl td{padding:14px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:800;white-space:nowrap}
+.warn{margin-top:16px;padding:16px 18px;border-radius:16px;background:light-dark(#fff7ed,#2a1a0e);box-shadow:0 0 0 1px light-dark(#fed7aa,#5b3413);font-size:15px;line-height:1.55}
+.warn b{color:light-dark(#9a3412,#fdba74)}
+.cardp{padding:18px;margin-top:14px}
+.mono2{font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.nosnd .snd{display:none!important}
+@media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.demos.v916{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.demos.v916 figcaption{font-size:12.5px}.demos.v916 figcaption b{font-size:13.5px}.two{grid-template-columns:minmax(0,1fr)}.tbl td:first-child{white-space:normal}}
+</style></head><body class="nosnd">
+</head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · Repo GitHub Mimvox</div>
+  <h1><span class="serif s1">Clone ta voix avec</span><span class="mg" style="font-size:clamp(52px,7.2vw,92px)">MIMVOX</span><span class="blk s3">Gratuit et 100 % local</span></h1>
+  <p class="lead">Mimvox est une app gratuite qui <b>clone ta voix sur ton propre ordi</b>. Tu lis un texte une minute, et tu peux ensuite faire dire n'importe quoi à ta voix, en français, en anglais ou dans <b>une soixantaine d'autres langues</b>. Elle double aussi tes vidéos et lit des livres entiers. Rien ne part sur internet.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="url(#bg1)"/></svg><img src="media/perso/13_hero_showman.webp" alt=""></div>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s"></i></div>
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header><nav class="nav" aria-label="Sommaire"><a href="#essentiel">L&#x27;essentiel</a><a href="#installer">Installer</a><a href="#voix">Ta voix</a><a href="#langues">Les langues</a><a href="#doubler">Doubler une vidéo</a><a href="#regles">Les règles</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>L'installation sur Mac, Windows ou Linux</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg>Ta voix clonée en une minute, ou entraînée pour plus de ressemblance</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9"/><path d="M8.5 3v2c0 4-2 7-5 8.5"/><path d="M6 9c1 2.5 3 4 6 5"/><path d="m13 21 4-9 4 9"/><path d="M14.5 18h5"/></svg>Ta voix dans une autre langue</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Le doublage de tes vidéos, musique gardée</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. Je teste les nouveaux outils IA et je partage ce qui marche vraiment : mes prompts, mes réglages, mes résultats.</div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/18_hologramme_timeline.webp" alt=""></div></div>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Ce guide fait partie des ressources que je partage avec la communauté.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/02_diplome_skool.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/04_smartphone_bulles.webp" alt=""></a>
+</div>
+<section id="essentiel"><div class="r">
+ <div class="mono">01 · L'essentiel</div>
+ <h2 class="serif">Mimvox en chiffres<span class="blk">Ce que tu obtiens, et ce qu'il te faut</span></h2>
+ <p>Mimvox est un projet open source sur GitHub. Tes enregistrements, tes modèles de voix et les voix générées restent sur ton ordi : pas de compte, pas de cloud. Internet ne sert qu'une fois, pour télécharger les modèles à l'installation.</p><figure class="shot"><video class="auto" src="media/mv_demo.mp4" poster="media/mv_demo.jpg" muted loop playsinline preload="metadata" style="width:100%;display:block;border-radius:16px;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line)"></video><figcaption>L'app en action : enregistrement, entraînement, synthèse, livre audio et doublage · démo du README de Mimvox</figcaption></figure>
+</div><div class="specs"><div class="card sp"><div class="big">~60 langues</div><p>dont le français, l'anglais, l'allemand et l'espagnol, avec ta voix.</p></div><div class="card sp"><div class="big">1 min</div><p>de lecture suffit pour une première voix, sans entraînement.</p></div><div class="card sp"><div class="big">0 cloud</div><p>tout tourne sur ton ordi, et l'app marche ensuite hors ligne.</p></div><div class="card sp"><div class="big">Mac M1+</div><p>ou un PC avec une carte NVIDIA de 8 Go conseillée.</p></div><div class="card sp"><div class="big">13 à 33 Go</div><p>d'espace disque, selon les options que tu installes.</p></div><div class="card sp"><div class="big">Gratuit</div><p>pour un usage perso. Pas d'usage commercial.</p></div></div></section>
+<section id="installer"><div class="shd"><div class="r">
+ <div class="mono">02 · Installer</div>
+ <h2 class="serif">L'installer sur ton ordi<span class="blk">Un fichier à télécharger, l'app fait le reste</span></h2>
+ <div class="card" style="padding:6px 8px 8px"><table class="tbl"><tr><th>Ton ordi</th><th>Le fichier</th><th>Ce que tu fais</th></tr><tr><td>Mac (puce Apple, M1 ou plus)</td><td>le <b>.dmg</b> Apple Silicon</td><td>Ouvre-le et glisse Mimvox dans Applications.</td></tr><tr><td>Windows (x64)</td><td>le <b>setup.exe</b></td><td>Lance-le, pas besoin des droits administrateur.</td></tr><tr><td>Linux (x64)</td><td>l'<b>.AppImage</b> ou le <b>.deb</b></td><td>Rends l'AppImage exécutable, ou installe le .deb.</td></tr></table></div><div class="card cardp"><div class="mono2">Pas à pas</div><ol class="stp"><li>Télécharge le fichier de ton système sur la page <b>Releases</b> officielle du repo (bouton ci-dessous).</li><li>Mac : au premier lancement, macOS bloque l'app car elle n'est pas signée. Fais <b>clic droit sur Mimvox</b> dans Applications, <b>Ouvrir</b>, puis <b>Ouvrir</b> encore.</li><li>Dans l'app, choisis ce que tu installes : « Only what is required » pour commencer léger (environ 13 Go), ou tout pour la traduction, l'entraînement et le doublage (environ 33 Go).</li><li>Lance <b>Run setup</b> et laisse l'app télécharger le moteur et les modèles. Tu pourras ajouter une option plus tard en un clic.</li></ol></div><div class="card" style="padding:18px;margin-top:14px"><div class="ph"><div><b>Si macOS refuse encore d'ouvrir l'app</b><p>La commande donnée par la doc de Mimvox, à lancer une seule fois dans le Terminal.</p></div><button class="btn vi" data-copy="xattr">Copier</button></div><pre id="xattr">xattr -dr com.apple.quarantine /Applications/Mimvox.app</pre></div><div class="warn"><b>Sécurité :</b> télécharge l'app uniquement depuis la page Releases officielle du repo. La commande ci-dessus retire le blocage de macOS pour cette app : ne la lance jamais sur un fichier venu d'ailleurs.</div><a class="go2" href="https://github.com/tarpetos/mimvox/releases/latest" target="_blank" rel="noopener">Télécharger Mimvox (Releases)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+</div><div class="ill pop" style="--c1:#bae6fd;--c2:#a78bfa"><img src="media/perso/17_branche_mcp.webp" alt=""></div></div></section>
+<section id="voix"><div class="shd"><div class="r">
+ <div class="mono">03 · Ta voix</div>
+ <h2 class="serif">Cloner ta voix<span class="blk">En une minute, ou entraînée pour coller encore plus</span></h2>
+ <p>Dans l'onglet <b>Record</b>, tu as deux façons de donner ta voix à l'app : glisser des enregistrements que tu as déjà (un vocal, une vidéo de toi), ou lire un texte à l'écran. Les textes de lecture existent en français.</p><div class="card" style="padding:6px 8px 8px"><table class="tbl"><tr><th>Preset</th><th>Lecture</th><th>Ce que tu obtiens</th></tr><tr><td>Quick</td><td>environ 1 min</td><td>Ta voix marche tout de suite, sans entraînement.</td></tr><tr><td>Standard</td><td>6 à 7 min</td><td>Une voix entraînée, la configuration recommandée.</td></tr><tr><td>Pro</td><td>15 à 20 min</td><td>La plus grande ressemblance.</td></tr></table></div><div class="card cardp"><ol class="stp"><li>Va dans <b>Record</b>, choisis le preset et la langue de lecture.</li><li>Place ton micro à 15-20 cm de ta bouche, dans une pièce calme.</li><li>Lis le texte à l'écran : l'app vérifie chaque prise (trop bas, saturé, bruit) et te dit quoi refaire.</li><li>Avec Standard ou Pro, appuie sur <b>Train</b> pour entraîner ta voix.</li></ol></div><figure class="shot"><img src="media/mv_record.jpg" alt="L&#x27;enregistrement guidé, partie par partie · capture du README" loading="lazy"><figcaption>L'enregistrement guidé, partie par partie · capture du README</figcaption></figure>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/05_megaphone.webp" alt=""></div></div></section>
+<section id="langues"><div class="shd"><div class="r">
+ <div class="mono">04 · Les langues</div>
+ <h2 class="serif">Ta voix dans une autre langue<span class="blk">Tu tapes, elle parle</span></h2>
+ <div class="card cardp"><ol class="stp"><li>Ouvre <b>Speak</b>.</li><li>Choisis la langue du texte (par exemple l'allemand).</li><li>Tape ou colle ton texte, puis lance la génération : la voix sort au fur et à mesure.</li><li>Exporte le résultat en WAV, MP3 ou un autre format depuis l'historique.</li></ol></div><div class="warn"><b>Pour un accent plus naturel :</b> ta voix garde l'accent de ta langue d'enregistrement. Si tu peux, ajoute un court extrait de toi qui parle dans la langue visée, l'app s'en sert pour cette langue.</div><figure class="shot"><img src="media/mv_speak.jpg" alt="Speak : ton texte, la langue, et le résultat avec ta voix · capture du README" loading="lazy"><figcaption>Speak : ton texte, la langue, et le résultat avec ta voix · capture du README</figcaption></figure>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#c4b5fd"><img src="media/perso/16_chef_orchestre.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Tu veux apprendre à créer des images et des vidéos IA comme celles-là ?</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/12_clap.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/05_megaphone.webp" alt=""></a>
+</div>
+<section id="doubler"><div class="shd"><div class="r">
+ <div class="mono">05 · Doubler une vidéo</div>
+ <h2 class="serif">Tes vidéos dans une autre langue<span class="blk">Avec ta voix, et ta musique d'origine</span></h2>
+ <p><b>Redub</b> prend une de tes vidéos, transcrit ce que tu dis, le traduit et le redit avec ta voix, phrase par phrase, au bon moment. La musique et les bruitages d'origine sont gardés sous ta nouvelle voix.</p><div class="card" style="padding:6px 8px 8px"><table class="tbl"><tr><th>Mode</th><th>Ce qu'il fait</th></tr><tr><td>Translate &amp; dub</td><td>Traduit et double ta vidéo dans la langue choisie, avec ta voix. C'est le mode par défaut.</td></tr><tr><td>Re-speak</td><td>Transcrit, te laisse corriger le texte, puis le redit avec ta voix.</td></tr><tr><td>Convert voice</td><td>Garde la prise d'origine et remplace juste le timbre (voix entraînée nécessaire).</td></tr></table></div><div class="card cardp"><div class="mono2">Pas à pas</div><ol class="stp"><li>Ouvre <b>Redub</b> et glisse ta vidéo.</li><li>Choisis <b>Translate &amp; dub</b>, la langue de départ et la langue d'arrivée.</li><li>Lance : tu récupères une copie de ta vidéo avec ta voix traduite.</li></ol></div><p style="margin-top:14px">Il te faut les options « Translation » et « Music removal » : si elles manquent, un bouton <b>Install</b> apparaît directement dans Redub. Bonus : le mode <b>Book</b> lit un livre entier (EPUB, PDF, etc.) avec ta voix, un fichier par chapitre.</p><figure class="shot"><img src="media/mv_redub.jpg" alt="Redub : une vidéo traduite et doublée avec ta voix · capture du README" loading="lazy"><figcaption>Redub : une vidéo traduite et doublée avec ta voix · capture du README</figcaption></figure>
+</div><div class="ill pop" style="--c1:#bbf7d0;--c2:#a78bfa"><img src="media/perso/11_laptop_bobines.webp" alt=""></div></div></section>
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono">06 · Les règles</div>
+ <h2 class="serif">Ce qui fait la différence<span class="blk">Les règles à respecter</span></h2>
+ <ol class="rules"><li class="card"><h3>Uniquement ta voix</h3><p>Clone seulement ta voix, ou celle de quelqu'un qui t'a donné son accord clair, idéalement par écrit. Jamais une voix prise dans une vidéo ou un appel.</p></li><li class="card"><h3>Pas d'usage commercial</h3><p>Les modèles de voix et le code sont sous licence non commerciale : pas de voix clonée dans une pub pour un client.</p></li><li class="card"><h3>Dis que c'est une voix de synthèse</h3><p>Si tu publies un son généré, précise-le quand c'est attendu.</p></li><li class="card"><h3>Même micro, même pièce</h3><p>Garde le même micro et la même pièce pour toutes les parties de ton enregistrement.</p></li><li class="card"><h3>Une version de début de projet</h3><p>Le développeur prévient qu'il peut y avoir des bugs. Garde une copie de tes enregistrements importants.</p></li></ol>
+ <div class="five card"><div class="mono" style="margin-bottom:10px">La méthode, en cinq lignes</div><ol><li>Télécharge Mimvox depuis Releases.</li><li>Installe le moteur avec Run setup.</li><li>Lis le preset Quick (1 min).</li><li>Tape ton texte dans Speak, dans la langue voulue.</li><li>Double tes vidéos avec Redub.</li></ol></div>
+ <div class="five card"><div class="mono" style="margin-bottom:4px">Ta checklist avant de te lancer</div><div class="chk"><label><input type="checkbox"><span>Ton ordi a une puce Apple ou une carte NVIDIA de 8 Go</span></label><label><input type="checkbox"><span>Tu as au moins 13 Go de libre</span></label><label><input type="checkbox"><span>L'app vient de la page Releases officielle</span></label><label><input type="checkbox"><span>Tu enregistres uniquement ta voix</span></label><label><input type="checkbox"><span>Ton micro est à 15-20 cm</span></label><label><input type="checkbox"><span>Ton usage reste perso</span></label></div></div>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#f9a8d4"><img src="media/perso/09_loupe.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Le guide t'a servi ? La suite se passe ici.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/10_double_pouce.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/01_pointe_vers_le_bas.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Infos relevées le 28 novembre 2026 · <a href="https://github.com/tarpetos/mimvox" target="_blank" rel="noopener">README de Mimvox</a> et <a href="https://github.com/tarpetos/mimvox/blob/master/docs/usage.md" target="_blank" rel="noopener">guide d'utilisation</a> · Captures : README de Mimvox · Je ne suis pas affilié au projet.</footer>
+</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+</script>
+</body></html>
