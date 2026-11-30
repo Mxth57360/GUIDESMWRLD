@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contenu en auto · Higgsfield × Claude</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide contenu automatisé · m_wrld_d">
+<meta property="og:description" content="Ma méthode pour produire une série de vidéos en automatique avec seulement Higgsfield et Claude : le branchement MCP, mon prompt maître, la production en série, la publication et le coût.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/contenu-auto-k1hnesnh14/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/contenu-auto-k1hnesnh14/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/contenu-auto-k1hnesnh14/thumb.png">
+<meta name="description" content="Ma méthode pour produire une série de vidéos en automatique avec seulement Higgsfield et Claude : le branchement MCP, mon prompt maître, la production en série, la publication et le coût.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: guide d'AI filmmaker, net, calme, concret, tutoiement
+   IDEA: la fiche technique d'un labo vidéo posée sur la planche à points de ses miniatures
+   PICTURE: le Reel en tête, puis des comparateurs à volet MAGI-2 / Seedance sur ses vrais tests
+   COLOUR and TYPE: blanc à points, encre #111114, violet #6D28D9, halo lavande ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono
+   LAYOUT: colonne de lecture 760px, widgets élargis à 1080px, CTA Skool + WhatsApp en cartes doubles répétées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+
+
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.demos figure{margin:0}
+.demos .vb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 44px -30px var(--sh),0 0 0 1px var(--line)}
+.demos video{width:100%;height:100%;object-fit:cover;display:block}
+.demos figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.demos figcaption b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.demos .ev{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(12,11,16,.72);backdrop-filter:blur(8px);color:#fff;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.02em}
+.cred{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.opt{padding:20px 20px 18px}
+.opt .tg{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:8px;padding:4px 8px;margin-bottom:10px;background:var(--vs);color:var(--v)}
+.opt.mut .tg{background:var(--bg);color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.opt h3{margin:0 0 6px;font-size:21px}
+.opt p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.go2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px;margin-top:16px}
+.go2 svg{width:18px;height:18px}
+.kb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:22px}
+.keys{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px}
+.keys2{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px;margin-top:14px}
+.ky{display:grid;place-items:center;border-radius:12px;background:var(--card);box-shadow:0 5px 0 var(--line),0 0 0 1.5px var(--line);font:900 20px Archivo;font-stretch:125%;color:var(--ink);transition:transform .12s,background .12s,color .12s}
+.ky.on{transform:translateY(4px);box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--v);background:var(--v);color:#fff}
+.kb ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.kb li b{color:var(--v)}
+.wtabs .card{padding:18px}
+.wtabs .ev2{margin-top:14px}
+.wtabs .ev2 .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--vs);margin-top:8px}
+.wtabs .ev2 code{font:500 14px "JetBrains Mono",monospace;color:var(--ink);white-space:normal}
+.wtabs .ev2 .btn{flex:none}
+.calc{margin-top:20px;padding:24px}
+.calc label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.calc label span{float:right;font:600 15px "JetBrains Mono",monospace;color:var(--v)}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#7c3aed;height:28px}
+.calc .tot{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .tot b{font:900 54px Archivo;font-stretch:125%;letter-spacing:-.03em;color:var(--ink)}
+.calc .tot span{color:var(--mute);font-size:15px}
+.calc .nb{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.kb{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<style>
+.pr2{margin-top:14px;padding:16px 18px}
+.pr2 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pr2 .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.pr2 pre{max-height:none}
+.tg2{display:inline-block;font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:3px 8px;margin-bottom:6px;background:var(--vs);color:var(--v)}
+.flw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;position:relative}
+.fl{padding:18px 18px 16px;position:relative}
+.fl .fh{display:flex;justify-content:space-between;align-items:center}
+.fl .n{font-weight:900;font-stretch:125%;font-size:30px;color:var(--v);line-height:1}
+.fl img{width:48px;height:48px;object-fit:contain;border-radius:14px;background:var(--vs);padding:6px}
+.fl:first-child img{border-radius:50%;padding:0;object-fit:cover}
+.fl h3{margin:12px 0 6px}.fl p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.fl:not(:last-child):after{content:"";position:absolute;right:-12px;top:38px;width:12px;height:2px;background:var(--v)}
+.cpy .btn{flex:none}
+.dag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.dag figure{margin:0;padding:8px}.dag img{width:100%;border-radius:12px;display:block;aspect-ratio:9/16;object-fit:cover}
+.dag figcaption{padding:8px 4px 2px;font-size:14px}
+.plc{margin-top:14px;padding:10px}.plc img{width:100%;border-radius:12px;display:block}
+.eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.vid9.sm{transform:none;border-radius:16px}
+.eps .vid9:nth-child(odd){transform:rotate(-1.2deg)}.eps .vid9:nth-child(even){transform:rotate(1.2deg)}
+.ths{display:flex;gap:10px;overflow-x:auto;margin-top:16px;padding:4px 2px 12px;scrollbar-width:thin}
+.ths img{flex:none;width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;box-shadow:0 16px 30px -20px var(--sh)}
+.bld input[type=text]{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.calc2{padding:clamp(18px,3vw,26px);margin-top:20px}
+.calc2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.calc2 label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.calc2 output{float:right;color:var(--v);font-weight:800}
+.calc2 input[type=range]{width:100%;accent-color:#7c3aed}
+.calc2 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.calc2 .res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.calc2 .res .n{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.calc2 .res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.warn{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:color-mix(in srgb,#f59e0b 14%,transparent);font-size:15.5px;line-height:1.5}
+@media(max-width:860px){.flw{grid-template-columns:repeat(2,minmax(0,1fr))}.fl:after{display:none}.dag,.eps{grid-template-columns:repeat(2,minmax(0,1fr))}.calc2 .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.calc2 .res{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · Higgsfield × Claude</div>
+  <h1><span class="serif s1">Ta chaîne de contenu</span><span class="mg" style="font-size:clamp(52px,7vw,90px)">EN AUTO</span><span class="blk s3">Avec seulement Higgsfield et Claude</span></h1>
+  <p class="lead">Tu as forcément vu passer ces séries de vidéos IA qui inondent les réseaux. Voici ma méthode exacte : <b>Claude branché à Higgsfield</b>, un concept, une DA validée, et des épisodes qui sortent <b>en série, tous les jours</b>. C'est comme ça que je fais tourner ma série de mini-histoires.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="url(#bg1)"/></svg><img src="media/perso/17_branche_mcp.webp" alt=""></div>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s"></i></div>
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header><nav class="nav" aria-label="Sommaire"><a href="#principe">Le principe</a><a href="#branchement">Le branchement</a><a href="#concept">Ton prompt maître</a><a href="#da">La DA</a><a href="#production">La production</a><a href="#publication">La publication</a><a href="#cout">Le coût</a><a href="#regles">Les règles</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>Brancher Claude à Higgsfield en 2 minutes</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Un générateur de prompt maître pour ton concept</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>La boucle de production en série, avec mes prompts</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Un calculateur de crédits par jour et par mois</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. J'utilise cette méthode pour ma série de mini-histoires vraies : plus de 10 millions de vues cumulées en trois semaines sur mes comptes.</div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/11_laptop_bobines.webp" alt=""></div></div>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Ce guide fait partie des ressources que je partage avec la communauté.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/02_diplome_skool.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/04_smartphone_bulles.webp" alt=""></a>
+</div>
+<section id="principe"><div class="r">
+ <div class="mono">01 · Le principe</div>
+ <h2 class="serif">Toi, Claude et un studio<span class="blk">Qui fait quoi dans la machine</span></h2>
+ <p>Tu ne génères plus tes vidéos une par une. Tu donnes un concept à Claude, et c'est lui qui pilote Higgsfield : il écrit, il génère, il vérifie, il assemble. Toi, tu valides aux moments qui comptent.</p>
+</div><div class="flw"><div class="card fl"><div class="fh"><span class="n">01</span><img src="media/avatar.jpg" alt=""></div><h3>Toi</h3><p>Tu apportes le concept : le format, le thème, le style. C'est la seule vraie décision.</p></div><div class="card fl"><div class="fh"><span class="n">02</span><img src="media/claude.svg" alt=""></div><h3>Claude</h3><p>Le réalisateur. Il écrit les scripts, propose la DA, découpe les plans, écrit chaque prompt et vérifie les raccords.</p></div><div class="card fl"><div class="fh"><span class="n">03</span><img src="media/png_higgsfield_glyph_noir.png" alt=""></div><h3>Higgsfield</h3><p>Le studio. Branché en MCP, il génère les images, les vidéos et la voix que Claude lui demande.</p></div><div class="card fl"><div class="fh"><span class="n">04</span><img src="media/perso/04_smartphone_bulles.webp" alt=""></div><h3>Tes réseaux</h3><p>Claude te livre les épisodes prêts à poster, ou les programme directement sur tes comptes.</p></div></div></section>
+<section id="branchement"><div class="shd"><div class="r">
+ <div class="mono">02 · Le branchement</div>
+ <h2 class="serif">Brancher Claude à Higgsfield<span class="blk">Une fois, et c'est fait pour toujours</span></h2>
+ <p>Ça passe par le <b>connecteur MCP</b> de Higgsfield : pas de code, pas de clé API. Il te faut un abonnement Higgsfield payant actif et un compte Claude.</p>
+ <div class="card cpy"><code id="mcpurl">https://mcp.higgsfield.ai/mcp</code><button class="btn vi" data-copy="mcpurl">Copier l'adresse</button></div>
+ <div class="card" style="padding:18px;margin-top:14px"><ol class="stp"><li><b>Ouvre les connecteurs de Claude</b><br>Sur claude.ai ou dans l'app Claude : Paramètres, puis Connecteurs.</li><li><b>Ajoute un connecteur personnalisé</b><br>Clique sur « Ajouter un connecteur personnalisé », nomme-le <b>Higgsfield</b> et colle l'adresse ci-dessous.</li><li><b>Connecte ton compte Higgsfield</b><br>Clique sur Connecter : une fenêtre Higgsfield s'ouvre. Connecte-toi et autorise. Si tu es déjà connecté sur higgsfield.ai, c'est automatique.</li><li><b>Fais un test</b><br>Ouvre une nouvelle conversation et demande : « Quel est mon solde de crédits Higgsfield ? ». Si Claude te répond avec ton solde, c'est branché.</li></ol></div>
+ <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>Chaque génération lancée par Claude utilise tes crédits Higgsfield : les générations illimitées ou gratuites ne s'appliquent pas via le connecteur. Si Claude n'utilise pas Higgsfield, ouvre une nouvelle conversation et cite Higgsfield dans ta demande.</div></div>
+</div><div class="ill pop" style="--c1:#bae6fd;--c2:#a78bfa"><img src="media/perso/17_branche_mcp.webp" alt=""></div></div></section>
+<section id="concept"><div class="r">
+ <div class="mono">03 · Ton prompt maître</div>
+ <h2 class="serif">Décris ton concept<span class="blk">Le générateur écrit le prompt à coller dans Claude</span></h2>
+ <p>C'est le prompt qui lance toute la série. Remplis les champs (ils sont pré-remplis avec ma série de mini-histoires), copie le résultat, et colle-le dans une nouvelle conversation Claude avec Higgsfield activé.</p>
+</div>
+ <div class="card bld">
+  <div>
+   <div class="f"><label for="b-format">Le format de la série</label><input type="text" id="b-format" value="des mini-histoires vraies racontées en voix off"><small>Ex. : faits insolites, naissance de marques, quiz, histoires d'horreur…</small></div>
+   <div class="f"><label for="b-theme">Le thème</label><input type="text" id="b-theme" value="des survivants et des moments improbables de l'Histoire"></div>
+   <div class="f"><label for="b-style">Le style visuel</label><select id="b-style"><option value="2D illustré façon cartoon, personnages très caricaturés, couleurs chaudes, éclairage cinématique" selected>2D illustré cartoon</option><option value="3D caricaturée façon film d'animation, personnages expressifs dans un monde réaliste">3D caricaturée</option><option value="réaliste cinématique, rendu film 35 mm, éclairage dramatique">Réaliste cinéma</option><option value="papier découpé et collage, textures de papier, animation image par image">Papier découpé</option></select></div>
+   <div class="f"><label for="b-duree">La durée d'un épisode</label><select id="b-duree"><option>30 secondes</option><option selected>1 minute</option><option>1 minute 15</option></select></div>
+   <div class="f"><label for="b-langue">La langue de la voix off</label><select id="b-langue"><option selected>anglais</option><option>français</option><option>espagnol</option></select></div>
+   <div class="f"><label for="b-plat">Tes plateformes</label><input type="text" id="b-plat" value="TikTok, YouTube Shorts et Facebook"></div>
+  </div>
+  <div class="out"><div class="oh"><span class="mono">Ton prompt maître</span><button class="btn vi" data-copy="b-out">Copier le prompt</button></div><pre id="b-out"></pre></div>
+ </div>
+</section>
+<section id="da"><div class="r">
+ <div class="mono">04 · La DA</div>
+ <h2 class="serif">Claude propose, tu choisis<span class="blk">Puis une DA verrouillée pour toute la série</span></h2>
+ <p>À l'étape 1 du prompt maître, Claude génère plusieurs directions sur le même sujet et tu choisis. Ensuite, il écrit la <b>bible de la série</b>, et chaque prompt d'image et de vidéo la reprend. Voici la DA de ma série, déclinée sur quatre épisodes : même trait, même palette, mêmes expressions. C'est ce qui donne l'impression d'une vraie chaîne.</p>
+</div><div class="dag"><figure class="card"><img src="media/da/var_a.jpg" alt="Hiroshima, 1945"><figcaption><b>Hiroshima, 1945</b></figcaption></figure><figure class="card"><img src="media/da/var_b.jpg" alt="Le soldat à l'épée"><figcaption><b>Le soldat à l'épée</b></figcaption></figure><figure class="card"><img src="media/da/var_c.jpg" alt="L'ours soldat"><figcaption><b>L'ours soldat</b></figcaption></figure><figure class="card"><img src="media/da/var_d.jpg" alt="La guerre des émeus"><figcaption><b>La guerre des émeus</b></figcaption></figure></div>
+<div class="r"><p style="margin-top:20px">Pour chaque épisode, Claude crée aussi les planches des personnages en Seedream 5.5, qu'il cite ensuite en référence dans chaque plan animé. C'est ce qui garde le même visage d'un plan à l'autre.</p></div>
+<div class="card plc" style="max-width:760px"><img src="media/da/planche.jpg" alt="Planche personnage"></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Tu veux apprendre à monter ta propre machine à contenu ?</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/12_clap.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/05_megaphone.webp" alt=""></a>
+</div>
+<section id="production"><div class="r">
+ <div class="mono">05 · La production</div>
+ <h2 class="serif">Les épisodes en série<span class="blk">La boucle que Claude répète à chaque vidéo</span></h2>
+ <p>Une fois la bible validée, chaque épisode suit la même boucle : le script, le découpage en plans, les planches, les plans animés, la voix, le montage, la miniature. Voici des plans de mes épisodes, tous sortis de cette boucle.</p>
+</div><div class="eps"><div class="vid9 sm"><video class="auto" src="media/ep/ep1.mp4" poster="media/ep/ep1.jpg" muted loop playsinline preload="metadata"></video></div><div class="vid9 sm"><video class="auto" src="media/ep/ep2.mp4" poster="media/ep/ep2.jpg" muted loop playsinline preload="metadata"></video></div><div class="vid9 sm"><video class="auto" src="media/ep/ep3.mp4" poster="media/ep/ep3.jpg" muted loop playsinline preload="metadata"></video></div><div class="vid9 sm"><video class="auto" src="media/ep/ep4.mp4" poster="media/ep/ep4.jpg" muted loop playsinline preload="metadata"></video></div></div>
+<div class="ths"><img src="media/da/th1.jpg" alt=""><img src="media/da/th2.jpg" alt=""><img src="media/da/th3.jpg" alt=""><img src="media/da/th4.jpg" alt=""><img src="media/da/th5.jpg" alt=""><img src="media/da/th6.jpg" alt=""></div>
+<div class="r">
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Un épisode</span><b>L'épisode suivant</b><p>Ton prompt de tous les jours : un sujet, Claude fait le reste après ta validation du script.</p></div><button class="btn vi" data-copy="p-suite">Copier le prompt</button></div><pre id="p-suite">Lance l&#x27;épisode suivant de la série, en suivant la bible à la lettre.
+Sujet : [TON SUJET]
+Durée : [DURÉE]
+
+1. Donne-moi d&#x27;abord le script de la voix off, le découpage en plans de 3 à 5 secondes et le coût estimé en crédits.
+2. Dès que je valide, lance la production : planches et décors en Seedream 5.5 2K, plans en Seedance 2.5 480p avec les planches en référence, une seule génération par plan, puis la voix off et le montage.
+3. Avant de me livrer, vérifie les faux raccords entre les plans (même perso, même tenue, même lumière) et refais uniquement les plans qui posent problème.
+4. Livre-moi le MP4 final, la miniature et la description du post.</pre></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Plusieurs épisodes</span><b>La production en lot</b><p>Quand ta bible tient la route : plusieurs épisodes d'affilée, sans validation entre chaque, avec un budget maximum.</p></div><button class="btn vi" data-copy="p-lot">Copier le prompt</button></div><pre id="p-lot">Produis maintenant les épisodes [N° DE DÉBUT] à [N° DE FIN] à la suite, sans me demander de validation entre chaque.
+- Respecte la bible de la série et le découpage habituel.
+- Budget maximum pour tout le lot : [BUDGET] crédits. Si tu vas le dépasser, arrête-toi et préviens-moi.
+- Une seule génération par plan. Ne refais un plan que s&#x27;il a un vrai faux raccord.
+- À la fin, donne-moi pour chaque épisode : le MP4, la miniature, la description et les hashtags, plus le total de crédits dépensés.</pre></div>
+ <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>Le montage :</b> si Claude a accès à l'exécution de code (dans l'app Claude), il assemble lui-même les plans, la voix et les sous-titres et te livre le MP4. Sinon, il te livre les plans dans l'ordre avec la voix, et tu montes en dix minutes dans ton logiciel de montage.</div></div>
+</div></section>
+<section id="publication"><div class="shd"><div class="r">
+ <div class="mono">06 · La publication</div>
+ <h2 class="serif">Laisse-le poster pour toi<span class="blk">Ou repasse derrière si tu veux faire pro</span></h2>
+ <p>Deux façons de faire. Si tu veux un rendu pro, tu regardes chaque épisode avant de poster et tu demandes à Claude de refaire ce qui ne va pas. Si tu veux du volume, tu laisses Claude programmer les posts directement.</p>
+ <div class="two"><div class="card opt"><span class="tg">TikTok</span><h3>Via Higgsfield</h3><p>Relie ton compte TikTok à Higgsfield : Claude peut alors publier les épisodes directement depuis la conversation.</p></div><div class="card opt"><span class="tg">Insta · YouTube · Facebook</span><h3>Via Metricool</h3><p>Ajoute le connecteur Metricool dans Claude : il programme tes posts avec la vidéo, la miniature et la description.</p></div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Publication</span><b>La programmation</b><p>À lancer quand tes épisodes sont prêts.</p></div><button class="btn vi" data-copy="p-post">Copier le prompt</button></div><pre id="p-post">Programme les épisodes terminés : un par jour, à [HEURE], pendant [N] jours.
+- Sur TikTok via Higgsfield, et sur Instagram, YouTube et Facebook via Metricool.
+- Pour chaque post : la vidéo, la miniature, la description et les hashtags de l&#x27;épisode.
+- Active l&#x27;étiquette « contenu généré par IA » partout où elle existe.
+- Montre-moi le planning complet avant de valider la programmation.</pre></div>
+</div><div class="ill pop" style="--c1:#bbf7d0;--c2:#a78bfa"><img src="media/perso/05_megaphone.webp" alt=""></div></div></section>
+<section id="cout"><div class="shd"><div class="r">
+ <div class="mono">07 · Le coût</div>
+ <h2 class="serif">Ce que ça coûte vraiment<span class="blk">Calcule ton budget de crédits</span></h2>
+ <p>Je fais tout en <b>480p</b> pour la série : c'est ce qui permet de tenir un épisode par jour. Règle le calculateur sur ton rythme.</p>
+ <div class="card calc2">
+  <div class="grid"><div><label for="k-nb">Épisodes par jour <output id="k-nbv">1</output></label><input id="k-nb" type="range" min="1" max="10" step="1" value="1"></div>
+  <div><label for="k-dur">Durée d'un épisode <output id="k-durv">60 s</output></label><input id="k-dur" type="range" min="30" max="90" step="5" value="60"></div>
+  <div><label for="k-img">Images par épisode (planches, décors) <output id="k-imgv">10</output></label><input id="k-img" type="range" min="4" max="30" step="1" value="10"></div>
+  <div><label>Qualité vidéo</label><div class="seg" role="group" aria-label="Qualité vidéo" id="k-res"><button data-r="3" aria-pressed="true">480p</button><button data-r="7" aria-pressed="false">720p</button></div></div></div>
+  <div class="res"><div><div class="n" id="k-ep">186</div><div class="u">crédits par épisode</div></div><div><div class="n" id="k-day">186</div><div class="u">crédits par jour</div></div><div><div class="n" id="k-month">5 580</div><div class="u">crédits sur 30 jours</div></div></div>
+  <p class="note">Tarifs relevés sur Higgsfield le 30 novembre 2026 : Seedance 2.5 à 3 crédits la seconde en 480p et 7 en 720p, Seedream 5.5 à 1,5 crédit l'image en 2K. Sans la voix off ni les plans refaits.</p>
+ </div>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#c4b5fd"><img src="media/perso/19_pile_cartes.webp" alt=""></div></div></section>
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono">08 · Les règles</div>
+ <h2 class="serif">Mes méthodes secrètes<span class="blk">Ce qui fait la différence entre du spam et une chaîne</span></h2>
+ <ol class="rules"><li class="card"><h3>Un hook en 3 secondes</h3><p>Ouvre chaque épisode sur l'image la plus absurde, la plus choquante ou la plus spectaculaire. La voix off pose la question tout de suite.</p></li><li class="card"><h3>Une DA verrouillée</h3><p>La même bible dans chaque prompt : même style, même palette, même grammaire caméra. On doit reconnaître ta chaîne sans voir le nom.</p></li><li class="card"><h3>Une seule génération par plan</h3><p>En 480p, tu gardes ce qui sort et tu avances. Tu ne refais que les plans avec un vrai problème : c'est comme ça que tu tiens le rythme et le budget.</p></li><li class="card"><h3>Traque les faux raccords</h3><p>Même perso, même tenue, même lumière d'un plan à l'autre. C'est le premier truc qui fait « trop IA » et qui fait décrocher.</p></li><li class="card"><h3>Des transitions qui bougent</h3><p>Chaque séquence finit par un mouvement de caméra très rapide et la suivante démarre dessus. Les coupes tombent sur la voix off.</p></li><li class="card"><h3>Une miniature, un titre, chaque jour</h3><p>Une image qui donne envie, un gros titre lisible, et un épisode posté tous les jours à la même heure.</p></li></ol>
+ <div class="warn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/></svg><div>Pas de vraies personnes ni de marques à l'image, et active l'étiquette « contenu IA » sur chaque plateforme : c'est ce qui protège ta chaîne sur la durée.</div></div>
+ <div class="five card"><div class="mono" style="margin-bottom:10px">La méthode, en cinq lignes</div><ol><li>Branche Higgsfield à Claude avec le connecteur MCP.</li><li>Colle ton prompt maître et choisis ta DA.</li><li>Valide la bible et la liste de sujets.</li><li>Lance les épisodes un par un, puis en lot.</li><li>Programme les posts, un par jour.</li></ol></div>
+ <div class="five card"><div class="mono" style="margin-bottom:4px">Ta checklist avant de lancer</div><div class="chk"><label><input type="checkbox"><span>Le connecteur Higgsfield répond dans Claude</span></label><label><input type="checkbox"><span>Ton concept tient en une phrase</span></label><label><input type="checkbox"><span>Ta DA et ta bible sont validées</span></label><label><input type="checkbox"><span>Tu as un budget de crédits par lot</span></label><label><input type="checkbox"><span>Tes comptes sont reliés pour la publication</span></label></div></div>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#f9a8d4"><img src="media/perso/09_loupe.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Le guide t'a servi ? La suite se passe ici.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/10_double_pouce.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/01_pointe_vers_le_bas.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Infos relevées le 30 novembre 2026 · Branchement : <a href="https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-claude" target="_blank" rel="noopener">centre d'aide Higgsfield</a> · Tarifs : Higgsfield.</footer>
+</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* calculateur */
+const s=$("#cs"),n=$("#cn");
+if(s&&n){const up=()=>{const sec=+s.value,nb=+n.value,t=sec*nb*0.10;$("#csv").textContent=sec+" s";$("#cnv").textContent=nb;$("#ctot").textContent="≈ "+t.toFixed(2).replace(".",",")+" $";$("#cmin").textContent=(sec*nb/60).toFixed(1).replace(".",",")+" min de monde généré"};s.addEventListener("input",up);n.addEventListener("input",up);up()}
+/* touches qui s'animent */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const seq=["w","w","d","w","a","w","au","al"];let i=0;
+if(!red)setInterval(()=>{$$(".ky").forEach(k=>k.classList.remove("on"));const k=$('.ky[data-k="'+seq[i%seq.length]+'"]');if(k)k.classList.add("on");i++},520);
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* générateur de prompt maître */
+const val=id=>($(id).value||"").trim();
+function gen(){
+ const t=`Tu es mon réalisateur et producteur pour une série de vidéos courtes automatisée. Tu es connecté à Higgsfield : utilise ses outils pour générer les images, les vidéos et la voix.
+
+LE CONCEPT
+- La série : ${val("#b-format")}, sur ${val("#b-theme")}.
+- Le style visuel : ${val("#b-style")}.
+- La durée d'un épisode : ${val("#b-duree")}, en vertical 9:16.
+- La voix off : en ${val("#b-langue")}.
+- Les plateformes : ${val("#b-plat")}.
+
+ÉTAPE 1 · LA DA
+Propose-moi 3 directions artistiques différentes pour la série. Pour chacune, génère une image test avec Seedream 5.5 en 2K, en 9:16, sur le même sujet, et décris-la en trois lignes (palette, rendu, cadrages). Attends mon choix avant d'aller plus loin.
+
+ÉTAPE 2 · LA BIBLE DE LA SÉRIE
+Avec la DA choisie, écris la bible de la série : le bloc de style exact à répéter dans chaque prompt, la structure d'un épisode (un hook de 3 secondes, le développement, la chute), le ton de la voix off, la grammaire caméra (mouvements, transitions rapides entre les séquences, coupes calées sur la voix) et le style des miniatures (image 9:16 et gros titre). Elle s'applique à tous les épisodes.
+
+ÉTAPE 3 · LES SUJETS
+Propose 10 sujets d'épisodes, chacun avec son hook en une phrase. J'en valide une partie.
+
+ÉTAPE 4 · LA PRODUCTION
+Pour chaque épisode validé :
+1. Écris le script de la voix off et découpe-le en plans de 3 à 5 secondes.
+2. Génère les planches personnages et les décors avec Seedream 5.5 en 2K.
+3. Anime chaque plan avec Seedance 2.5 en 480p, en citant les planches en référence (@image1, @image2…). Une seule génération par plan.
+4. Génère la voix off.
+5. Assemble le montage : coupes calées sur la voix, sous-titres lisibles, transitions rapides entre les séquences.
+6. Crée la miniature et la description du post avec 4 hashtags.
+Vérifie les faux raccords entre les plans (même perso, même tenue, même lumière) et refais uniquement les plans qui posent problème.
+
+LES RÈGLES
+- Donne-moi le coût estimé en crédits avant de lancer chaque épisode.
+- Jamais plus d'une génération par plan sans mon accord.
+- Pas de vraies personnes ni de marques à l'image.`;
+ $("#b-out").textContent=t;
+}
+["#b-format","#b-theme","#b-style","#b-duree","#b-langue","#b-plat"].forEach(s=>{$(s).addEventListener("input",gen);$(s).addEventListener("change",gen)});gen();
+/* calculateur */
+let rate=3;
+const nf=n=>Math.round(n).toLocaleString("fr-FR");
+function calc(){
+ const nb=+$("#k-nb").value,d=+$("#k-dur").value,im=+$("#k-img").value;
+ $("#k-nbv").textContent=nb;$("#k-durv").textContent=d+" s";$("#k-imgv").textContent=im;
+ const ep=d*rate+im*1.5;
+ $("#k-ep").textContent=nf(ep);$("#k-day").textContent=nf(ep*nb);$("#k-month").textContent=nf(ep*nb*30);
+}
+["#k-nb","#k-dur","#k-img"].forEach(s=>$(s).addEventListener("input",calc));
+$$("#k-res button").forEach(b=>b.addEventListener("click",()=>{rate=+b.dataset.r;$$("#k-res button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));calc()}));calc();
+}
+</script>
+</body></html>

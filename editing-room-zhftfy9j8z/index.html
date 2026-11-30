@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editing Room · monte ta vidéo sans bouger</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide Editing Room · m_wrld_d">
+<meta property="og:description" content="Le guide complet d&#x27;Editing Room de Higgsfield : le workflow pas à pas, les 6 outils, tous mes prompts et réglages, et un calculateur de crédits.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/editing-room-zhftfy9j8z/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/editing-room-zhftfy9j8z/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/editing-room-zhftfy9j8z/thumb.png">
+<meta name="description" content="Le guide complet d&#x27;Editing Room de Higgsfield : le workflow pas à pas, les 6 outils, tous mes prompts et réglages, et un calculateur de crédits.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: guide d'AI filmmaker, net, calme, concret, tutoiement
+   IDEA: la fiche technique d'un labo vidéo posée sur la planche à points de ses miniatures
+   PICTURE: le Reel en tête, puis des comparateurs à volet MAGI-2 / Seedance sur ses vrais tests
+   COLOUR and TYPE: blanc à points, encre #111114, violet #6D28D9, halo lavande ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono
+   LAYOUT: colonne de lecture 760px, widgets élargis à 1080px, CTA Skool + WhatsApp en cartes doubles répétées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+
+
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.demos figure{margin:0}
+.demos .vb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 44px -30px var(--sh),0 0 0 1px var(--line)}
+.demos video{width:100%;height:100%;object-fit:cover;display:block}
+.demos figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.demos figcaption b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.demos .ev{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(12,11,16,.72);backdrop-filter:blur(8px);color:#fff;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.02em}
+.cred{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.opt{padding:20px 20px 18px}
+.opt .tg{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:8px;padding:4px 8px;margin-bottom:10px;background:var(--vs);color:var(--v)}
+.opt.mut .tg{background:var(--bg);color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.opt h3{margin:0 0 6px;font-size:21px}
+.opt p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.go2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px;margin-top:16px}
+.go2 svg{width:18px;height:18px}
+.kb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:22px}
+.keys{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px}
+.keys2{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px;margin-top:14px}
+.ky{display:grid;place-items:center;border-radius:12px;background:var(--card);box-shadow:0 5px 0 var(--line),0 0 0 1.5px var(--line);font:900 20px Archivo;font-stretch:125%;color:var(--ink);transition:transform .12s,background .12s,color .12s}
+.ky.on{transform:translateY(4px);box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--v);background:var(--v);color:#fff}
+.kb ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.kb li b{color:var(--v)}
+.wtabs .card{padding:18px}
+.wtabs .ev2{margin-top:14px}
+.wtabs .ev2 .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--vs);margin-top:8px}
+.wtabs .ev2 code{font:500 14px "JetBrains Mono",monospace;color:var(--ink);white-space:normal}
+.wtabs .ev2 .btn{flex:none}
+.calc{margin-top:20px;padding:24px}
+.calc label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.calc label span{float:right;font:600 15px "JetBrains Mono",monospace;color:var(--v)}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#7c3aed;height:28px}
+.calc .tot{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .tot b{font:900 54px Archivo;font-stretch:125%;letter-spacing:-.03em;color:var(--ink)}
+.calc .tot span{color:var(--mute);font-size:15px}
+.calc .nb{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.kb{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<style>
+/* Editing Room */
+.lime{--lm:#d4f542}
+.ed{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start;margin-top:34px;scroll-margin-top:90px}
+.ed .cmp{margin:0;padding:10px;position:sticky;top:84px}
+.ed .stage{border-radius:12px}
+.h3b{font-size:clamp(24px,2.8vw,30px);font-weight:900;font-stretch:112%;letter-spacing:-.01em;margin:6px 0 10px}
+.edt>p{font-size:16px}
+.v9 .stage{aspect-ratio:9/16}.v9 .bar2{gap:8px}.v9 .tm{display:none}
+.pr2{margin-top:14px;padding:16px 18px}
+.pr2 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pr2 .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.pr2 pre{max-height:300px}
+.pr2 .nchar{margin-top:6px;font-size:13px}
+.tg2{display:inline-block;font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:3px 8px;margin-bottom:6px;background:var(--vs);color:var(--v)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.kv div{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.kv span{display:block;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.kv b{display:block;margin-top:4px;font-size:16px;color:var(--v)}
+.stk{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;counter-reset:k}
+.stk li{counter-increment:k;position:relative;padding:12px 14px 12px 54px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.45}
+.stk li:before{content:counter(k);position:absolute;left:12px;top:11px;width:30px;height:30px;border-radius:10px;background:#111114;color:#d4f542;font-weight:900;display:grid;place-items:center}
+.stk b{display:block}.stk span{color:var(--mute)}
+.refs{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.62fr);gap:10px;margin-top:14px}
+.refs.one{grid-template-columns:minmax(0,1fr)}
+.refs figure{margin:0;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.refs img{width:100%;border-radius:10px;display:block}
+.refs figcaption{font-size:13.5px;color:var(--mute);padding:8px 4px 2px}.refs figcaption b{color:var(--v)}
+/* timeline interactive */
+.tlw{margin-top:22px;padding:18px 18px 14px;background:#0b0b0d;border-color:#1f1f24;color:#fff}
+.tlw .mono{color:#8b8b95}
+.tlr{position:relative;height:150px;margin-top:26px}
+.tlr .row{position:absolute;left:0;right:0;height:34px;border-radius:9px;background:#17171b}
+.tlr .base{position:absolute;left:0;right:0;top:114px;height:36px;border-radius:9px;background:linear-gradient(90deg,#3b1f63,#5b2a86,#3b1f63);background-size:120px 100%;opacity:.9}
+.tlb{position:absolute;top:calc(var(--r) * 38px);height:34px;border-radius:8px;background:#fff;color:#111114;text-decoration:none;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:800;font-size:12.5px;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:transform .2s,background .2s}
+.tlb span{padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+.tlb:hover,.tlb:focus-visible{background:#d4f542;transform:translateY(-2px)}
+.ticks{position:absolute;left:0;right:0;top:-22px;height:16px}
+.ticks i{position:absolute;top:0;height:166px;border-left:1px dashed rgba(255,255,255,.12)}
+.ticks em{position:absolute;top:-2px;left:4px;font:500 11px "JetBrains Mono",monospace;font-style:normal;color:#77777f}
+.tlph{position:absolute;top:-8px;bottom:-4px;width:2px;background:#fff;left:0;box-shadow:0 0 8px rgba(0,0,0,.7);pointer-events:none}
+.tlph:before{content:"";position:absolute;left:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:#fff}
+.tll{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:#a1a1aa}
+.tll b{color:#fff}
+/* calc */
+.calc2{padding:clamp(18px,3vw,26px);margin-top:20px}
+.calc2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.calc2 label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.calc2 .tot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc2 .tot b{font:900 54px Archivo;font-stretch:125%;letter-spacing:-.03em}
+.calc2 .tot span{color:var(--mute);font-size:15px}
+.calc2 output{float:right;color:var(--v);font-weight:800}
+.calc2 input[type=range]{width:100%;accent-color:#7c3aed}
+.seg.wrap{flex-wrap:wrap;border-radius:18px}
+.ptab td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}.ed .cmp{position:relative;top:0;max-width:340px;margin:0 auto;width:100%}.calc2 .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tlb{font-size:10.5px}.tlb span{padding:0 2px}.refs{grid-template-columns:minmax(0,1fr)}.ticks em{font-size:9.5px}}
+</style></head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · Higgsfield Editing Room</div>
+  <h1><span class="serif s1">Monte ta vidéo depuis</span><span class="mg" style="font-size:clamp(52px,7.6vw,100px);white-space:normal;line-height:.86">EDITING<br>ROOM</span><span class="blk s3">Sans bouger de ta chaise</span></h1>
+  <p class="lead">Editing Room, c'est le nouvel outil de <b>Higgsfield</b> pour transformer une vidéo brute : tu la poses sur une timeline, tu sélectionnes une séquence, et tu changes <b>le décor, la météo, le perso, l'angle ou le mouvement de caméra</b>. Voici exactement comment j'ai fait mon Reel, avec <b>tous mes prompts et mes réglages</b>.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4f542"/><stop offset=".55" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="url(#bg1)"/></svg><img src="media/perso/18_hologramme_timeline.webp" alt=""></div>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s"></i></div>
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header><nav class="nav" aria-label="Sommaire"><a href="#essentiel">L'essentiel</a><a href="#workflow">Le workflow</a><a href="#outils">Les outils</a><a href="#prompts">Mes prompts</a><a href="#references">Tes références</a><a href="#cout">Le coût</a><a href="#regles">Les règles</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="10" height="6" rx="2"/><path d="M17 14v6"/></svg>Le workflow pas à pas, avec les captures de l'outil</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9.5 9.5-3.5.5.5-3.5z"/><path d="M7 16c-2 0-3 1.5-3 3.5S3 21 3 21s4 .5 5.5-1 1-4-1.5-4z"/></svg>Les 6 outils et quand utiliser chacun</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Tous mes prompts et réglages, modif par modif, en avant / après</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Un calculateur pour savoir combien de crédits tu vas dépenser</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. J'ai filmé ce Reel avec mon iPhone et une ring light dans ma chambre. Tout le reste s'est fait dans Editing Room.</div></div>
+</div><div class="ill pop" style="--c1:#d9f99d;--c2:#a78bfa"><img src="media/perso/21_monteur_jog.webp" alt=""></div></div>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Ce guide fait partie des ressources que je partage avec la communauté.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/02_diplome_skool.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/04_smartphone_bulles.webp" alt=""></a>
+</div>
+<section id="essentiel"><div class="r">
+ <div class="mono">01 · L'essentiel</div>
+ <h2 class="serif">Editing Room en bref<span class="blk">Une timeline où chaque modif est un calque</span></h2>
+ <p>Tu ne génères pas une nouvelle vidéo de zéro : tu pars de <b>ta</b> vidéo, avec ta voix, ton jeu et ton timing, et tu modifies seulement les passages que tu choisis. Le reste ne bouge pas.</p>
+</div><div class="specs"><div class="card sp"><div class="big">1 vidéo</div><p>brute en entrée, posée sur la timeline et découpée en scènes automatiquement.</p></div><div class="card sp"><div class="big">6 outils</div><p>Brush, Échanger de personne, Changer de lieu, Angle, Mouvement caméra, Relight.</p></div><div class="card sp"><div class="big">Calques</div><p>Chaque modif se pose au-dessus. Tu peux en empiler et repartir du résultat d'une autre.</p></div><div class="card sp"><div class="big">480p → 4K</div><p>selon l'outil. Échanger de personne et Changer de lieu montent jusqu'en 1080p.</p></div><div class="card sp"><div class="big">7 cr. / s</div><p>à partir de 7 crédits la seconde en 720p. Le prix exact s'affiche sur le bouton Générer.</p></div><div class="card sp"><div class="big">3 vues</div><p>Diviser, Comparer, Final : pour vérifier ton avant / après avant d'exporter.</p></div></div></section>
+<section id="workflow"><div class="r">
+ <div class="mono">02 · Le workflow</div>
+ <h2 class="serif">De la vidéo brute à l'export<span class="blk">Cinq étapes, les mêmes pour chaque modif</span></h2>
+ <a class="go2" href="https://higgsfield.ai/" target="_blank" rel="noopener" style="margin-top:4px">Ouvrir Higgsfield<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+</div><div class="steps2"><div class="card st"><img src="media/ui_editor.jpg" alt="" loading="lazy"><div><span class="num">1</span><h3>Importe ta vidéo brute</h3><p>Ouvre Editing Room et ajoute ta vidéo, filmée au téléphone comme la mienne. Elle se pose sur la timeline, déjà découpée en scènes. Au-dessus, l'aperçu avec ses trois vues : Diviser, Comparer, Final.</p></div></div><div class="card st"><img src="media/ui_selection.jpg" alt="" loading="lazy"><div><span class="num">2</span><h3>Sélectionne ta séquence</h3><p>Clique sur le passage à modifier dans la piste vidéo : il s'entoure de vert. Tire les poignées pour régler le début et la fin. Reste court : 2 à 4 secondes par modification.</p></div></div><div class="card st"><img src="media/ui_panneau.jpg" alt="" loading="lazy"><div><span class="num">3</span><h3>Choisis l'outil et lance</h3><p>À gauche, choisis l'outil (ici Échanger de personne), ajoute tes références et ton prompt si besoin, règle la qualité, puis clique sur Générer. Le prix en crédits est affiché sur le bouton.</p></div></div><div class="card st"><img src="media/ui_generation.jpg" alt="" loading="lazy"><div><span class="num">4</span><h3>Ta modif arrive en calque</h3><p>La génération se place au-dessus de ta vidéo, comme un calque, avec un halo vert tant qu'elle tourne. Tu peux empiler les calques : un nouvel effet peut partir du résultat d'un autre.</p></div></div><div class="card st"><img src="media/ui_comparer.jpg" alt="" loading="lazy"><div><span class="num">5</span><h3>Compare, puis exporte</h3><p>Passe en vue Comparer pour voir l'avant et l'après côte à côte. Quand tout est bon, clique sur Exporter en haut à droite : tu récupères la vidéo complète avec toutes tes modifs.</p></div></div></div></section>
+<section id="outils"><div class="shd"><div class="r">
+ <div class="mono">03 · Les outils</div>
+ <h2 class="serif">Six outils, six effets<span class="blk">Ce que fait chacun, et quand t'en servir</span></h2>
+ <div class="card tabs"><div role="tablist" aria-label="Les outils"><button role="tab" aria-controls="t-brush" aria-selected="true">Brush</button><button role="tab" aria-controls="t-swap" aria-selected="false">Échanger de personne</button><button role="tab" aria-controls="t-lieu" aria-selected="false">Changer de lieu</button><button role="tab" aria-controls="t-angle" aria-selected="false">Angle</button><button role="tab" aria-controls="t-cam" aria-selected="false">Mouvement caméra</button><button role="tab" aria-controls="t-relight" aria-selected="false">Relight</button></div><div role="tabpanel" id="t-brush"><p>Tu peins la zone à changer sur l'image, puis tu décris ce qui doit apparaître. Idéal pour <b>ajouter un élément</b> dans le décor (un dragon, du feu, de la pluie) sans toucher à la personne.</p><p class="note">Ce que je retiens : décris aussi ce qui ne doit pas bouger. Mon feu et mon dragon n'ont aucune référence, juste le texte.</p></div><div role="tabpanel" id="t-swap" hidden><p>Remplace la personne à l'écran par celle de ta référence, en gardant <b>ton jeu, tes gestes et ta synchro labiale</b>. Avec un prompt, tu peux aussi transformer le décor dans la même passe, comme mon roi et son trône.</p><p class="note">Une planche perso propre (plusieurs vues + gros plans) donne un visage bien plus stable qu'une simple photo.</p></div><div role="tabpanel" id="t-lieu" hidden><p>Te transporte dans le décor de ta référence. Une seule image de lieu suffit, pas besoin de prompt : c'est comme ça que j'ai fait la prairie.</p><p class="note">Choisis une image de lieu vide, sans personne, avec la même lumière que tu veux sur toi.</p></div><div role="tabpanel" id="t-angle" hidden><p>Refilme ta séquence depuis un autre point de vue, comme si tu avais une deuxième caméra. 16 préréglages, et tu peux régler l'azimut, l'élévation et le cadre à la main.</p><div class="chipsf"><span>Front</span><span>¾ left</span><span>¾ right</span><span>Profile left</span><span>Profile right</span><span>Back</span><span>Over the shoulder right</span><span>Over the shoulder left</span><span>Low</span><span>High</span><span>Top-down</span><span>High ¾ left</span><span>High ¾ right</span><span>Low ¾ left</span><span>Low ¾ right</span><span>Rear ¾ right</span></div></div><div role="tabpanel" id="t-cam" hidden><p>Ajoute un vrai mouvement de caméra sur un plan fixe. 18 préréglages, avec une intensité réglable.</p><div class="chipsf"><span>Dolly in</span><span>Dolly out</span><span>Slow push in</span><span>Crash zoom in</span><span>Zoom in</span><span>Dolly zoom</span><span>Crane up</span><span>Crane down</span><span>Orbit left</span><span>Orbit right</span><span>360 orbit</span><span>Close orbit</span><span>Over-the-head pass</span><span>Dutch angle push</span><span>Barrel roll</span><span>Handheld</span><span>FPV drone</span><span>Robo arm</span></div></div><div role="tabpanel" id="t-relight" hidden><p>Change la lumière de la séquence : direction, couleur, intensité, diffusion. Parfait pour raccorder ta lumière avec un nouveau décor.</p><div class="chipsf"><span>Golden hour</span><span>Studio key</span><span>Moonlight</span><span>Neon split</span><span>Rim light</span><span>Campfire</span><span>Hard neutral split</span><span>Golden hard Rembrandt</span><span>White overhead spot</span><span>White grazing side contours</span><span>Amber key cobalt edge</span><span>Red cyan hard cross</span><span>Cobalt night amber edge</span><span>Amber underlight blue rim</span><span>Magenta cyan twin edges</span><span>Luminous white beauty</span></div></div></div>
+ <p class="note">Noms des préréglages relevés dans l'outil le 30 novembre 2026. Ils peuvent apparaître traduits dans ton interface.</p>
+</div><div class="ill pop" style="--c1:#d9f99d;--c2:#c4b5fd"><img src="media/perso/16_chef_orchestre.webp" alt=""></div></div></section>
+<section id="prompts"><div class="r">
+ <div class="mono">04 · Mes prompts</div>
+ <h2 class="serif">Toutes mes modifs, une par une<span class="blk">Les prompts et réglages exacts de mon Reel</span></h2>
+ <p>Voici ma vraie timeline. Clique sur un calque pour sauter à sa modif, et glisse le volet sur chaque vidéo pour voir l'avant et l'après.</p>
+</div>
+<div class="card tlw"><div class="mono">Ma timeline · 30 s · 10 calques</div>
+ <div class="tlr"><div class="ticks"><i style="left:0.00%"><em>0:00</em></i><i style="left:16.22%"><em>0:05</em></i><i style="left:32.44%"><em>0:10</em></i><i style="left:48.65%"><em>0:15</em></i><i style="left:64.87%"><em>0:20</em></i><i style="left:81.09%"><em>0:25</em></i><i style="left:97.31%"><em>0:30</em></i></div><div class="row" style="top:0"></div><div class="row" style="top:38px"></div><div class="row" style="top:76px"></div><div class="base"></div><a class="tlb" href="#e-roi" style="--r:0;left:0.00%;width:13.53%"><span>Roi</span></a><a class="tlb" href="#e-feu" style="--r:0;left:36.65%;width:8.95%"><span>Feu</span></a><a class="tlb" href="#e-prairie" style="--r:0;left:50.50%;width:8.66%"><span>Prairie</span></a><a class="tlb" href="#e-contre" style="--r:0;left:59.78%;width:6.52%"><span>Angle</span></a><a class="tlb" href="#e-plongee" style="--r:0;left:66.30%;width:4.90%"><span>Angle</span></a><a class="tlb" href="#e-robo" style="--r:0;left:72.79%;width:6.81%"><span>Robo arm</span></a><a class="tlb" href="#e-roi" style="--r:1;left:0.00%;width:8.53%"><span>Angle</span></a><a class="tlb" href="#e-prairie" style="--r:1;left:53.29%;width:5.87%"><span>Relight</span></a><a class="tlb" href="#e-roi" style="--r:2;left:0.00%;width:7.40%"><span>Dragon</span></a><a class="tlb" href="#e-2d" style="--r:2;left:56.05%;width:3.11%"><span>2D</span></a><div class="tlph" id="tlph"></div></div>
+ <div class="tll"><span><b>Calques blancs</b> : mes modifs</span><span><b>Piste violette</b> : ma vidéo brute</span></div></div>
+<article class="ed" id="e-roi"><div class="edc"><div class="card cmp v9">
+   <div class="stage" style="--ar:9/16">
+    <video class="vb" src="media/cmp/roi_apres.mp4" poster="media/cmp/roi.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/cmp/roi_avant.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant</span><span class="lb r">Après</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet avant / après · le roi">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div></div><div class="edt"><div class="thd"><span class="mono">01 · 0:00 → 0:04</span></div><h3 class="h3b">Le roi sur son trône</h3>
+ <p>Le hook. Quatre couches empilées sur les 4 premières secondes : je me transforme en roi dans une salle du trône, je fais pousser un zoom, je change d'angle, puis je fais passer un dragon derrière.</p>
+ <ol class="stk"><li><b>Échanger de personne · 1080p</b><span>Avec 2 références : la planche du roi en @image1, la salle du trône en @image2. Le prompt ci-dessous.</span></li><li><b>Mouvement caméra · Zoom in</b><span>Intensité 50, sur le résultat du roi.</span></li><li><b>Angle · High ¾ left</b><span>Azimut 315°, élévation 30°, gros plan, sur les 2,6 premières secondes.</span></li><li><b>Brush · 1080p</b><span>Le dragon, sans aucune référence, juste le prompt.</span></li></ol>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">1080p · 2 réf.</span><b>Échanger de personne · le roi et son trône</b><p>Colle-le avec tes deux références dans cet ordre : @image1 la planche perso, @image2 le décor.</p></div><button class="btn vi" data-copy="p-roi">Copier le prompt</button></div><pre id="p-roi">Transform the whole shot in one pass. The man becomes the furious dark king from @image1: same face, same mustache, same curly hair and the same black cap with white line graphics as in @image1, wearing the costume from @image1 (black wolf-fur mantle over both shoulders, dark steel pauldrons with violet enamel inlay, violet velvet tunic, heavy iron chain across the chest, black leather gloves with silver rings). His gaming chair becomes the massive throne from @image2, black volcanic stone and forged iron, its tall spiked back rising high behind his head, the violet velvet cushion under him, the wolf-head armrests under his hands. The bedroom becomes the dark throne hall from @image2: towering gothic pillars, long black banners without symbols, rows of burning iron braziers, thick smoke drifting, shafts of cold blue daylight cutting down from high windows, embers floating through the air, polished dark stone floor reflecting the fire. Lighting: hard warm firelight on one side of his face, cold blue rim light on the other side, deep shadows, extreme contrast, anamorphic film look, 35mm grain. Camera: a slow downward crane that settles into a slight low angle on him, making him look powerful. Keep exactly his performance from the original video: same pose, same head movements, same hand gestures, same lip movements and timing, colder and more intense attitude, never looking away from where he looks in the original.</pre><div class="nchar">1436 caractères</div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">1080p · 0 réf.</span><b>Brush · le dragon qui passe</b><p>Aucune référence : tout est dans le texte.</p></div><button class="btn vi" data-copy="p-dragon">Copier le prompt</button></div><pre id="p-dragon">A huge dragon tears past at full speed through the background, from left to right: massive dark scaled body, wide leathery wings beating hard, long tail whipping behind it, strong motion blur on the wings, a powerful and violent pass that fills a large part of the background. Its shadow sweeps across the hall as it passes, and a split second later a blast of wind hits: the braziers flare up, flames bend sideways, embers explode into the air, smoke is ripped across the background, the black banners snap and twist, dust falls from the pillars. The dragon is briefly backlit by a stormy dusk sky. Realistic, cinematic, fast, powerful, anamorphic film look.</pre><div class="nchar">659 caractères</div></div>
+ <div class="refs"><figure><img src="media/ref/roi.jpg" alt="Planche du roi"><figcaption><b>@image1</b> · la planche du roi</figcaption></figure><figure class="tall"><img src="media/ref/trone.jpg" alt="Salle du trône"><figcaption><b>@image2</b> · la salle du trône</figcaption></figure></div></div></article>
+<article class="ed" id="e-feu"><div class="edc"><div class="card cmp v9">
+   <div class="stage" style="--ar:9/16">
+    <video class="vb" src="media/cmp/feu_apres.mp4" poster="media/cmp/feu.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/cmp/feu_avant.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant</span><span class="lb r">Après</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet avant / après · le feu">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div></div><div class="edt"><div class="thd"><span class="mono">02 · 0:11 → 0:14</span></div><h3 class="h3b">Ma chambre en feu</h3>
+ <p>Le Brush sans référence. Le secret, c'est la deuxième moitié du prompt : je décris tout ce qui ne doit <b>pas</b> brûler, moi, ma chaise, mes gestes, mes lèvres, et seulement la lumière du feu qui tombe sur moi.</p>
+ <div class="kv"><div><span>Outil</span><b>Brush</b></div><div><span>Qualité</span><b>1080p</b></div><div><span>Séquence</span><b>2,8 s</b></div><div><span>Références</span><b>aucune</b></div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">1080p · 0 réf.</span><b>Brush · toute la chambre prend feu</b><p>Change les objets cités (étagère, livres, plante…) par ceux de ta pièce.</p></div><button class="btn vi" data-copy="p-feu">Copier le prompt</button></div><pre id="p-feu">The whole bedroom around him bursts into flames: fire starts on the top shelf, then races across the books, the boxes, the wall, the plant and the desk in under two seconds, until the entire room is engulfed. Tall bright orange flames licking up the walls, burning books curling, embers and sparks drifting through the air, thick dark smoke rolling along the ceiling, heat haze rippling the background, the purple LED strip melting and flickering out. Realistic fire with a cinematic look and strong contrast. The person in the gaming chair stays completely untouched and calm: same face, same black cap, same burgundy track jacket, same gestures, same lip movements, no fire on him or on his chair. Only the warm orange flickering firelight from the room falls on his face and clothes.</pre><div class="nchar">786 caractères</div></div></div></article>
+<article class="ed" id="e-prairie"><div class="edc"><div class="card cmp v9">
+   <div class="stage" style="--ar:9/16">
+    <video class="vb" src="media/cmp/prairie_apres.mp4" poster="media/cmp/prairie.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/cmp/prairie_avant.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant</span><span class="lb r">Après</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet avant / après · la prairie">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div></div><div class="edt"><div class="thd"><span class="mono">03 · 0:15 → 0:18</span></div><h3 class="h3b">La météo et le décor</h3>
+ <p>Ici, pas de prompt du tout : <b>Changer de lieu</b> avec une seule image, la prairie, et l'outil me place dedans. Ensuite, un <b>Relight</b> par-dessus pour que la lumière du soleil couchant me découpe en contre-jour.</p>
+ <ol class="stk"><li><b>Changer de lieu · 720p</b><span>1 référence : la photo de la prairie. Pas de prompt.</span></li><li><b>Relight · Rim light · 720p</b><span>Une lumière blanche derrière moi : azimut 170°, élévation 20°, intensité 90, diffusion 20.</span></li></ol>
+ <div class="refs one"><figure><img src="media/ref/prairie.jpg" alt="Prairie"><figcaption><b>@image1</b> · la prairie</figcaption></figure></div></div></article>
+<article class="ed" id="e-2d"><div class="edc"><div class="card cmp v9">
+   <div class="stage" style="--ar:9/16">
+    <video class="vb" src="media/cmp/dessin_apres.mp4" poster="media/cmp/dessin.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/cmp/dessin_avant.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant</span><span class="lb r">Après</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet avant / après · la version 2D">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div></div><div class="edt"><div class="thd"><span class="mono">04 · 0:17 → 0:18</span></div><h3 class="h3b">Ma version 2D</h3>
+ <p>Encore <b>Échanger de personne</b>, sans prompt, avec ma planche cartoon en référence. Je l'ai lancé sur le résultat du Relight : la prairie et la lumière restent, seul le perso change.</p>
+ <div class="kv"><div><span>Outil</span><b>Échanger de personne</b></div><div><span>Qualité</span><b>720p</b></div><div><span>Séquence</span><b>1 s</b></div><div><span>Références</span><b>1 · la planche 2D</b></div></div>
+ <div class="refs one"><figure><img src="media/ref/perso2d.jpg" alt="Planche 2D"><figcaption><b>@image1</b> · ma planche 2D</figcaption></figure></div></div></article>
+<article class="ed" id="e-contre"><div class="edc"><div class="card cmp v9">
+   <div class="stage" style="--ar:9/16">
+    <video class="vb" src="media/cmp/contre_apres.mp4" poster="media/cmp/contre.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/cmp/contre_avant.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant</span><span class="lb r">Après</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet avant / après · la contre-plongée">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div></div><div class="edt"><div class="thd"><span class="mono">05 · 0:18 → 0:20</span></div><h3 class="h3b">La contre-plongée ¾</h3>
+ <p>Un angle, zéro prompt. Tu choisis le préréglage et l'outil refilme ta séquence depuis là.</p>
+ <div class="kv"><div><span>Outil</span><b>Angle</b></div><div><span>Préréglage</span><b>Low ¾ left</b></div><div><span>Azimut / élévation</span><b>315° / −20°</b></div><div><span>Cadre</span><b>Gros plan</b></div><div><span>Qualité</span><b>1080p</b></div></div></div></article>
+<article class="ed" id="e-plongee"><div class="edc"><div class="card cmp v9">
+   <div class="stage" style="--ar:9/16">
+    <video class="vb" src="media/cmp/plongee_apres.mp4" poster="media/cmp/plongee.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/cmp/plongee_avant.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant</span><span class="lb r">Après</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet avant / après · la plongée totale">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div></div><div class="edt"><div class="thd"><span class="mono">06 · 0:20 → 0:22</span></div><h3 class="h3b">La plongée totale</h3>
+ <p>Même outil, caméra au plafond. J'avais d'abord testé un plan large de face : la vue du dessus rend bien mieux sur un face caméra.</p>
+ <div class="kv"><div><span>Outil</span><b>Angle</b></div><div><span>Préréglage</span><b>Top-down</b></div><div><span>Élévation</span><b>90°</b></div><div><span>Cadre</span><b>Auto</b></div><div><span>Qualité</span><b>1080p</b></div></div></div></article>
+<article class="ed" id="e-robo"><div class="edc"><div class="card cmp v9">
+   <div class="stage" style="--ar:9/16">
+    <video class="vb" src="media/cmp/robo_apres.mp4" poster="media/cmp/robo.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/cmp/robo_avant.mp4" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant</span><span class="lb r">Après</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet avant / après · le robo arm">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div></div><div class="edt"><div class="thd"><span class="mono">07 · 0:22 → 0:24</span></div><h3 class="h3b">Le mouvement caméra</h3>
+ <p>Le <b>Robo arm</b> : une avancée rapide et précise vers toi, avec un arrêt sec. Parfait pour relancer le rythme au milieu d'une vidéo.</p>
+ <div class="kv"><div><span>Outil</span><b>Mouvement caméra</b></div><div><span>Préréglage</span><b>Robo arm</b></div><div><span>Intensité</span><b>50</b></div><div><span>Qualité</span><b>1080p</b></div></div></div></article>
+
+</section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Tu veux apprendre à faire des vidéos comme celle-là ?</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/12_clap.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/05_megaphone.webp" alt=""></a>
+</div>
+<section id="references"><div class="shd"><div class="r">
+ <div class="mono">05 · Tes références</div>
+ <h2 class="serif">Prépare tes images avant<span class="blk">Mes prompts types pour Seedream 5.5</span></h2>
+ <p>Les meilleures modifs viennent de bonnes références. Je les fais dans <b>Seedream 5.5 en 2K</b>, avec ma photo en <code class="in">@image1</code>. Remplace juste ce qui est entre crochets.</p>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Seedream 5.5 · 2K · 16:9</span><b>La planche perso dans un nouveau costume</b><p>Pour Échanger de personne : 4 vues en pied + 2 gros plans, ta photo en @image1.</p></div><button class="btn vi" data-copy="s-planche">Copier le prompt</button></div><pre id="s-planche">Character turnaround sheet of the man from @image1: same face, same hairstyle, same facial hair and the same cap as in @image1, now wearing [YOUR COSTUME, e.g. dark king armor: black wolf-fur mantle over both shoulders, dark steel pauldrons with violet enamel inlay, violet velvet tunic, heavy iron chain across the chest, black leather gloves with silver rings]. Four full-body views on the left (front, three-quarter, side, back) and two close-up portraits on the right with an intense, cold expression. Plain dark grey studio background, soft key light with a subtle rim light, photorealistic, cinematic, sharp details, 16:9, no text, no logo.</pre><div class="nchar">646 caractères</div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Seedream 5.5 · 2K · 9:16</span><b>Le décor qui remplace ta pièce</b><p>À garder vide : le perso viendra de ta vidéo. Ta capture de pièce en @image1 pour garder la distance.</p></div><button class="btn vi" data-copy="s-decor">Copier le prompt</button></div><pre id="s-decor">Empty [YOUR LOCATION, e.g. dark gothic throne hall] in a vertical 9:16 frame, seen at eye level from the same distance as @image1. In place of the chair from @image1 stands [YOUR CENTRAL ELEMENT, e.g. a massive throne of black volcanic stone and forged iron with a tall spiked back and a violet velvet cushion]. [YOUR MOOD, e.g. towering pillars, long black banners without symbols, rows of burning iron braziers, drifting smoke, cold blue light shafts from high windows]. Nobody in the shot. Cinematic lighting, strong contrast, anamorphic film look, photorealistic, no text.</pre><div class="nchar">576 caractères</div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Seedream 5.5 · 2K · 9:16</span><b>Le lieu pour Changer de lieu</b><p>Un lieu vide avec la lumière que tu veux sur toi. Pas besoin de référence.</p></div><button class="btn vi" data-copy="s-lieu">Copier le prompt</button></div><pre id="s-lieu">Wide vertical 9:16 photo of [YOUR PLACE, e.g. a peaceful alpine meadow at golden hour]: tall grass and wildflowers in the foreground, a calm river winding through the valley, snow-capped mountains in the distance, warm low sunlight and a light haze. The ground in the lower half of the frame is open and flat, so a person can be placed there. Nobody in the frame, photorealistic, cinematic, no text.</pre><div class="nchar">399 caractères</div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Seedream 5.5 · 2K · 16:9</span><b>Ta planche en 2D cartoon</b><p>Pour ta version dessinée, ta photo en @image1, même tenue que dans ta vidéo.</p></div><button class="btn vi" data-copy="s-2d">Copier le prompt</button></div><pre id="s-2d">2D cartoon character sheet of the man from @image1, strongly caricatured but still recognizable: same face shape, same mustache, same cap and the same [YOUR OUTFIT, e.g. burgundy track jacket with white piping] as in @image1. Four full-body views on top (front, three-quarter, side, back) and five facial expressions below (smile, laugh, surprise, anger, talking). Clean line art, flat colors with soft shading, plain light grey background, no text.</pre><div class="nchar">449 caractères</div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/20_tire_pellicule.webp" alt=""></div></div></section>
+<section id="cout"><div class="shd"><div class="r">
+ <div class="mono">06 · Le coût</div>
+ <h2 class="serif">Ce que tu vas dépenser<span class="blk">Calcule avant de générer</span></h2>
+ <p>Tu paies à la seconde de séquence modifiée, selon l'outil et la qualité. Mon conseil : teste en 720p, et passe en 1080p seulement pour la version finale.</p>
+ <div class="card calc2">
+  <div class="grid"><div><label>Outil</label><div class="seg wrap" role="group" aria-label="Outil" id="ctool"><button data-t="brush" aria-pressed="true">Brush</button><button data-t="genjutsu" aria-pressed="false">Personne / Lieu</button><button data-t="camera" aria-pressed="false">Caméra</button><button data-t="relight" aria-pressed="false">Relight</button></div></div>
+  <div><label>Qualité</label><div class="seg wrap" role="group" aria-label="Qualité" id="cres"><button data-r="480p" aria-pressed="false">480p</button><button data-r="720p" aria-pressed="true">720p</button><button data-r="1080p" aria-pressed="false">1080p</button><button data-r="4K" aria-pressed="false">4K</button></div></div></div>
+  <label for="cdur" style="margin-top:18px">Durée de la séquence <output id="cdurv">3 s</output></label><input id="cdur" type="range" min="1" max="10" step="0.5" value="3">
+  <label for="cnb" style="margin-top:10px">Nombre d'essais <output id="cnbv">2</output></label><input id="cnb" type="range" min="1" max="6" step="1" value="2">
+  <div class="tot"><b id="ctot">45</b><span id="cdet">crédits · 7,5 crédits la seconde</span></div>
+  <p class="note" id="cnote">Tarifs relevés dans Editing Room le 30 novembre 2026. L'outil Angle n'est pas dans ce tableau : son prix s'affiche sur le bouton Générer.</p>
+ </div>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#c4b5fd"><img src="media/perso/19_pile_cartes.webp" alt=""></div></div></section>
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono">07 · Les règles</div>
+ <h2 class="serif">Ce qui fait la différence<span class="blk">Ce que j'ai appris en faisant ce Reel</span></h2>
+ <ol class="rules"><li class="card"><h3>Une modif, une séquence courte</h3><p>Toutes mes modifs font entre 1 et 4 secondes. Plus c'est court, plus le résultat est propre, et moins tu paies.</p></li><li class="card"><h3>Dis ce qui ne doit pas bouger</h3><p>Dans un prompt, décris aussi ce qui reste intact : ton visage, ta tenue, tes gestes, tes lèvres. C'est ce qui garde ta synchro labiale.</p></li><li class="card"><h3>Teste en 720p, finis en 1080p</h3><p>Mes essais (la prairie, la 2D) sont en 720p. Je passe en 1080p seulement quand le résultat me plaît.</p></li><li class="card"><h3>Empile les calques</h3><p>Une modif peut partir du résultat d'une autre : ma 2D est faite sur la prairie déjà relightée, mon angle sur le zoom du roi.</p></li><li class="card"><h3>Cite tes références dans l'ordre</h3><p>@image1, @image2… dans l'ordre où tu les ajoutes. Une planche à plusieurs vues tient bien mieux qu'une seule photo.</p></li></ol>
+ <div class="five card"><div class="mono" style="margin-bottom:10px">La méthode, en cinq lignes</div><ol><li>Filme-toi normalement, chez toi, avec ton téléphone.</li><li>Prépare tes références dans Seedream 5.5 en 2K.</li><li>Importe ta vidéo dans Editing Room et sélectionne 2 à 4 secondes.</li><li>Choisis l'outil, ajoute références et prompt, teste en 720p.</li><li>Empile tes calques, compare, puis exporte en 1080p.</li></ol></div>
+ <div class="five card"><div class="mono" style="margin-bottom:4px">Ta checklist avant de générer</div><div class="chk"><label><input type="checkbox"><span>Ta séquence fait moins de 4 secondes</span></label><label><input type="checkbox"><span>Tes références sont prêtes, dans le bon ordre</span></label><label><input type="checkbox"><span>Ton prompt dit ce qui ne doit pas bouger</span></label><label><input type="checkbox"><span>Tu testes d'abord en 720p</span></label><label><input type="checkbox"><span>Tu as vérifié en vue Comparer avant d'exporter</span></label></div></div>
+</div><div class="ill pop" style="--c1:#d9f99d;--c2:#f9a8d4"><img src="media/perso/09_loupe.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Le guide t'a servi ? La suite se passe ici.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/10_double_pouce.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/01_pointe_vers_le_bas.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Infos relevées le 30 novembre 2026 dans Editing Room de Higgsfield : outils, préréglages, tarifs, et les réglages exacts de mon projet.</footer>
+</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* calculateur */
+const s=$("#cs"),n=$("#cn");
+if(s&&n){const up=()=>{const sec=+s.value,nb=+n.value,t=sec*nb*0.10;$("#csv").textContent=sec+" s";$("#cnv").textContent=nb;$("#ctot").textContent="≈ "+t.toFixed(2).replace(".",",")+" $";$("#cmin").textContent=(sec*nb/60).toFixed(1).replace(".",",")+" min de monde généré"};s.addEventListener("input",up);n.addEventListener("input",up);up()}
+/* touches qui s'animent */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const seq=["w","w","d","w","a","w","au","al"];let i=0;
+if(!red)setInterval(()=>{$$(".ky").forEach(k=>k.classList.remove("on"));const k=$('.ky[data-k="'+seq[i%seq.length]+'"]');if(k)k.classList.add("on");i++},520);
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PR={"brush": {"480p": 3.5, "720p": 7.5, "1080p": 20, "4K": 34}, "genjutsu": {"480p": 3, "720p": 7, "1080p": 20}, "camera": {"480p": 3, "720p": 7, "1080p": 16, "4K": 34}, "relight": {"480p": 3, "720p": 7, "1080p": 16, "4K": 34}};
+let tool="brush",res="720p";
+const fmt=n=>(Math.round(n*10)/10).toString().replace(".",",");
+function up(){
+  const avail=PR[tool];
+  $$("#cres button").forEach(b=>{const ok=b.dataset.r in avail;b.disabled=!ok;b.style.opacity=ok?1:.35;});
+  if(!(res in avail)){res="1080p";}
+  $$("#cres button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.r===res)));
+  $$("#ctool button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===tool)));
+  const d=+$("#cdur").value,n=+$("#cnb").value,p=avail[res];
+  $("#cdurv").textContent=fmt(d)+" s";$("#cnbv").textContent=n;
+  $("#ctot").textContent=fmt(p*d*n);
+  $("#cdet").textContent="crédits · "+fmt(p)+" crédits la seconde × "+fmt(d)+" s × "+n+(n>1?" essais":" essai");
+}
+$$("#ctool button").forEach(b=>b.addEventListener("click",()=>{tool=b.dataset.t;up()}));
+$$("#cres button").forEach(b=>b.addEventListener("click",()=>{if(!b.disabled){res=b.dataset.r;up()}}));
+$("#cdur").addEventListener("input",up);$("#cnb").addEventListener("input",up);up();
+/* tête de lecture de la timeline synchronisée avec le Reel */
+const rv=$("#reel"),ph=$("#tlph");
+if(rv&&ph){const tick=()=>{if(rv.duration)ph.style.left=(rv.currentTime/rv.duration*100)+"%";requestAnimationFrame(tick)};requestAnimationFrame(tick);}
+}
+</script>
+</body></html>
