@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini Omni 1.2 Flash · mon test honnête</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide Gemini Omni 1.2 Flash · m_wrld_d">
+<meta property="og:description" content="Mon test honnête de Gemini Omni 1.2 Flash : 3 exemples (UGC, cinéma, cartoon 3D) avec les prompts exacts, ce qui marche, les bugs, et où l&#x27;utiliser gratuitement.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/gemini-omni-sju7nfjz0j/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/gemini-omni-sju7nfjz0j/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/gemini-omni-sju7nfjz0j/thumb.png">
+<meta name="description" content="Mon test honnête de Gemini Omni 1.2 Flash : 3 exemples (UGC, cinéma, cartoon 3D) avec les prompts exacts, ce qui marche, les bugs, et où l&#x27;utiliser gratuitement.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: guide d'AI filmmaker, net, calme, concret, tutoiement
+   IDEA: la fiche technique d'un labo vidéo posée sur la planche à points de ses miniatures
+   PICTURE: le Reel en tête, puis des comparateurs à volet MAGI-2 / Seedance sur ses vrais tests
+   COLOUR and TYPE: blanc à points, encre #111114, violet #6D28D9, halo lavande ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono
+   LAYOUT: colonne de lecture 760px, widgets élargis à 1080px, CTA Skool + WhatsApp en cartes doubles répétées */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+
+
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.demos figure{margin:0}
+.demos .vb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 44px -30px var(--sh),0 0 0 1px var(--line)}
+.demos video{width:100%;height:100%;object-fit:cover;display:block}
+.demos figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.demos figcaption b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.demos .ev{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(12,11,16,.72);backdrop-filter:blur(8px);color:#fff;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.02em}
+.cred{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.opt{padding:20px 20px 18px}
+.opt .tg{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:8px;padding:4px 8px;margin-bottom:10px;background:var(--vs);color:var(--v)}
+.opt.mut .tg{background:var(--bg);color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.opt h3{margin:0 0 6px;font-size:21px}
+.opt p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.go2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px;margin-top:16px}
+.go2 svg{width:18px;height:18px}
+.kb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:22px}
+.keys{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px}
+.keys2{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px;margin-top:14px}
+.ky{display:grid;place-items:center;border-radius:12px;background:var(--card);box-shadow:0 5px 0 var(--line),0 0 0 1.5px var(--line);font:900 20px Archivo;font-stretch:125%;color:var(--ink);transition:transform .12s,background .12s,color .12s}
+.ky.on{transform:translateY(4px);box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--v);background:var(--v);color:#fff}
+.kb ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.kb li b{color:var(--v)}
+.wtabs .card{padding:18px}
+.wtabs .ev2{margin-top:14px}
+.wtabs .ev2 .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--vs);margin-top:8px}
+.wtabs .ev2 code{font:500 14px "JetBrains Mono",monospace;color:var(--ink);white-space:normal}
+.wtabs .ev2 .btn{flex:none}
+.calc{margin-top:20px;padding:24px}
+.calc label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.calc label span{float:right;font:600 15px "JetBrains Mono",monospace;color:var(--v)}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#7c3aed;height:28px}
+.calc .tot{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .tot b{font:900 54px Archivo;font-stretch:125%;letter-spacing:-.03em;color:var(--ink)}
+.calc .tot span{color:var(--mute);font-size:15px}
+.calc .nb{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.kb{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<style>
+.ed{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start;margin-top:40px;scroll-margin-top:90px}
+.edc{position:sticky;top:84px}
+.vid{padding:8px;border-radius:20px}.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;object-fit:cover}
+.vd{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:999px;font-weight:800;font-size:14.5px;text-align:center}
+.vok{background:light-dark(#dcfce7,#0f2a1a);color:light-dark(#166534,#86efac)}
+.vmid{background:light-dark(#ffedd5,#2c1a0c);color:light-dark(#9a3412,#fdba74)}
+.h3b{font-size:clamp(24px,2.8vw,30px);font-weight:900;font-stretch:112%;letter-spacing:-.01em;margin:6px 0 10px}
+.edt>p{font-size:16px}
+.pr2{margin-top:14px;padding:16px 18px}
+.pr2 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pr2 .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.pr2 pre{max-height:300px}
+.pr2 .nchar{margin-top:6px;font-size:13px}
+.tg2{display:inline-block;font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:3px 8px;margin-bottom:6px;background:var(--vs);color:var(--v)}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.specs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.kv div{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.kv span{display:block;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.kv b{display:block;margin-top:4px;font-size:15.5px;color:var(--v)}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.pc .card{padding:14px 16px}
+.pc ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.45}
+.pc li svg{width:20px;height:20px;margin-top:2px}
+.good li svg{color:light-dark(#16a34a,#4ade80)}.bad li svg{color:light-dark(#ea580c,#fb923c)}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.refs figure{margin:0;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.refs img{width:100%;border-radius:10px;display:block}
+.refs figcaption{font-size:13.5px;color:var(--mute);padding:8px 4px 2px}.refs figcaption b{color:var(--v)}
+.verd{margin-top:22px;padding:clamp(20px,3vw,30px)}
+.verd .q{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:6px 0 0}
+.vt{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+.vt th,.vt td{text-align:left;padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}
+.vt th{font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-top:0}
+.vt td:first-child{font-weight:800;white-space:nowrap}
+.tag3{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.mds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.md{padding:16px}.md b{display:block;font-size:16.5px}.md p{margin:6px 0 0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.where .card{padding:18px}.where h3{margin:4px 0 6px;font-size:19px}.where p{margin:0;font-size:15px;color:var(--mute)}
+.where .pz{font:900 30px Archivo;font-stretch:125%;letter-spacing:-.02em;color:var(--v);margin-top:10px}
+.where .pz small{display:block;font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+@media(max-width:860px){.mds{grid-template-columns:repeat(2,minmax(0,1fr))}.specs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ed{grid-template-columns:minmax(0,1fr)}.edc{position:relative;top:0;max-width:320px;margin:0 auto;width:100%}.where{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.pc,.refs{grid-template-columns:minmax(0,1fr)}.vt thead{display:none}.vt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0;border-top:1px solid var(--line)}.vt td{border:0;padding:0}.vt td:nth-child(2){grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · déc. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide · Gemini Omni 1.2 Flash</div>
+  <h1><span class="serif s1">Mon test honnête de</span><span class="mg" style="font-size:clamp(52px,7.6vw,100px);white-space:normal;line-height:.86">OMNI 1.2<br>FLASH</span><span class="blk s3">Ce qui marche, et ce qui bug</span></h1>
+  <p class="lead">Le nouveau modèle vidéo de <b>Google</b> est pas cher, et même <b>gratuit</b> dans Google Vids. J'ai fait 3 tests avec des persos inventés : un <b>UGC</b>, un plan <b>cinéma</b> et un <b>cartoon 3D</b>. Voici les vidéos telles quelles, <b>les prompts exacts</b>, et mon avis sans filtre.</p>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s"></i></div>
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header><nav class="nav" aria-label="Sommaire"><a href="#essentiel">L'essentiel</a><a href="#verdict">Mon verdict</a><a href="#tests">Mes 3 tests</a><a href="#ou">Où l'utiliser</a><a href="#references">Tes références</a><a href="#regles">Mes conseils</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Mes 3 vidéos brutes, sans retouche, avec le son</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Les prompts exacts, à copier, avec mes images de référence</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg>Ce qui marche et les bugs, test par test</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4 9 8 12 8zm0 0s1.5-5 4.5-4S15 8 12 8z"/></svg>Où l'utiliser gratuitement, et combien ça coûte ailleurs</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. Je teste les nouveaux modèles dès leur sortie. Ici, aucun tri flatteur : tu vois exactement ce que le modèle m'a sorti du premier coup.</div></div>
+</div><div class="ill pop" style="--c1:#bfdbfe;--c2:#c4b5fd"><img src="media/perso/09_loupe.webp" alt=""></div></div>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Ce guide fait partie des ressources que je partage avec la communauté.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/02_diplome_skool.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/04_smartphone_bulles.webp" alt=""></a>
+</div>
+<section id="essentiel"><div class="r">
+ <div class="mono">01 · L'essentiel</div>
+ <h2 class="serif">Omni 1.2 Flash en bref<span class="blk">Le modèle vidéo de Google, avec le son</span></h2>
+ <p>Sorti le 5 novembre 2026, Omni 1.2 Flash génère des vidéos <b>avec le son</b> : voix, dialogues en français, bruitages. Il va jusqu'à 15 secondes, contre 10 pour la version d'avant, et il peut aussi <b>retoucher une vidéo existante</b> juste en lui décrivant le changement.</p>
+</div><div class="specs"><div class="card sp"><div class="big">15 s</div><p>max par vidéo, de 3 à 15 s. Avec des références, c'est 10 s max.</p></div><div class="card sp"><div class="big">3 / mois</div><p>vidéos de 15 s gratuites dans Google Vids, avec un simple compte Google.</p></div><div class="card sp"><div class="big">Son natif</div><p>voix, répliques et bruitages générés avec l'image, synchro labiale comprise.</p></div><div class="card sp"><div class="big">7 images</div><p>de référence max : ta planche perso, ton décor, ton produit.</p></div></div>
+<div class="r"><h3 style="margin:34px 0 0;font-size:20px">Les 5 façons de l'utiliser</h3></div>
+<div class="mds"><div class="card md"><b>Texte → vidéo</b><p>Tu écris, il génère. De 3 à 15 secondes, avec le son.</p></div><div class="card md"><b>Image → vidéo</b><p>Tu donnes la première image, et si tu veux la dernière, il anime entre les deux.</p></div><div class="card md"><b>Références → vidéo</b><p>Jusqu'à 7 images (planche perso, décor, produit) et jusqu'à 3 vidéos. 10 secondes max. C'est le mode de mes 3 tests.</p></div><div class="card md"><b>Edit</b><p>Tu lui donnes une vidéo de 3 à 15 s et tu décris le changement : la météo, la personne, le décor. Le reste du plan ne bouge pas.</p></div><div class="card md"><b>Extend</b><p>Il prolonge un clip existant de 3 à 10 secondes.</p></div></div>
+</section>
+<section id="verdict"><div class="r">
+ <div class="mono">02 · Mon verdict</div>
+ <h2 class="serif">Pas cher, mais pas encore au point<span class="blk">Super pour l'UGC, limite pour le cinéma</span></h2>
+ <div class="card verd"><div class="mono">En une phrase</div><p class="q">Si tu veux faire du cinéma, le résultat n'est pas top. Si tu veux de l'UGC ou des petites vidéos réalistes, c'est vraiment pas mal, surtout à ce prix-là.</p>
+ <table class="vt"><thead><tr><th>Style</th><th>Ce que ça donne</th><th>Utilisable ?</th></tr></thead><tbody>
+  <tr><td>UGC selfie</td><td>Le perso reste fidèle, la voix et les lèvres sont propres, le rendu téléphone est crédible.</td><td><span class="tag3 vok">Oui, tel quel</span></td></tr>
+  <tr><td>Cinématique</td><td>Quelques secondes spectaculaires, mais il ignore les mouvements de caméra et ajoute une coupe que je n'avais pas demandée.</td><td><span class="tag3 vmid">En extraits</span></td></tr>
+  <tr><td>Cartoon 3D</td><td>Le style et le gag passent bien, mais le perso est dédoublé pendant 2 secondes.</td><td><span class="tag3 vmid">Avec du montage</span></td></tr>
+ </tbody></table></div>
+ <p class="note">Mes 3 vidéos sont des premiers jets : une seule génération chacune, aucun essai refait, aucune retouche. C'est ce que tu obtiendras toi aussi avec les mêmes prompts, à quelques variations près.</p>
+</div></section>
+<section id="tests"><div class="r">
+ <div class="mono">03 · Mes 3 tests</div>
+ <h2 class="serif">Avec ce prompt, j'ai eu ça<span class="blk">Les vidéos brutes, les bugs, les prompts</span></h2>
+ <p>Même méthode pour les trois : une <b>planche perso</b> et une <b>image du décor</b> faites dans Seedream 5.5, puis le mode <b>Références → vidéo</b> d'Omni 1.2 Flash sur Higgsfield, en 10 s, 1080p, format vertical. Lance chaque vidéo avec le son.</p>
+</div>
+<article class="ed" id="ex-ugc"><div class="edc"><div class="card vid"><video src="media/ex/ugc.mp4" poster="media/ex/ugc.jpg" controls playsinline preload="metadata"></video></div><span class="vd vok">Utilisable tel quel</span></div><div class="edt">
+ <div class="thd"><span class="mono">01 · UGC selfie</span></div><h3 class="h3b">La laverie, en selfie</h3>
+ <p><b>Ce que j'ai demandé :</b> Une fille qui se filme au téléphone, la nuit, dans une laverie. Elle raconte qu'elle a lancé une seule machine, montre le hublot plein de draps devenus roses, et finit morte de rire.</p>
+ <div class="kv"><div><span>Durée</span><b>10 s</b></div><div><span>Qualité</span><b>1080p · 9:16</b></div><div><span>Références</span><b>2 images</b></div><div><span>Coût</span><b>32,5 crédits</b></div></div>
+ <div class="pc"><div class="card good"><div class="mono">Ce qui marche</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Le visage et la tenue restent fidèles à la planche du début à la fin.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Le rendu « filmé au téléphone » est crédible : petit tremblé, grand angle, lumière néon.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Elle dit les trois répliques en français, bien articulées, avec une synchro labiale propre.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Le gag du linge rose est bien là, avec la chaussette rouge.</span></li></ul></div><div class="card bad"><div class="mono">Les bugs</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Le timing des répliques n'est pas respecté : « Tout est rose » arrive avant qu'on voie le hublot.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>La fin en gros plan est un fou rire, pas la tête choquée demandée. Rien de grave.</span></li></ul></div></div>
+ <div class="refs"><figure><img src="media/ref/ugc_planche.jpg" alt="Planche" loading="lazy"><figcaption><b>@image1</b> · la planche de la fille</figcaption></figure><figure><img src="media/ref/ugc_decor.jpg" alt="Décor" loading="lazy"><figcaption><b>@image2</b> · la laverie</figcaption></figure></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Omni 1.2 Flash · 2 réf.</span><b>Le prompt exact</b><p>Mets tes deux images dans cet ordre : @image1 la planche, @image2 le décor.</p></div><button class="btn vi" data-copy="p-ugc">Copier le prompt</button></div><pre id="p-ugc">SCENE CONTEXT
+Authentic UGC selfie video shot on a smartphone at night inside a small neighbourhood laundromat. Raw, real, funny and very alive. Vertical 9:16, handheld phone footage, real time, one single continuous take, no cuts.
+
+ACTIVE REFERENCES
+@image1 (reference image 1): the young woman from the character sheet. Face, hair, body, outfit and proportions 100% match @image1. Use @image1 for identity only: never reproduce the sheet layout, the grey studio background or several copies of her.
+@image2 (reference image 2): the laundromat. Landmark reference for the place only (row of front-loading machines including one cobalt-blue and one lemon-yellow machine, mint tiles, orange bench, vending machine, pink neon through the window). It is not a camera angle or framing to copy.
+
+FIRST FRAME AND SPATIAL BLOCKING
+The first visible frame already shows @image1, no empty frame. The phone is in her right hand, at arm&#x27;s length, slightly above her eye line. Her face sits in the left third of the frame, not centered. The row of machines runs diagonally behind her right shoulder, the cobalt-blue machine drum spinning 1 meter behind her. She looks at the phone screen, as in any selfie video.
+
+OPTICS
+Phone wide lens, about 84 degree field, 40 to 50 cm from her face: slight wide-angle stretch on her face, background readable but softer, natural phone sharpening, light digital grain.
+
+CAMERA AND ACTION TIMING
+0.0-1.5 s: the phone whips up fast from her hip to her face with strong motion blur and lands tilted about 8 degrees (dutch). She is already mid-laugh, eyebrows high, cheeks pushed up.
+1.5-6.0 s: constant natural handheld shake. She walks backward two steps along the machines, the phone bobbing with each step, her free left hand gesturing big, silver rings flashing in the neon, hair bouncing, puffer jacket squeaking and creasing with every move. She speaks fast and animated, leaning into the phone.
+6.0-8.5 s: she whips the phone around fast (whip pan with motion blur) to the round glass door of the lemon-yellow machine: inside, a pile of white sheets has turned bright pink, tumbling around one lonely red sock. The phone shakes as she laughs behind it.
+8.5-10.0 s: she whips the phone back and pushes it very close to her face (about 20 cm), strong wide-angle distortion, eyes wide in shock, mouth open, then she bursts out laughing and nearly drops the phone.
+
+DIALOGUE
+French, her voice: young, fast, playful Parisian tone, close to the phone microphone. Her lips move only on these lines:
+1.5-6.0 s: &quot;Bon. J&#x27;ai lancé UNE machine. Une seule. Et devinez ce qui s&#x27;est passé...&quot;
+6.0-8.5 s: &quot;Tout est rose. TOUT.&quot;
+8.5-10.0 s: (laughing) &quot;Ma coloc va me tuer.&quot;
+
+PHYSICS
+Real handheld weight and inertia, real cloth tumbling in the drum, hair and jacket reacting to every move. Natural body language, nothing floaty.
+
+LIGHTING
+Greenish fluorescent tubes overhead mixed with warm pink neon from the window rim-lighting her hair and one cheek. Natural phone auto-exposure, slightly underexposed corners, real night-time look.
+
+AUDIO
+Diegetic sound only, no music: washing machine motors humming, drums thumping, fluorescent buzz, rain on the window, her voice close and a little boomy on the phone microphone, her laugh.
+
+POSITIVE CONSTRAINTS
+Only one person in the video: @image1. Identity locked to @image1 for the whole clip. Real smartphone UGC look. No on-screen text, no subtitles, no app interface, no watermark.</pre><div class="nchar">3442 caractères</div></div>
+</div></article>
+<article class="ed" id="ex-chef"><div class="edc"><div class="card vid"><video src="media/ex/chef.mp4" poster="media/ex/chef.jpg" controls playsinline preload="metadata"></video></div><span class="vd vmid">En extraits courts seulement</span></div><div class="edt">
+ <div class="thd"><span class="mono">02 · Cinématique</span></div><h3 class="h3b">Le chef en plein coup de feu</h3>
+ <p><b>Ce que j'ai demandé :</b> Un plan de cinéma dans une cuisine de resto en plein service : travelling arrière depuis le wok, le chef fait sauter le wok, une colonne de feu, puis un travelling avant jusqu'au gros plan quand il hurle vers le passe.</p>
+ <div class="kv"><div><span>Durée</span><b>10 s</b></div><div><span>Qualité</span><b>1080p · 9:16</b></div><div><span>Références</span><b>2 images</b></div><div><span>Coût</span><b>32,5 crédits</b></div></div>
+ <div class="pc"><div class="card good"><div class="mono">Ce qui marche</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Le saut du wok et la colonne de feu sont spectaculaires sur 2 à 3 secondes.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>L'ambiance est là : lumière tungstène et teal, vapeur, tickets sur le rail.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Il crie bien sa réplique en français à la fin, avec la rage de la planche.</span></li></ul></div><div class="card bad"><div class="mono">Les bugs</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Les mouvements de caméra demandés ne sont presque pas faits : pas de vrai travelling arrière, pas d'orbite.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>À la place du travelling avant, le modèle ajoute une coupe sèche vers le gros plan, alors que j'avais demandé un plan-séquence sans coupe.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Vers 6 s, quand il passe de profil, son visage change et la moustache disparaît presque.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Les flammes font un peu « effet numérique » quand on les regarde en entier.</span></li></ul></div></div>
+ <div class="refs"><figure><img src="media/ref/chef_planche.jpg" alt="Planche" loading="lazy"><figcaption><b>@image1</b> · la planche du chef</figcaption></figure><figure><img src="media/ref/chef_decor.jpg" alt="Décor" loading="lazy"><figcaption><b>@image2</b> · la cuisine</figcaption></figure></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Omni 1.2 Flash · 2 réf.</span><b>Le prompt exact</b><p>Mets tes deux images dans cet ordre : @image1 la planche, @image2 le décor.</p></div><button class="btn vi" data-copy="p-chef">Copier le prompt</button></div><pre id="p-chef">SCENE CONTEXT
+Ultra-cinematic, gritty and intense shot of a chef at the peak of a Friday-night rush in a cramped restaurant kitchen. Feature-film look, vertical 9:16, real time, one single continuous take, no cuts.
+
+ACTIVE REFERENCES
+@image1 (reference image 1): the chef from the character sheet. Face, mustache, bandana, body, outfit and proportions 100% match @image1. Use @image1 for identity only: never reproduce the sheet layout, the grey studio background or several copies of him.
+@image2 (reference image 2): the restaurant kitchen. Landmark reference for the place only (steel counters, gas burners, black wok, hanging copper pans, red ticket rail, teal-lit walk-in fridge, wet tiled floor). It is not a camera angle or framing to copy.
+
+FIRST FRAME AND SPATIAL BLOCKING
+The first visible frame is an extreme low-angle macro: the black carbon-steel wok fills the lower foreground, oil shimmering over a roaring blue gas flame, and @image1 already towers behind it in the upper right third of the frame, his face lit from below. He stands at the stove with his torso facing the wok and both hands on the wok handle. He never looks into the lens.
+
+OPTICS
+Start: very wide field about 100 degrees, lens 30 cm from the wok, exaggerated foreground, deep crushed shadows. During the push-in at the end the field narrows to about 47 degrees: portrait compression, background melting into bokeh. Anamorphic horizontal flares from the tungsten lamps over the pass, shallow depth of field, fine film grain.
+
+CAMERA AND ACTION TIMING
+0.0-2.0 s: fast pull-back (dolly out) low along the steel counter, starting on the oil in the wok and racing back with a slight roll until @image1 is revealed from below, massive and sweating, the towel on his shoulder swinging.
+2.0-5.0 s: he flips the wok hard with both thick forearms: shrimp, red peppers and noodles fly into the air, and a huge column of fire (wok hei) erupts straight up toward the lens. The camera tilts up to ride the fireball, orange light floods his face, the mustache glows at the edges, sparks and oil droplets spit past the lens.
+5.0-7.5 s: the camera orbits quickly 90 degrees around his left side at chest height, keeping the flames between the lens and him. Behind him the ticket printer spits a long paper ticket onto the red rail, the copper pans swing and clank from the vibration, steam rolls through the teal light of the open fridge.
+7.5-10.0 s: the camera pushes in fast to a tight low-angle close-up (contre-plongée). He snaps his head over his shoulder toward the pass, off-screen left, never to the camera, and roars, veins standing out on his neck, sweat drops flying off his bald head, the mustache trembling with his breath.
+
+DIALOGUE
+French, his voice: deep, raspy, booming. His lips move only on this line:
+7.5-10.0 s: &quot;ÇA VIENT ! TROIS MINUTES !&quot; shouted toward the pass.
+
+PHYSICS
+Real weight of the heavy wok and the food arcing and falling back in, real fire behavior with smoke curling off the flames, steam reacting to the camera move, sweat drops falling with gravity.
+
+LIGHTING
+Key light from the fire below during the flip, warm tungsten top light above the pass, cold teal backlight from the walk-in fridge. His face stays half in shadow at all times, strong contrast, no flat front light.
+
+AUDIO
+Diegetic sound only, no music: roaring gas burner, violent sizzling oil, the deep whoosh of the flame, steel scraping the wok, ticket printer chattering, copper pans clanking, plates clattering in the distance, his breathing and roar.
+
+POSITIVE CONSTRAINTS
+Only one person in the video: @image1. Identity locked to @image1 for the whole clip. Photorealistic, feature-film grade. No on-screen text, no subtitles, no logos, no watermark.</pre><div class="nchar">3722 caractères</div></div>
+</div></article>
+<article class="ed" id="ex-mamie"><div class="edc"><div class="card vid"><video src="media/ex/mamie.mp4" poster="media/ex/mamie.jpg" controls playsinline preload="metadata"></video></div><span class="vd vmid">À monter autour des bugs</span></div><div class="edt">
+ <div class="thd"><span class="mono">03 · Cartoon 3D</span></div><h3 class="h3b">La mamie sourde et ses enceintes</h3>
+ <p><b>Ce que j'ai demandé :</b> Une mamie presque sourde lance un son de fou sur son pad, tout l'appart tremble, les cadres tombent, le plafond s'effrite… et elle reste stoïque avec son thé et son sudoku.</p>
+ <div class="kv"><div><span>Durée</span><b>10 s</b></div><div><span>Qualité</span><b>1080p · 9:16</b></div><div><span>Références</span><b>2 images</b></div><div><span>Coût</span><b>32,5 crédits</b></div></div>
+ <div class="pc"><div class="card good"><div class="mono">Ce qui marche</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Le style 3D de la planche est respecté, la mamie est très expressive.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>L'enchaînement marche : la pression sur le pad, le zoom arrière brutal, la pièce qui tremble, le plâtre qui tombe.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Le gag de fin fonctionne : elle boit son thé, remonte ses lunettes et lâche « Ils exagèrent, les voisins » sans broncher.</span></li></ul></div><div class="card bad"><div class="mono">Les bugs</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Entre 4 et 6 s, une deuxième mamie apparaît dans la pièce, à côté de la vraie.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Au tout début, la main qui appuie sur le pad est trop grande et trop réaliste pour une mamie en 3D.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Les enceintes tremblent moins que ce que j'avais demandé : c'est surtout la caméra qui bouge.</span></li></ul></div></div>
+ <div class="refs"><figure><img src="media/ref/mamie_planche.jpg" alt="Planche" loading="lazy"><figcaption><b>@image1</b> · la planche de la mamie</figcaption></figure><figure><img src="media/ref/mamie_decor.jpg" alt="Décor" loading="lazy"><figcaption><b>@image2</b> · le salon</figcaption></figure></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Omni 1.2 Flash · 2 réf.</span><b>Le prompt exact</b><p>Mets tes deux images dans cet ordre : @image1 la planche, @image2 le décor.</p></div><button class="btn vi" data-copy="p-mamie">Copier le prompt</button></div><pre id="p-mamie">SCENE CONTEXT
+Premium 3D animated feature-film comedy shot. A nearly deaf tiny grandmother blasts music at insane volume in her retro living room: the whole apartment shakes violently with every bass hit, while she stays completely stoic, calmly sipping her tea and doing her sudoku. Vertical 9:16, real time, one single continuous take, no cuts.
+
+ACTIVE REFERENCES
+@image1 (reference image 1): the grandmother from the character sheet. Face, glasses, lilac perm, body, outfit, caricatured proportions and 3D rendering style 100% match @image1. Use @image1 for identity only: never reproduce the sheet layout, the grey background or several copies of her.
+@image2 (reference image 2): her living room. Landmark reference for the place and the 3D style only (flowery wallpaper, mustard armchair with lace doily, CRT television on a wooden cabinet, potted plants, coffee table with teapot, biscuits and a glowing DJ pad). It is not a camera angle or framing to copy. Add two tall wooden hi-fi speakers with big round cones standing on each side of the TV cabinet, in the same 3D style.
+
+FIRST FRAME AND SPATIAL BLOCKING
+The first visible frame is a low macro shot on the glowing DJ pad on the coffee table: the small wrinkled index finger of @image1 is 2 cm above the biggest pad. She sits in the mustard armchair right behind the coffee table, soft in the background, a sudoku magazine and a pencil on her lap, her purple headphones resting around her neck (she does not even wear them).
+
+CAMERA AND ACTION TIMING
+0.0-1.0 s: macro on the pad. Her finger presses it with zero emotion.
+1.0-2.5 s: the bass drops. A visible shockwave ripples through the air and the camera crash-zooms out (fast dolly back) low across the rug to reveal the whole room, the camera itself jolting hard on every beat.
+2.5-6.0 s: the camera drifts sideways past the speakers while everything shakes to the beat: the speaker cones pump in and out violently and puff dust, picture frames jump and tilt on the wall, one frame falls and shatters, plant leaves whip, the lamp swings, the CRT TV flickers and slides a few centimeters, teacups hop and rattle on their saucers, biscuits bounce off the plate, the window panes buzz, the net curtains flap, plaster dust rains from the ceiling.
+6.0-8.5 s: the camera slides in to a three-quarter medium close-up of @image1 in the armchair, placed in the right third of the frame with the chaos behind her. Totally stoic, eyelids half closed, she lifts her teacup and sips slowly: the tea surface ripples in rings and droplets jump with every beat. She puts the cup down without spilling, licks her finger, and writes a number in her sudoku with the pencil.
+8.5-10.0 s: her big glasses slowly vibrate down her nose. She pushes them back up with one finger, deadpan, and says her line without looking up, while a chunk of plaster lands on the armchair next to her.
+
+DIALOGUE
+French, her voice: old, raspy, calm and flat, totally unbothered. Her lips move only on this line:
+8.5-10.0 s: &quot;Ils exagèrent, les voisins.&quot;
+
+PHYSICS
+Cartoon-exaggerated but readable physics: every object reacts in sync with the bass, squash and stretch on the speaker cones and cups, real weight when things fall. She does not move at all with the vibrations except her glasses.
+
+LIGHTING
+Warm afternoon sunlight through the net curtains, soft colorful bounce light, the DJ pad glowing magenta and cyan, dust particles shining in the sunbeams.
+
+AUDIO
+Diegetic sound from the speakers in the room: an extremely loud, distorted, bass-heavy electronic beat, plus rattling cups, buzzing glass, objects clattering, the picture frame crashing, plaster falling, and her slow loud slurp of tea cutting through.
+
+POSITIVE CONSTRAINTS
+Only one character in the video: @image1. Identity and 3D style locked to @image1 for the whole clip. Premium feature-animation render quality. No on-screen text, no subtitles, no logos, no watermark.</pre><div class="nchar">3913 caractères</div></div>
+</div></article>
+
+</section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Tu veux apprendre à tirer le meilleur de chaque modèle ?</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/12_clap.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/05_megaphone.webp" alt=""></a>
+</div>
+<section id="ou"><div class="shd"><div class="r">
+ <div class="mono">04 · Où l'utiliser</div>
+ <h2 class="serif">Gratuit, ou au crédit<span class="blk">Deux endroits pour le tester</span></h2>
+ <div class="where">
+  <div class="card"><div class="mono">Le plus simple</div><h3>Google Vids</h3><p>Va sur vids.new depuis un ordi, connecté à ton compte Google. Tu écris ton prompt, tu choisis la durée, et c'est parti.</p><div class="pz">0 €<small>3 vidéos de 15 s par mois</small></div></div>
+  <div class="card"><div class="mono">Celui de mes tests</div><h3>Higgsfield</h3><p>Tous les modes, dont Références → vidéo avec tes planches, et le choix de la qualité jusqu'à la 4K.</p><div class="pz">32,5<small>crédits pour 10 s en 1080p</small></div></div>
+  <div class="card"><div class="mono">Pour les devs</div><h3>L'API Gemini</h3><p>Le modèle est aussi dispo dans l'API Gemini et sur Google Cloud, pour l'intégrer dans tes outils.</p><div class="pz">0,07 $<small>la seconde en 720p</small></div></div>
+ </div>
+ <a class="go2" href="https://vids.new" target="_blank" rel="noopener" style="margin-top:20px">Ouvrir Google Vids<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+</div><div class="ill pop" style="--c1:#bfdbfe;--c2:#f9a8d4"><img src="media/perso/07_cadeau.webp" alt=""></div></div></section>
+<section id="references"><div class="shd"><div class="r">
+ <div class="mono">05 · Tes références</div>
+ <h2 class="serif">Prépare tes planches avant<span class="blk">Mes prompts types pour Seedream 5.5</span></h2>
+ <p>Ce sont les prompts de mes planches, avec des crochets à remplacer. Je les génère dans <b>Seedream 5.5 en 2K</b>, en 16:9. Une planche avec 4 vues et 3 expressions garde ton perso bien plus stable qu'une simple photo.</p>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Seedream 5.5 · 2K · 16:9</span><b>La planche d'un perso réaliste</b><p>Pour l'UGC et le cinéma : 4 vues en pied et 3 gros plans d'expressions.</p></div><button class="btn vi" data-copy="s-real">Copier le prompt</button></div><pre id="s-real">Character reference sheet of one real [WOMAN / MAN], photorealistic, shot like a high-end casting photo session on a clean light-grey seamless studio background. Layout in one image: full-body front view, full-body three-quarter view, full-body side profile, full-body back view, and on the right three head-and-shoulder close-ups with different expressions: [EXPRESSION 1, e.g. a big open laugh], [EXPRESSION 2, e.g. a sly raised-eyebrow smirk], [EXPRESSION 3, e.g. wide-eyed shock]. The character: [AGE, HAIR, FACE DETAILS, OUTFIT WITH COLORS, ACCESSORIES, e.g. woman around 26, sharp cherry-red blunt bob with a heavy fringe, very thick dark eyebrows, freckles, oversized glossy cobalt-blue puffer jacket over a lemon-yellow hoodie, baggy black cargo pants, chunky silver rings]. Slightly caricatured but fully real: features pushed a little, real skin texture with natural pores. Identical outfit, hair and proportions in every view. Soft even studio light, sharp focus, true colors. No text, no labels, no numbers, no logos, no watermark.</pre><div class="nchar">1043 caractères</div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Seedream 5.5 · 2K · 16:9</span><b>La planche d'un perso cartoon 3D</b><p>Même structure, en rendu film d'animation.</p></div><button class="btn vi" data-copy="s-3d">Copier le prompt</button></div><pre id="s-3d">Character reference sheet of one stylized 3D animated character, premium feature-animation quality, on a clean light-grey seamless background. Layout in one image: full-body front view, full-body three-quarter view, full-body side profile, full-body back view, and on the right three head close-ups with different expressions: [EXPRESSION 1], [EXPRESSION 2], [EXPRESSION 3]. The character: [WHO, PROPORTIONS, HAIR, FACE, OUTFIT WITH COLORS, ACCESSORIES, e.g. a tiny stocky grandmother around 80 with strongly caricatured proportions (big head, short round body), a tall curly lilac perm, huge round tortoiseshell glasses, a bright lime-green velour tracksuit, a thick gold chain, oversized purple headphones around her neck]. Soft matte skin shading with subsurface scattering, visible fabric texture, rounded appealing shapes. Identical outfit and proportions in every view. No text, no labels, no numbers, no logos, no watermark.</pre><div class="nchar">931 caractères</div></div>
+ <div class="card pr2"><div class="ph"><div><span class="tg2">Seedream 5.5 · 2K · 16:9</span><b>Le décor vide</b><p>Sans personne : il sert de repère pour le lieu, pas de cadrage à copier.</p></div><button class="btn vi" data-copy="s-decor">Copier le prompt</button></div><pre id="s-decor">Empty location reference, [photorealistic / photorealistic cinematic film still / in a premium stylized 3D feature-animation style]: [THE PLACE AND THE MOMENT, e.g. a small neighbourhood laundromat at night]. [5 TO 8 CONCRETE LANDMARKS WITH COLORS, e.g. a row of front-loading machines, two painted cobalt blue and lemon yellow, pale mint tiled walls, a long orange plastic bench, a glowing vending machine]. [LIGHT, e.g. greenish fluorescent tubes mixed with warm pink neon from the window]. [LIVED-IN DETAILS]. No people. No readable text, no logos, no watermark.</pre><div class="nchar">565 caractères</div></div>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#a78bfa"><img src="media/perso/20_tire_pellicule.webp" alt=""></div></div></section>
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono">06 · Mes conseils</div>
+ <h2 class="serif">Pour avoir le meilleur résultat<span class="blk">Ce que j'ai appris avec ces 3 tests</span></h2>
+ <ol class="rules"><li class="card"><h3>Vise l'UGC et le réaliste simple</h3><p>Une personne, un lieu, une action, un téléphone : c'est là qu'il est le plus fiable. Pour du cinéma pur, garde Seedance ou Kling.</p></li><li class="card"><h3>Donne-lui une planche, pas une photo</h3><p>4 vues et 3 expressions sur fond neutre. Dans mes 3 tests, le visage tient sur toute la vidéo grâce à ça.</p></li><li class="card"><h3>Écris les répliques mot pour mot</h3><p>Le son est son point fort. Mets la langue, le ton de la voix et la réplique exacte : il la dit très bien, même si le timing n'est pas toujours respecté.</p></li><li class="card"><h3>Ne compte pas sur les mouvements de caméra</h3><p>Il suit mal les travellings et les orbites. Demande un mouvement simple, ou fais-le au montage.</p></li><li class="card"><h3>Prévois de couper au montage</h3><p>Un perso dédoublé, une coupe en trop : regarde ta vidéo image par image et ne garde que les meilleurs moments, comme dans mon Reel.</p></li></ol>
+ <div class="five card"><div class="mono" style="margin-bottom:10px">La méthode, en cinq lignes</div><ol><li>Fais ta planche perso et ton décor dans Seedream 5.5 en 2K.</li><li>Ouvre Omni 1.2 Flash en mode Références → vidéo, 9:16, 10 s.</li><li>Mets la planche en @image1 et le décor en @image2.</li><li>Colle un prompt structuré : contexte, références, première image, caméra, action seconde par seconde, dialogue, son.</li><li>Garde les meilleurs moments au montage.</li></ol></div>
+</div><div class="ill pop" style="--c1:#d9f99d;--c2:#bfdbfe"><img src="media/perso/10_double_pouce.webp" alt=""></div></div></section>
+<section class="r" style="padding-top:clamp(36px,5vw,56px)"><p class="serif" style="font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0">Le guide t'a servi ? La suite se passe ici.</p></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/03_prof_baguette.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/01_pointe_vers_le_bas.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Tests réalisés le 3 décembre 2026 sur Higgsfield avec Gemini Omni Flash 1.2 (mode Références → vidéo, 10 s, 1080p, 9:16), une génération par vidéo. Infos sur le modèle et l'offre gratuite de Google Vids tirées des annonces de Google du 5 novembre 2026 (blog.google). Prix API : 0,07 $ la seconde en 720p selon la presse tech.</footer>
+</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* calculateur */
+const s=$("#cs"),n=$("#cn");
+if(s&&n){const up=()=>{const sec=+s.value,nb=+n.value,t=sec*nb*0.10;$("#csv").textContent=sec+" s";$("#cnv").textContent=nb;$("#ctot").textContent="≈ "+t.toFixed(2).replace(".",",")+" $";$("#cmin").textContent=(sec*nb/60).toFixed(1).replace(".",",")+" min de monde généré"};s.addEventListener("input",up);n.addEventListener("input",up);up()}
+/* touches qui s'animent */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const seq=["w","w","d","w","a","w","au","al"];let i=0;
+if(!red)setInterval(()=>{$$(".ky").forEach(k=>k.classList.remove("on"));const k=$('.ky[data-k="'+seq[i%seq.length]+'"]');if(k)k.classList.add("on");i++},520);
+}
+</script>
+</body></html>
