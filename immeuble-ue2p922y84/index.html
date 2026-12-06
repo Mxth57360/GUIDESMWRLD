@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide IMMEUBLE · La tour qui s'allume sur le beat</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide IMMEUBLE · m_wrld_d">
+<meta property="og:description" content="Le tuto complet de l&#x27;effet immeuble : filme 10 secondes, change le décor avec Seedance 2.5, fais reconstruire la tour par Claude dans Blender, allume les fenêtres sur le beat. Tous les prompts prêts à copier.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/immeuble-ue2p922y84/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/immeuble-ue2p922y84/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/immeuble-ue2p922y84/thumb.png">
+<meta name="description" content="Le tuto complet de l&#x27;effet immeuble : filme 10 secondes, change le décor avec Seedance 2.5, fais reconstruire la tour par Claude dans Blender, allume les fenêtres sur le beat. Tous les prompts prêts à copier.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guide d'AI filmmaker, net, concret, tutoiement
+   IDEA: la recette d'un effet viral, posée sur la planche à pois de ses miniatures, avec des objets en pâte à modeler
+   COLOUR and TYPE: blanc à pois, encre #111114, violet + rose, ambre, citron vert, cobalt ; Instrument Serif italique, Archivo étendu Black, JetBrains Mono */
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+
+
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.demos figure{margin:0}
+.demos .vb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 44px -30px var(--sh),0 0 0 1px var(--line)}
+.demos video{width:100%;height:100%;object-fit:cover;display:block}
+.demos figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.demos figcaption b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.demos .ev{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(12,11,16,.72);backdrop-filter:blur(8px);color:#fff;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.02em}
+.cred{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.opt{padding:20px 20px 18px}
+.opt .tg{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:8px;padding:4px 8px;margin-bottom:10px;background:var(--vs);color:var(--v)}
+.opt.mut .tg{background:var(--bg);color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.opt h3{margin:0 0 6px;font-size:21px}
+.opt p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.go2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px;margin-top:16px}
+.go2 svg{width:18px;height:18px}
+.kb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:22px}
+.keys{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px}
+.keys2{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px;margin-top:14px}
+.ky{display:grid;place-items:center;border-radius:12px;background:var(--card);box-shadow:0 5px 0 var(--line),0 0 0 1.5px var(--line);font:900 20px Archivo;font-stretch:125%;color:var(--ink);transition:transform .12s,background .12s,color .12s}
+.ky.on{transform:translateY(4px);box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--v);background:var(--v);color:#fff}
+.kb ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.kb li b{color:var(--v)}
+.wtabs .card{padding:18px}
+.wtabs .ev2{margin-top:14px}
+.wtabs .ev2 .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--vs);margin-top:8px}
+.wtabs .ev2 code{font:500 14px "JetBrains Mono",monospace;color:var(--ink);white-space:normal}
+.wtabs .ev2 .btn{flex:none}
+.calc{margin-top:20px;padding:24px}
+.calc label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.calc label span{float:right;font:600 15px "JetBrains Mono",monospace;color:var(--v)}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#7c3aed;height:28px}
+.calc .tot{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .tot b{font:900 54px Archivo;font-stretch:125%;letter-spacing:-.03em;color:var(--ink)}
+.calc .tot span{color:var(--mute);font-size:15px}
+.calc .nb{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.kb{grid-template-columns:minmax(0,1fr)}}
+
+
+
+.star{width:clamp(140px,14vw,160px);right:-18px;bottom:-118px}
+.star .burst{left:-22%;top:30%;width:144%}
+.htxt .lead{max-width:calc(100% - 178px)}
+h1 .mg{font-size:clamp(46px,6vw,78px)}
+h1 .s3{line-height:1.12;text-wrap:balance}
+@media(max-width:1100px) and (min-width:861px){.star{right:-8px;width:140px}.htxt .lead{max-width:calc(100% - 150px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.star{position:relative;right:auto;bottom:auto;width:118px;margin:14px auto -4px}.star .burst{left:-30%;top:34%;width:160%}}
+:root{--pk:#EC4899;--am:#F59E0B;--lm:#65A30D;--bl:#2563EB;--yl:#EAB308;--vi:#7C3AED}
+h1 .mg{background:linear-gradient(105deg,var(--ink) 0 26%,#7C3AED 36%,#EC4899 44%,#F59E0B 52%,#84CC16 60%,var(--ink) 70% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk2{display:inline-flex;align-items:center;gap:10px;color:var(--k)}
+.sk2 i{width:12px;height:12px;border-radius:4px;background:var(--k);transform:rotate(45deg)}
+.tg2{display:inline-block;font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:3px 8px;margin-bottom:6px;background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc)}
+.pr2{margin-top:16px;padding:16px 18px;border-top:4px solid var(--tc)}
+.pr2 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pr2 .ph b{display:block;font-size:18px}
+.pr2 .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute);max-width:520px}
+.pr2 pre{max-height:360px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:78px}
+.pp{position:relative;display:block;border-radius:26px;padding:84px 16px 18px;background:var(--pc);color:#111114;text-decoration:none;box-shadow:0 26px 40px -30px rgba(40,10,90,.45),inset 0 0 0 1px rgba(17,17,20,.05);transition:transform .35s cubic-bezier(.2,.9,.25,1.3)}
+.pp img{position:absolute;left:50%;top:-50px;width:124px;height:124px;object-fit:contain;transform:translateX(-50%) rotate(var(--r,-6deg));filter:drop-shadow(0 14px 12px rgba(30,10,60,.22));transition:transform .45s cubic-bezier(.2,.9,.25,1.45)}
+.pp:hover{transform:translateY(-5px)}.pp:hover img{transform:translateX(-50%) rotate(4deg) scale(1.08)}
+.pp .n{font:600 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--pd)}
+.pp h3{margin:6px 0 4px;font-size:18px;line-height:1.2;color:#111114}
+.pp p{margin:0;font-size:14px;line-height:1.45;color:#3d3b47}
+.pp .tl{display:inline-flex;margin-top:10px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.7);color:#3d3b47}
+/* outils */
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.tl2{padding:16px;display:flex;flex-direction:column;gap:10px}
+.tl2 .lg{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--bgc,#f4f4f6);overflow:hidden}
+.tl2 .lg img,.tl2 .lg svg{width:30px;height:30px;object-fit:contain}
+.tl2 b{font-size:16.5px;line-height:1.2}.tl2 span{font-size:14px;color:var(--mute);line-height:1.45}
+/* specs couleurs */
+.specs .sp:nth-child(1) .big{color:var(--pk)}.specs .sp:nth-child(2) .big{color:var(--am)}.specs .sp:nth-child(3) .big{color:var(--lm)}
+/* médias */
+.v16{margin:18px 0 0;padding:10px;overflow:hidden}
+.v16 video,.v16 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#0b0a10}
+.v16 figcaption{padding:10px 6px 4px;font-size:14.5px;color:var(--mute);line-height:1.45}
+.v16 figcaption b{color:var(--ink)}
+.sub{display:flex;align-items:center;gap:12px;margin:34px 0 4px}
+.sub .bd{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--k);color:#fff;font-weight:900;font-stretch:125%}
+.sub h3{margin:0;font-size:21px}
+.set2{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.set2 span{font:600 12.5px "JetBrains Mono",monospace;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.set2 span b{color:var(--k)}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--k) 12%,var(--card));font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--k);margin-top:2px}
+/* musique */
+.mus{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:18px 22px;background:linear-gradient(120deg,#ecfccb,#fef9c3 55%,#fce7f3);border:0;color:#111114}
+.mus img{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(40,10,90,.22))}
+.mus h3{margin:0 0 6px;color:#111114}.mus p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#3d3b47}
+.mus .chips span{background:rgba(255,255,255,.75);color:#3f6212}
+/* illustrations : objets pâte à modeler */
+.ill img.obj{width:86%;margin:0 auto}
+.stp li:before{background:color-mix(in srgb,var(--k,var(--v)) 14%,transparent);color:var(--k,var(--v))}
+.rules li:before{background:color-mix(in srgb,var(--pk) 14%,transparent);color:var(--pk)}
+.chk input{accent-color:var(--lm)}
+.done{margin-top:12px;font-weight:800;color:var(--lm);min-height:1.5em}
+@media(max-width:1000px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:78px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;row-gap:70px}.pp{padding:70px 12px 14px}.pp img{width:104px;height:104px;top:-44px}.pp p{font-size:13.5px}.pp:last-child{grid-column:1/-1}.mus{grid-template-columns:minmax(0,1fr);text-align:left}.mus img{width:150px;margin:0 auto}.tools{grid-template-columns:minmax(0,1fr)}}
+
+</style></head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · déc. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Tuto complet · Seedance 2.5 × Claude × Blender</div>
+  <h1><span class="serif s1">Vole cet effet</span><span class="mg">IMMEUBLE</span><span class="blk s3">La tour qui s'allume sur le beat</span></h1>
+  <p class="lead">Je filme 10 secondes dans mon jardin. À l'arrivée : une rue de nuit, et derrière moi une tour dont <b>les fenêtres s'allument sur la musique</b>. Voici la méthode complète en 5 étapes, avec <b>tous mes prompts prêts à copier</b>, les réglages et les pièges que j'ai pris pour toi.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset=".35" stop-color="#EC4899"/><stop offset=".68" stop-color="#F59E0B"/><stop offset="1" stop-color="#84CC16"/></linearGradient></defs><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="url(#bg1)"/></svg><img src="media/perso/p1_tour.webp" alt=""></div>
+ </div>
+ <div style="position:relative">
+  <div class="dots" aria-hidden="true"><i style="left:20px;top:30px;width:9px;height:9px;background:#EC4899"></i><i style="left:60px;top:8px;width:6px;height:6px;animation-delay:1s;background:#F59E0B"></i><i style="left:92px;top:44px;width:11px;height:11px;animation-delay:2s"></i><i style="left:44px;top:70px;width:5px;height:5px;animation-delay:3s;background:#84CC16"></i></div>
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+ </div>
+</header><nav class="nav" aria-label="Sommaire"><a href="#principe">Le principe</a><a href="#filmer">1 · Filmer</a><a href="#decor">2 · Le décor</a><a href="#blender">3 · La tour</a><a href="#beat">4 · Le beat</a><a href="#rendu">5 · Le rendu</a><a href="#pieges">Les pièges</a><a href="#recap">Récap</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15l3-4 3 2 4-6"/></svg>La méthode en 5 étapes, du plan brut au rendu final</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Mes 6 prompts prêts à copier : Seedream, Seedance et Claude</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Les avant / après sur mes vraies vidéos</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Les pièges qui m'ont coûté des crédits</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. Je reproduis les effets qui tournent sur Insta et je te donne la recette exacte, prompts compris.</div></div>
+</div><div class="ill pop" style="--c1:#fde68a;--c2:#f9a8d4"><img src="media/perso/p0_pointe.webp" alt=""></div></div>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p4_diplome.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p5_phone.webp" alt=""></a>
+</div>
+
+<section id="principe"><div class="r">
+ <div class="mono sk2" style="--k:#7C3AED"><i></i>00 · Le principe</div>
+ <h2 class="serif">L'IA fait le décor, Blender fait la précision<span class="blk">Pourquoi on passe par trois outils</span></h2>
+ <p>Seedance sait changer un décor et rendre une image ultra réaliste. Mais lui demander d'allumer 200 fenêtres une par une, pile sur les temps d'une musique, ça ne marche pas. Blender, si. Et tu n'as même pas besoin de savoir t'en servir : <b>c'est Claude qui pilote Blender</b> à ta place.</p>
+ <p>Donc on fait un aller-retour : l'IA crée le lieu, Claude reconstruit la tour en 3D et cale les lumières sur le beat, puis l'IA repasse derrière pour que tout ait l'air filmé en vrai.</p>
+</div>
+<div class="pipe"><a class="pp pop" href="#filmer" style="--pc:#fce7f3;--pd:#be185d;--r:-8deg"><img src="media/obj/1_camera.webp" alt=""><span class="n">ÉTAPE 01</span><h3>Filme</h3><p>10 secondes, dans ton jardin, ton salon ou ta rue.</p><span class="tl">Ton téléphone</span></a><a class="pp pop" href="#decor" style="--pc:#fef9c3;--pd:#a16207;--r:6deg"><img src="media/obj/2_lune.webp" alt=""><span class="n">ÉTAPE 02</span><h3>Change le décor</h3><p>La nuit, la ville, la lumière : ta vidéo passe dans un autre monde.</p><span class="tl">Seedream + Seedance</span></a><a class="pp pop" href="#blender" style="--pc:#dbeafe;--pd:#1d4ed8;--r:-6deg"><img src="media/obj/3_cube.webp" alt=""><span class="n">ÉTAPE 03</span><h3>Monte la tour</h3><p>Claude suit ta caméra et reconstruit la tour dans Blender.</p><span class="tl">Claude × Blender</span></a><a class="pp pop" href="#beat" style="--pc:#ecfccb;--pd:#4d7c0f;--r:5deg"><img src="media/obj/4_boombox.webp" alt=""><span class="n">ÉTAPE 04</span><h3>Cale le beat</h3><p>Les fenêtres s’allument étage par étage sur ta musique.</p><span class="tl">Claude × Blender</span></a><a class="pp pop" href="#rendu" style="--pc:#f3e8ff;--pd:#6d28d9;--r:-5deg"><img src="media/obj/5_clap.webp" alt=""><span class="n">ÉTAPE 05</span><h3>Rendu final</h3><p>Seedance transforme la tour 3D en vrai béton éclairé.</p><span class="tl">Seedance 2.5</span></a></div>
+<div class="r">
+ <h3 style="margin-top:44px">Ce qu'il te faut</h3>
+</div>
+<div class="tools">
+ <div class="card tl2"><div class="lg" style="--bgc:#f1f1f3"><img src="media/logo/higgsfield.png" alt=""></div><b>Higgsfield</b><span>Seedream 5.5 pour l'image du lieu, Seedance 2.5 pour les deux passes vidéo.</span></div>
+ <div class="card tl2"><div class="lg" style="--bgc:#fbeee8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg></div><b>Claude, sur ordi</b><span>L'app Claude avec le connecteur Blender activé : c'est lui qui pilote Blender.</span></div>
+ <div class="card tl2"><div class="lg" style="--bgc:#2b2b2e"><img src="media/logo/blender.png" alt=""></div><b>Blender</b><span>Gratuit. Tu n'as pas besoin de savoir t'en servir, il doit juste être ouvert.</span></div>
+ <div class="card tl2"><div class="lg" style="--bgc:#ecfccb"><img src="media/obj/4_boombox.webp" alt=""></div><b>Ta musique</b><span>Un extrait avec un kick bien net, de la durée de ta vidéo.</span></div>
+</div>
+<div class="r">
+ <div class="specs"><div class="card sp"><div class="big">≈ 165</div><p>crédits Higgsfield pour les deux passes Seedance 2.5 en 720p, environ 80 chacune, plus l'image du lieu.</p></div><div class="card sp"><div class="big">10,7 s</div><p>la durée de la vidéo que Seedance te renvoie, à 24 images par seconde.</p></div><div class="card sp"><div class="big">0 €</div><p>pour Blender, qui est gratuit. Tu n'y touches presque pas.</p></div></div>
+</div></section>
+
+<section id="filmer" style="--k:#EC4899"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#EC4899"><i></i>Étape 1 · Filmer</div>
+ <h2 class="serif">Filme ton plan de base<span class="blk">10 secondes, rien de plus</span></h2>
+ <p>Pas besoin d'un beau décor : le mien, c'est un jardin, un ciel gris et une clôture. Tout ça va disparaître. Ce qui compte, c'est la place que tu laisses à la tour.</p>
+ <ol class="stp">
+  <li><b>Filme à l'horizontale, 10 à 11 secondes.</b> C'est ce qui passe en une seule génération Seedance.</li>
+  <li><b>Place-toi sur un tiers de l'image</b> et laisse du vide de l'autre côté : c'est là que la tour va pousser.</li>
+  <li><b>Caméra posée ou à peine à l'épaule.</b> Un léger mouvement rend l'effet crédible ; un gros mouvement complique le suivi de caméra.</li>
+  <li><b>Fais un geste simple et lisible.</b> Moi, je me frotte les mains et je souffle dedans comme s'il faisait froid : Seedance garde tes gestes tels quels.</li>
+  <li><b>La lumière du jour plate, ce n'est pas grave.</b> Le décor et la lumière sont refaits à l'étape suivante.</li>
+ </ol>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#f472b6"><img class="obj" src="media/obj/1_camera.webp" alt=""></div></div></section>
+
+<section id="decor" style="--k:#CA8A04"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#CA8A04"><i></i>Étape 2 · Le décor</div>
+ <h2 class="serif">Change le décor et la lumière<span class="blk">Seedream 5.5 puis Seedance 2.5, sur Higgsfield</span></h2>
+ <p>On fait d'abord une image du nouveau lieu à partir de la première image de ta vidéo, puis on envoie la vidéo entière dans ce lieu. Cette image servira encore à l'étape 5.</p>
+</div><div class="ill pop" style="--c1:#fef08a;--c2:#facc15"><img class="obj" src="media/obj/2_lune.webp" alt=""></div></div>
+<div class="r">
+ <div class="sub"><span class="bd" style="--k:#CA8A04">A</span><h3>L'image du lieu</h3></div>
+ <p>Fais une capture de la première image de ta vidéo, et donne-la à <b>Seedream 5.5</b> avec ce prompt.</p>
+ <div class="set2" style="--k:#CA8A04"><span>Modèle <b>Seedream 5.5</b></span><span>Qualité <b>2K</b></span><span>Format <b>16:9</b></span><span>@image1 <b>ta capture</b></span></div>
+ <div class="card pr2" style="--tc:#CA8A04"><div class="ph"><div><span class="tg2">Seedream 5.5</span><b>Prompt de l’image du lieu</b><p>Si tu n’es pas un homme en casquette, change juste la première ligne pour te décrire en quelques mots.</p></div><button class="btn vi" data-copy="p-ref">Copier le prompt</button></div><pre id="p-ref">Edit of @image1. Keep the man exactly as he is in @image1: same face, same cap, same outfit, same pose, same hands, same position and same size in the frame, same camera height, angle and framing. He does not look at the camera.
+
+Replace the whole environment and the whole lighting: it is now night in a dense city. Everything from the original place disappears: no grass, no garden, no fence, no houses, no bare tree, no grey daytime sky.
+
+Left half of the frame: a massive concrete residential tower close behind him, rising out of the top of the frame. Its facade is a perfectly regular grid of identical rectangular windows, straight floors and straight columns, most windows dark, only a few lit warm.
+Behind him on the right: a wet street that recedes deep into the distance, a tall streetlight, parked cars in silhouette, low buildings with magenta and cyan neon glow, distant skyscrapers fading into blue-violet haze, light mist hanging in the air.
+Foreground: wet dark asphalt with shallow puddles reflecting the neon.
+
+Lighting: a soft warm key light from the front left on his face and hands, a strong magenta and cyan rim light from the street behind him on his cap, his ear and his shoulders, volumetric haze catching the streetlight, deep contrast, rich blacks, no flat front light, no trace of grey daylight on him.
+
+Render: a real cinematic night photograph, the look of a 35mm lens on a full-frame cinema camera, shallow depth of field, the man in crisp focus, the tower readable with a slight softness, the far street melting into round bokeh, fine film grain, palette of deep navy, violet, magenta and cyan with warm skin tones.
+
+Only one person in the frame. No text, no letters, no logos, no readable signs anywhere.</pre></div>
+ <figure class="card v16"><img src="media/ref.jpg" alt="Image de référence : la rue de nuit avec la tour à gauche" loading="lazy"><figcaption><b>Mon image du lieu.</b> La tour est floue et irrégulière : ce n'est pas grave, on la remplace à l'étape 3.</figcaption></figure>
+
+ <div class="sub"><span class="bd" style="--k:#CA8A04">B</span><h3>La vidéo dans le nouveau décor</h3></div>
+ <p>Ouvre <b>Seedance 2.5</b> en mode édition de vidéo. Ta vidéo brute devient @video1, l'image du lieu devient @image1.</p>
+ <div class="set2" style="--k:#CA8A04"><span>Modèle <b>Seedance 2.5</b></span><span>Mode <b>édition vidéo</b></span><span>Qualité <b>720p</b></span><span>Son <b>coupé</b></span><span>@video1 <b>ta vidéo brute</b></span><span>@image1 <b>l'image du lieu</b></span></div>
+ <div class="card pr2" style="--tc:#CA8A04"><div class="ph"><div><span class="tg2">Seedance 2.5</span><b>Mon prompt exact, passe 1</b><p>Adapte deux choses : la description de ta tenue dans ACTIVE REFERENCES, et tes gestes dans ACTION TIMING. Le reste ne bouge pas.</p></div><button class="btn vi" data-copy="p-s1">Copier le prompt</button></div><pre id="p-s1">SCENE CONTEXT
+Edit of @video1. Keep the man, his whole performance, his timing and the exact camera of @video1 unchanged. Replace the entire environment and the lighting with the night city location of @image1. Real cinematic night footage, not an illustration.
+
+ACTIVE REFERENCES
+@video1: source footage. It sets the man&#x27;s identity, face, black cap with white embroidery, black hooded softshell jacket, ring, every gesture, the timing of every gesture, and the camera position, angle and framing. 100% matches the source.
+@image1: the new location, the night palette and the lighting mood. It is a location and look reference only: the camera angle and framing come from @video1, not from @image1.
+
+LOCATION MAP
+Everything from the original location is gone: no grass, no lawn, no garden, no fence, no suburban houses, no tree, no grey daytime sky.
+Foreground: wet dark asphalt street with shallow puddles reflecting magenta and cyan neon.
+Left half of the frame: the massive concrete residential tower from @image1, close behind him, rising out of the top of the frame. Its facade is a perfectly regular grid of identical rectangular windows, most windows dark, a few lit warm. The tower is rigid and locked to the ground: its edges, floors and window grid stay perfectly straight and stable for the whole shot, no warping, no flickering, no drifting.
+Right of the tower and behind him: the street recedes deep into the distance, a tall streetlight, parked cars in silhouette, low buildings with neon glow, distant skyscrapers fading into blue-violet haze, light mist hanging in the air.
+Sky: deep navy night sky with a violet glow near the horizon.
+
+FIRST FRAME AND SPATIAL BLOCKING
+The first visible frame is already the night location, with the man exactly where he stands in the first frame of @video1: right third of the frame, head and shoulders in the upper right, body cut by the bottom edge. He keeps the exact same position, scale and screen placement as in @video1 throughout. He never looks at the camera.
+
+OPTICS
+Natural 47-degree horizontal field of view, the look of a 35mm lens on a full-frame cinema camera. Shallow depth of field: the man is in crisp focus, the tower stays readable with a slight softness, the far street and skyscrapers melt into soft round bokeh from the neon and the streetlights.
+
+CAMERA
+Exact camera position, height, angle, framing and any slight handheld motion of @video1, frame for frame. No added camera move, no zoom, no reframing, no cuts. Single continuous take.
+
+ACTION TIMING
+0 to 11 s: the man performs exactly as in @video1, gesture for gesture and at the same moments: he rubs his hands together, blows warm air into his cupped hands, turns his head to the side, pulls his collar up to his chin and keeps rubbing his hands against the cold. Each time he blows into his hands, a soft cloud of breath vapor rises from his hands into the cold night air and catches the neon backlight.
+
+LIGHTING
+Cinematic night lighting that comes toward the camera. A soft warm key light from in front of him, slightly to camera left, lights his face and his hands. A strong magenta and cyan backlight from the street behind him draws a clean rim light on his cap, his ear and his shoulders. Volumetric haze catches the light beams of the streetlight and the neon, traveling toward the lens. Neon reflections shimmer on the wet asphalt. Deep contrast, rich blacks, no flat front light, no trace of grey daylight on him.
+
+RENDER
+Photoreal cinema footage, real skin texture, fine film grain, subtle halation around the brightest lights, color palette of deep navy, violet, magenta and cyan with warm skin tones.
+
+POSITIVE CONSTRAINTS
+Same face and same outfit as @video1 from the first to the last frame. Only one person in the frame. No text, no letters, no logos, no readable signs anywhere.</pre></div>
+</div>
+<div class="card cmp">
+   <div class="stage">
+    <video class="vb" src="media/decor.mp4" poster="media/decor_poster.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/plate.mp4" poster="media/plate_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant · ma vidéo brute</span><span class="lb r">Après · Seedance 2.5</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet de comparaison entre la vidéo brute et la passe Seedance">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div>
+<div class="r"><div class="tip" style="--k:#CA8A04"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>La tour que Seedance invente n'est pas parfaite et ses fenêtres ne bougent pas avec la musique. C'est normal : on garde la rue, la lumière et ta performance, et c'est Blender qui va s'occuper de la tour.</div></div></div>
+</section>
+
+<section id="blender" style="--k:#2563EB"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#2563EB"><i></i>Étape 3 · La tour</div>
+ <h2 class="serif">Reconstruis la tour dans Blender<span class="blk">Claude fait le suivi de caméra à ta place</span></h2>
+ <p>Le but : une tour 3D qui reste collée à ta vidéo du début à la fin, et dont chaque fenêtre a son propre interrupteur. Chez moi, ça fait 220 fenêtres.</p>
+</div><div class="ill pop" style="--c1:#bfdbfe;--c2:#60a5fa"><img class="obj" src="media/obj/3_cube.webp" alt=""></div></div>
+<div class="r">
+ <ol class="stp" style="margin-top:8px">
+  <li><b>Installe Blender</b> (gratuit) et ouvre-le avec une scène vide.</li>
+  <li><b>Ouvre l'app Claude sur ton ordi</b> et active le connecteur Blender.</li>
+  <li><b>Glisse la vidéo de l'étape 2</b> dans la conversation et colle le prompt ci-dessous.</li>
+  <li><b>Regarde la vidéo de contrôle.</b> La tour 3D doit rester collée à la tour de la vidéo, même quand la caméra bouge. Si ça glisse, dis-le à Claude : il corrige.</li>
+ </ol>
+ <div class="card pr2" style="--tc:#2563EB"><div class="ph"><div><span class="tg2">Claude × Blender</span><b>Prompt de la tour et du suivi de caméra</b><p>À coller dans l’app Claude, avec la vidéo de l’étape 2.</p></div><button class="btn vi" data-copy="p-bl">Copier le prompt</button></div><pre id="p-bl">Tu as accès à Blender sur mon ordinateur. Voici ma vidéo : [glisse la vidéo Seedance de l&#x27;étape 2]. Elle dure 10,7 s, en 1280×720, à 24 images par seconde.
+
+Je veux reconstruire en 3D la grande tour à gauche de l&#x27;image, parfaitement collée à la vidéo du début à la fin.
+
+1. Analyse le mouvement de caméra. Suis des points fixes du décor sur toute la durée (les arêtes de la tour, le lampadaire, le bord du trottoir) et crée dans Blender une caméra qui reproduit exactement ce mouvement, avec la même focale et la même cadence que ma vidéo.
+2. Mets ma vidéo en arrière-plan de cette caméra, calée image par image.
+3. Modélise la tour : un bloc aux bonnes proportions, posé au sol au même endroit que dans la vidéo, avec le même nombre d&#x27;étages et de colonnes de fenêtres. Aligne la grille de fenêtres sur les colonnes qu&#x27;on voit dans la vidéo, même si la tour de la vidéo n&#x27;est pas parfaitement droite.
+4. Chaque fenêtre est un objet séparé, avec un matériau lumineux chaud que je peux allumer ou éteindre une par une. Range la caméra dans une collection CAMERA_TRACK, la tour dans TOUR et les fenêtres dans FENETRES.
+5. Rends-moi une vidéo de contrôle : ma vidéo avec la tour 3D en transparence par-dessus. Regarde-la toi-même avant de me l&#x27;envoyer : si la tour glisse par rapport à la vidéo, corrige le suivi et recommence.</pre></div>
+ <figure class="card v16"><video class="auto" src="media/tour3d.mp4" poster="media/tour3d_poster.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>La tour reconstruite par Claude dans Blender.</b> Mêmes étages et mêmes colonnes de fenêtres que la tour de la vidéo, chaque fenêtre séparée.</figcaption></figure>
+</div></section>
+
+<section id="beat" style="--k:#65A30D"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#65A30D"><i></i>Étape 4 · Le beat</div>
+ <h2 class="serif">Cale les fenêtres sur le beat<span class="blk">Tu choisis le son, Claude fait le reste</span></h2>
+ <p>C'est l'étape qui fait tout l'effet : la tour s'allume étage par étage, pile sur la musique.</p>
+</div><div class="ill pop" style="--c1:#d9f99d;--c2:#a3e635"><img class="obj" src="media/obj/4_boombox.webp" alt=""></div></div>
+<div class="r">
+ <div class="card mus"><img src="media/perso/p2_casque.webp" alt=""><div><h3>Choisis bien ton son</h3><p>Il te faut un extrait de la durée exacte de ta vidéo, avec des temps bien marqués. Moi, j'ai pris <b>Vogue de Madonna</b>, de 0:15 à 0:25,7.</p><div class="chips"><span>110 à 125 BPM</span><span>Kick bien net</span><span>Un extrait qui monte</span><span>Pas de long silence</span></div></div></div>
+ <div class="card pr2" style="--tc:#65A30D"><div class="ph"><div><span class="tg2">Claude × Blender</span><b>Prompt des lumières sur le beat</b><p>Dans la même conversation que l’étape 3. Remplace les temps entre crochets par ton extrait.</p></div><button class="btn vi" data-copy="p-beat">Copier le prompt</button></div><pre id="p-beat">Voici la musique : [glisse ton fichier audio]. Prends l&#x27;extrait de [0:15] à [0:25,7], soit exactement la durée de ma vidéo.
+
+1. Détecte les temps forts de l&#x27;extrait (le kick) et donne-moi la liste en secondes.
+2. Anime les fenêtres de la tour sur ces temps :
+   - au début, la tour est presque éteinte, seulement quelques fenêtres allumées ;
+   - à chaque temps, un nouvel étage s&#x27;allume, du bas vers le haut ;
+   - sur les gros temps, toute la façade flashe pendant une fraction de seconde ;
+   - à la fin, toute la tour est allumée.
+3. Lumière chaude et ambrée, pas blanche, avec quelques fenêtres plus froides pour varier. Garde une intensité modérée : aucune fenêtre ne doit devenir un rectangle blanc cramé.
+4. Exporte la vidéo de cette étape : ma vidéo avec la tour 3D éclairée par-dessus, en MP4, 1280×720, 24 images par seconde, même durée, sans le son.
+5. Exporte aussi l&#x27;extrait de musique seul, calé sur la vidéo, et garde la liste des temps forts : on en aura besoin pour le montage.</pre></div>
+ <figure class="card v16"><video class="auto" src="media/blender.mp4" poster="media/blender_poster.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>L’export de cette étape.</b> La tour 3D, encore violette et lisse, suit ma caméra et s’allume sur le beat : c’est cette vidéo qui part dans Seedance à l’étape 5.</figcaption></figure>
+ <div class="tip" style="--k:#65A30D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>Si des fenêtres ressortent en rectangles blancs, demande à Claude de baisser leur intensité et de les rendre un peu plus petites que leur case. Chez moi, c'est ce qui a tout changé.</div></div>
+</div></section>
+
+<section id="rendu" style="--k:#7C3AED"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#7C3AED"><i></i>Étape 5 · Le rendu</div>
+ <h2 class="serif">Le rendu final<span class="blk">Retour dans Seedance 2.5</span></h2>
+ <p>La tour 3D a les bonnes fenêtres au bon moment, mais elle a l'air d'une maquette. Seedance la transforme en vrai immeuble en béton, avec de vrais appartements éclairés.</p>
+</div><div class="ill pop" style="--c1:#e9d5ff;--c2:#a78bfa"><img class="obj" src="media/obj/5_clap.webp" alt=""></div></div>
+<div class="r">
+ <div class="set2" style="--k:#7C3AED"><span>Modèle <b>Seedance 2.5</b></span><span>Mode <b>édition vidéo</b></span><span>Qualité <b>720p</b></span><span>Son <b>coupé</b></span><span>@video1 <b>l'export de l'étape 4</b></span><span>@image1 <b>l'image du lieu</b></span></div>
+ <div class="card pr2" style="--tc:#7C3AED"><div class="ph"><div><span class="tg2">Seedance 2.5</span><b>Mon prompt exact, passe 2</b><p>Adapte seulement la ligne PERSON à ta tenue.</p></div><button class="btn vi" data-copy="p-s5">Copier le prompt</button></div><pre id="p-s5">SCENE CONTEXT
+Edit of @video1. Keep everything in @video1 exactly as it is: the man, his whole performance and timing, the camera and its slight handheld motion, the wet street, the city in the background, the neon and the night lighting. Change only the tall tower on the left: the flat purple 3D render of the tower becomes a real photographed concrete residential tower at night, with the look of the tower in @image1. Real cinematic night footage, not a 3D render.
+
+ACTIVE REFERENCES
+@video1: source footage. It sets the man, the camera, the framing, the street and the city, and it sets the exact outline, position and size of the tower, its number of floors, its window grid, and which windows are lit or dark on every frame. 100% matches the source.
+@image1: look reference only, for the tower material and the night mood: aged grey concrete panels, thin floor slabs, dark window frames, cool cyan city light on the front face and magenta neon glow on the right face. It is not a reference for framing or camera angle.
+
+TOWER
+A real weathered grey concrete apartment block with visible panel joints, floor slabs and window frames. The window grid is exactly the one in @video1: same floors, same columns, every window at the same place and the same size, all windows of about the same size. No window is added, removed or moved. The tower edges stay perfectly straight and stable for the whole shot, locked to the camera motion of @video1, no warping, no flickering.
+
+WINDOW LIGHTS AND TIMING
+Every window keeps exactly the lit or dark state it has in @video1 on every single frame, and turns on at exactly the same frame as in @video1. The tower starts almost dark with only a few lit windows, then lights up floor by floor from the bottom to the top on the beat, flashes brightly as a whole at the same moments as in @video1, and ends fully lit.
+Lit windows look like real apartments at night: warm tungsten interior light, ceiling lamps, half-drawn curtains, furniture silhouettes, a mix of warm amber and a few cool white rooms, each one slightly different. The light glows softly on the concrete around each window and blooms in the light haze. Dark windows show dim reflections of the city. No flat white rectangles.
+The lit tower reflects in the wet asphalt and the puddles, and the reflections follow the window lights.
+
+CAMERA
+Exact camera position, angle, framing and slight handheld motion of @video1, frame for frame. No added camera move, no zoom, no reframing, no cuts. Single continuous take.
+
+PERSON
+The man stays identical to @video1: same face, same black cap with white embroidery, same black hooded jacket, same ring, same gestures at the same moments, same breath vapor. He never looks at the camera.
+
+RENDER
+Photoreal cinema footage, the look of a 35mm lens on a full-frame cinema camera, shallow depth of field consistent with @video1, fine film grain, subtle halation around the brightest windows, deep navy, violet, magenta and cyan night palette with warm window light.
+
+POSITIVE CONSTRAINTS
+Only one person in the frame. No text, no letters, no logos, no readable signs anywhere.</pre></div>
+</div>
+<div class="card cmp">
+   <div class="stage">
+    <video class="vb" src="media/final.mp4" poster="media/final_poster.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="clip"><video class="va" src="media/blender.mp4" poster="media/blender_poster.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg></b></div>
+    <span class="lb l"><i></i>Avant · export Blender</span><span class="lb r">Après · Seedance 2.5</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Volet de comparaison entre l’export Blender et le rendu final">
+   </div>
+   <div class="bar2"><button class="btn pri" data-play>Lecture</button>
+    <div class="seg" role="group" aria-label="Affichage"><button data-m="w" aria-pressed="true">Volet</button><button data-m="a" aria-pressed="false">Avant</button><button data-m="b" aria-pressed="false">Après</button></div>
+    <span class="tm">0,0 s</span></div>
+  </div>
+<div class="r">
+ <div class="sub"><span class="bd" style="--k:#7C3AED">+</span><h3>Recale sur le beat</h3></div>
+ <p>Seedance a tendance à raccourcir un peu la vidéo : chez moi, 10,4 s au lieu de 10,7. Résultat, certains flashs tombent à côté du temps. Dernier passage chez Claude pour tout remettre pile sur la musique.</p>
+ <div class="card pr2" style="--tc:#7C3AED"><div class="ph"><div><span class="tg2">Claude</span><b>Prompt pour recaler sur la musique</b><p>Toujours dans la même conversation, pour qu’il ait encore la liste des temps forts.</p></div><button class="btn vi" data-copy="p-sync">Copier le prompt</button></div><pre id="p-sync">Voici le rendu final de Seedance : [glisse la vidéo], et l&#x27;extrait de musique de l&#x27;étape précédente : [glisse l&#x27;audio]. Tu as encore la liste des temps forts.
+
+Seedance a un peu raccourci la vidéo et décalé certains flashs de la tour.
+1. Repère dans la vidéo les moments où un étage s&#x27;allume et ceux où toute la façade flashe.
+2. Recale chacun de ces moments sur le temps fort qui lui correspond, en accélérant ou en ralentissant la vidéo par petits segments, sans que le mouvement de la personne paraisse accéléré.
+3. Sur chaque gros temps, ajoute un léger flash de lumière sur toute l&#x27;image (quelques images seulement).
+4. Exporte en MP4 1280×720 avec la musique, à la durée exacte de l&#x27;extrait.</pre></div>
+</div></section>
+
+<section id="pieges"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#EC4899"><i></i>Attention · Les pièges</div>
+ <h2 class="serif">Ce qui m'a coûté des crédits<span class="blk">À lire avant de lancer quoi que ce soit</span></h2>
+</div><div class="ill peek pop"><img src="media/perso/p7_loupe.webp" alt=""></div></div>
+<div class="r"><ol class="rules">
+ <li><b>Travaille sur la vidéo Seedance, pas sur ta vidéo brute.</b><p>Seedance renvoie du 24 images par seconde sur 10,7 s. Si Claude suit ta caméra sur la vidéo d'origine, la tour se décale.</p></li>
+ <li><b>Une seule génération Seedance à la fois.</b><p>Chaque passe coûte environ 80 crédits. Vérifie la vidéo de contrôle de Claude avant de lancer la passe 2.</p></li>
+ <li><b>Ne vise pas une tour parfaite.</b><p>La tour inventée par l'IA n'est jamais parfaitement droite. Demande à Claude d'aligner la grille sur les colonnes qu'on voit, pas sur un modèle idéal.</p></li>
+ <li><b>Pas de fenêtres blanches.</b><p>Une lumière trop forte donne des rectangles blancs que Seedance garde tels quels. Lumière ambrée, intensité modérée.</p></li>
+ <li><b>L'image du lieu est un repère, pas un cadrage.</b><p>Le cadrage vient toujours de ta vidéo. Les deux prompts Seedance le précisent : ne retire pas cette phrase.</p></li>
+ <li><b>Recale toujours la fin sur la musique.</b><p>Sans le dernier passage, l'effet perd la moitié de son impact : le cerveau sent tout de suite un flash qui tombe à côté.</p></li>
+</ol></div></section>
+
+<section id="recap"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#65A30D"><i></i>Récap · Ta checklist</div>
+ <h2 class="serif">Coche au fur et à mesure<span class="blk">Et poste-le</span></h2>
+ <div class="card five"><div class="chk" id="chk">
+  <label><input type="checkbox"><span>J'ai filmé 10 à 11 s, avec de la place pour la tour</span></label>
+  <label><input type="checkbox"><span>J'ai fait l'image du lieu avec Seedream 5.5</span></label>
+  <label><input type="checkbox"><span>J'ai passé ma vidéo dans le nouveau décor avec Seedance 2.5</span></label>
+  <label><input type="checkbox"><span>Claude a reconstruit la tour et la vidéo de contrôle colle</span></label>
+  <label><input type="checkbox"><span>Les fenêtres s'allument sur le beat, sans blanc cramé</span></label>
+  <label><input type="checkbox"><span>J'ai fait le rendu final avec Seedance 2.5</span></label>
+  <label><input type="checkbox"><span>J'ai recalé les flashs sur la musique</span></label>
+ </div><div class="done" id="done" aria-live="polite"></div></div>
+</div><div class="ill pop" style="--c1:#d9f99d;--c2:#f9a8d4"><img src="media/perso/p6_pouces.webp" alt=""></div></div></section>
+
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p3_laptop.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p5_phone.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Méthode testée le 6 décembre 2026 · Seedream 5.5 et Seedance 2.5 sur Higgsfield · Claude avec le connecteur Blender · Blender 5.2. Utilise une musique que tu as le droit de publier.</footer>
+</div>
+<script>
+
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+
+</script>
+<script>
+{
+const box=document.getElementById("chk"),done=document.getElementById("done");
+if(box){const cs=[...box.querySelectorAll("input")];const up=()=>{const n=cs.filter(c=>c.checked).length;done.textContent=n===cs.length?"Tout est coché. Poste-le et tague-moi !":n?n+" / "+cs.length:""};cs.forEach(c=>c.addEventListener("change",up))}
+}
+</script>
+</body></html>
