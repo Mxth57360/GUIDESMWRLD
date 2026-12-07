@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide HappyWan · m_wrld_d</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide HappyWan · m_wrld_d">
+<meta property="og:description" content="Le guide HappyWan : la structure de prompt qui marche, mon test de 20 s avec son prompt exact, et 4 prompts prêts à copier.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDESMWRLD/happywan-86sfvmw8aa/thumb.png">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDESMWRLD/happywan-86sfvmw8aa/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDESMWRLD/happywan-86sfvmw8aa/thumb.png">
+<meta name="description" content="Le guide HappyWan : la structure de prompt qui marche, mon test de 20 s avec son prompt exact, et 4 prompts prêts à copier.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guide d'AI filmmaker, net, concret, tutoiement
+   IDEA: le carnet de prompts d'un réalisateur, posé sur la planche à pois de ses miniatures
+   COLOUR and TYPE: blanc à pois, encre #111114, violet HappyWan + rose ; Archivo étendu Black, JetBrains Mono (pas de serif) */
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b10);--ink:light-dark(#111114,#f3f1f8);--mute:light-dark(#62626c,#a5a2b2);--line:light-dark(#e7e5ee,#27252f);--v:light-dark(#6d28d9,#b49cfb);--v2:light-dark(#8b5cf6,#c4b5fd);--vs:light-dark(#f3eefd,#1d1631);--card:light-dark(#fff,#14131a);--dot:light-dark(rgba(17,17,20,.10),rgba(255,255,255,.07));--wa:light-dark(#15924b,#4ade80);--was:light-dark(#ebf8f0,#10231a);--sh:light-dark(rgba(70,30,150,.22),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.5px,transparent 2px);background-size:26px 26px}
+a{color:var(--v)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.blk{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--v)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px var(--vs)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 64px}
+.kick{position:relative;padding-left:26px}
+.kick:before,.kick:after{content:"";position:absolute;left:0;top:50%;background:var(--mute)}
+.kick:before{width:14px;height:1.5px;margin-top:-.75px}.kick:after{left:6.25px;width:1.5px;height:14px;margin-top:-7px}
+h1{margin:14px 0 0;line-height:.92}
+h1 .s1{display:block;font-size:clamp(40px,5.4vw,58px)}
+.mg{display:block;font-family:Archivo,sans-serif;font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(64px,9.6vw,122px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;padding:4px 0 10px;background:linear-gradient(105deg,var(--ink) 0 34%,var(--v) 44%,var(--v2) 50%,var(--v) 56%,var(--ink) 66% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out 1s infinite,rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes sweep{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:4px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111114;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px}
+.dots{position:absolute;right:-18px;top:-22px;width:120px;height:120px;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:var(--v);animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8px,-10px);opacity:.35}}
+/* perso du titre */
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 272px)}
+.star{position:absolute;right:-36px;bottom:-78px;width:clamp(220px,23vw,290px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(60,20,120,.28))}
+.star .burst{position:absolute;left:-6%;top:22%;width:112%;opacity:.95;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--v);color:var(--v)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(34px,4.6vw,48px);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+h2 .blk{display:block;font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(17px,2vw,22px);margin-top:6px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 48px -32px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--v)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:52px;height:52px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:28px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.26) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 48%,#db2777 100%);--glow:rgba(124,58,237,.75)}
+.ct.wa{background:linear-gradient(135deg,#065f46 0%,#16a34a 50%,#a3e635 100%);--glow:rgba(22,163,74,.7)}
+.ct .ctx{position:relative;z-index:2;max-width:55%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-weight:900;font-stretch:112%;font-size:clamp(22px,2.4vw,28px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:#5b21b6}.ct.wa .go{color:#065f46}.ct .go{white-space:nowrap}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-6px;bottom:0;height:calc(100% + 70px);width:auto;max-width:44%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,250px)}
+.ill:before{content:"";position:absolute;left:6%;right:6%;bottom:2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--c1),var(--c2) 72%);opacity:.95}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(40,10,90,.22))}
+.ill.peek:before{display:none}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px}
+.sp .big{font-weight:900;font-stretch:125%;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1;color:var(--v);white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--v);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--v);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--vs)}
+.res>div.sd{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.res .n{font-weight:900;font-stretch:125%;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--v)}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--v);white-space:nowrap}
+/* tests */
+.test{margin-top:34px}
+.thd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thd .mono{color:var(--v)}
+.cmp{margin-top:14px;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;--x:50%;touch-action:pan-y}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .clip{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.stage .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.stage .hd b{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.stage .hd b svg{width:20px;height:20px;color:#111114}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lb{position:absolute;top:10px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(10,10,14,.72);color:#fff;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+.lb.l{left:10px}.lb.r{right:10px}.lb.l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a78bfa;margin-right:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--v)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.vi{background:var(--v);color:#fff;border-color:var(--v)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.tm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.obs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.obs li:before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;border:2px solid var(--v)}
+.pr{margin-top:14px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--vs);color:var(--v)}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:40px}
+.nchar{font-weight:500;color:var(--mute);font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--v);color:var(--v);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:10px 0 0;padding:16px;border-radius:14px;background:light-dark(#0f0e14,#08070b);color:#e9e6f5;font:13px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.cost{font-size:14.5px;color:var(--mute)}
+/* structure */
+.anat{display:grid;gap:10px;margin-top:20px}
+.anat div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 18px;align-items:baseline}
+.anat code{font:600 12.5px/1.4 "JetBrains Mono",monospace;color:var(--v);letter-spacing:.04em}
+.anat p{margin:0;font-size:15.5px;line-height:1.5}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:92px;resize:vertical}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--v)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:620px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--vs) 60%,transparent)}
+.set td:nth-child(2){font-weight:800;color:var(--v);white-space:nowrap}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--v);background:var(--vs);color:var(--v)}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--vs)}
+.verd .blk{font-size:clamp(24px,3vw,32px);color:var(--v)}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 70px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--v);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.sig{padding:60px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(30px,4vw,40px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(200px,22vw,240px)}.htxt .lead{max-width:calc(100% - 236px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px}.star{position:relative;right:auto;bottom:auto;width:220px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:80px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.hero{grid-template-columns:minmax(0,1fr)}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:200px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:96px;margin-top:104px}.ct{min-height:0;padding-top:108px}.ct .ctx{max-width:none}.ct .who{top:-70px;bottom:auto;right:8px;height:176px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 108px;gap:10px}.ill{width:108px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.anat div{grid-template-columns:minmax(0,1fr);gap:4px}.tm{margin-left:0}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:22px}.needs button{text-align:left;border-radius:16px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.mg,.dots i{animation:none}.ct,.ct .who,.ct .go svg{transition:none}html.js .pop{opacity:1;transform:none;transition:none}.star .burst{animation:none}}
+
+/* ajouts guides Krea / DaVinci */
+.cpy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 12px 12px 18px;margin-top:18px}
+.cpy code{flex:1 1 230px;font:600 16px/1.4 "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.tabs{margin-top:22px;padding:clamp(18px,3vw,26px)}
+.tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs [role=tab]{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px}
+.tabs [role=tab][aria-selected=true]{background:var(--v);border-color:var(--v);color:#fff}
+.tabs [role=tabpanel][hidden]{display:none}
+.stp{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.stp li{counter-increment:s;position:relative;padding-left:50px;font-size:15.5px;line-height:1.55;min-height:34px}
+.stp li:before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:11px;background:var(--vs);color:var(--v);font-weight:900;font-stretch:125%;display:grid;place-items:center}
+.kbd{font:600 13px "JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var(--vs);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start;margin-top:22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow .card{padding:18px 18px 16px;position:relative}
+.flow .n{font-weight:900;font-stretch:125%;font-size:34px;color:var(--v);line-height:1;letter-spacing:-.02em}
+.flow h3{margin:10px 0 6px}
+.flow p{font-size:14.5px;color:var(--mute);margin:0;line-height:1.5}
+.vid9{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px -36px var(--sh),0 0 0 1px var(--line);transform:rotate(-1.5deg)}
+.vid9 video{width:100%;height:100%;object-fit:cover;display:block}
+.prs{display:grid;gap:16px;margin-top:22px}
+.prs .card{padding:18px 18px 16px}
+.prs pre{max-height:none}
+.prs .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.prs .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0;padding:10px}
+.gal video,.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:12px;display:block;background:#0b0a10}
+.picks td:nth-child(2){color:var(--ink);font-weight:500;line-height:1.7}
+.gal figcaption{padding:10px 4px 2px;font-size:14.5px;line-height:1.4}
+.gal figcaption b{display:block}
+.gal figcaption code{font:500 12px "JetBrains Mono",monospace;color:var(--v);overflow-wrap:anywhere}
+.steps2{display:grid;gap:16px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.st img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;max-height:520px;object-fit:contain;background:#1d1d1f}
+.st .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--v);color:#fff;font-weight:900;font-stretch:125%;font-size:20px;margin-bottom:10px}
+.st p{font-size:15.5px;line-height:1.55;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dl .card{padding:22px;display:flex;flex-direction:column}
+.dl .tagr{align-self:flex-start;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.dl .tagr.g{background:var(--line);color:var(--ink)}
+.dl .big{font-weight:900;font-stretch:125%;font-size:clamp(32px,4vw,42px);letter-spacing:-.02em;margin:12px 0 4px;line-height:1}
+.dl p{font-size:15px;color:var(--mute);flex:1}
+.fam{display:flex;gap:14px;overflow-x:auto;margin-top:20px;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.fam figure{flex:none;width:min(80vw,540px);margin:0;padding:10px;scroll-snap-align:start}
+.fam img{width:100%;border-radius:12px;display:block}
+.fam figcaption{padding:10px 4px 2px;font-weight:800}
+.fam figcaption span{color:var(--mute);font-weight:500}
+.chipsf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chipsf span{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chipsf b{color:var(--v);font-stretch:125%}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.var3 figure{margin:0}.var3 img{width:100%;border-radius:10px;display:block}.var3 figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+.zh{font-size:17px;font-weight:700;white-space:nowrap}
+.set td:nth-child(2){white-space:normal}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{padding:12px 18px}
+.faq details p{margin:8px 0 6px;color:var(--mute);font-size:15.5px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--vs);font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--v);margin-top:2px}
+.solo{max-width:420px}
+.solo .stage{aspect-ratio:var(--ar,16/9)}
+.wide .stage{aspect-ratio:var(--ar,16/9)}
+.credit{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .vid9{max-width:250px;margin:0 auto}.st{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shd{grid-template-columns:minmax(0,1fr)!important}.shd .ill{width:140px!important;justify-self:end;margin:6px 4px 0}.picks thead{display:none}.picks td{display:block;padding:6px 16px}.picks tr td:first-child{padding-top:16px}.picks tr td:last-child{padding-bottom:14px}.flow,.var3{grid-template-columns:minmax(0,1fr)}.zh{white-space:normal}.set th,.set td{padding:11px 12px}}
+
+
+
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.demos figure{margin:0}
+.demos .vb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 44px -30px var(--sh),0 0 0 1px var(--line)}
+.demos video{width:100%;height:100%;object-fit:cover;display:block}
+.demos figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.demos figcaption b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.demos .ev{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(12,11,16,.72);backdrop-filter:blur(8px);color:#fff;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.02em}
+.cred{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.opt{padding:20px 20px 18px}
+.opt .tg{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:8px;padding:4px 8px;margin-bottom:10px;background:var(--vs);color:var(--v)}
+.opt.mut .tg{background:var(--bg);color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.opt h3{margin:0 0 6px;font-size:21px}
+.opt p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.go2{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;font-size:15.5px;margin-top:16px}
+.go2 svg{width:18px;height:18px}
+.kb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:22px}
+.keys{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px}
+.keys2{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:8px;margin-top:14px}
+.ky{display:grid;place-items:center;border-radius:12px;background:var(--card);box-shadow:0 5px 0 var(--line),0 0 0 1.5px var(--line);font:900 20px Archivo;font-stretch:125%;color:var(--ink);transition:transform .12s,background .12s,color .12s}
+.ky.on{transform:translateY(4px);box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--v);background:var(--v);color:#fff}
+.kb ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.kb li b{color:var(--v)}
+.wtabs .card{padding:18px}
+.wtabs .ev2{margin-top:14px}
+.wtabs .ev2 .row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--vs);margin-top:8px}
+.wtabs .ev2 code{font:500 14px "JetBrains Mono",monospace;color:var(--ink);white-space:normal}
+.wtabs .ev2 .btn{flex:none}
+.calc{margin-top:20px;padding:24px}
+.calc label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+.calc label span{float:right;font:600 15px "JetBrains Mono",monospace;color:var(--v)}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#7c3aed;height:28px}
+.calc .tot{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .tot b{font:900 54px Archivo;font-stretch:125%;letter-spacing:-.03em;color:var(--ink)}
+.calc .tot span{color:var(--mute);font-size:15px}
+.calc .nb{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.kb{grid-template-columns:minmax(0,1fr)}}
+
+
+
+/* pas de serif : titres en Archivo */
+.serif{font-family:Archivo,system-ui,sans-serif!important;font-style:normal!important;font-weight:900!important;font-stretch:112%;letter-spacing:-.035em}
+h1 .s1{font-size:clamp(34px,4.6vw,50px)!important}
+h1 .mg{font-size:clamp(42px,5.4vw,70px)!important;letter-spacing:-.04em}
+:root{--pk:#EC4899;--am:#F59E0B;--lm:#65A30D;--bl:#2563EB;--vi:#7C3AED;--hw:#6D28D9}
+h1 .mg{background:linear-gradient(105deg,#4C1D95 0 18%,#7C3AED 32%,#EC4899 46%,#7C3AED 60%,#4C1D95 74% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk2{display:inline-flex;align-items:center;gap:10px;color:var(--k)}
+.sk2 i{width:12px;height:12px;border-radius:4px;background:var(--k);transform:rotate(45deg)}
+.tg2{display:inline-block;font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:3px 8px;margin-bottom:6px;background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc)}
+.pr2{margin-top:16px;padding:16px 18px;border-top:4px solid var(--tc)}
+.pr2 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pr2 .ph b{display:block;font-size:18px}
+.pr2 .ph p{margin:4px 0 0;font-size:14.5px;color:var(--mute);max-width:560px}
+.pr2 pre{max-height:380px}
+.v16{margin:18px 0 0;padding:10px;overflow:hidden}
+.v16 video,.v16 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#0b0a10}
+.v16 figcaption{padding:10px 6px 4px;font-size:14.5px;color:var(--mute);line-height:1.45}
+.v16 figcaption b{color:var(--ink)}
+.set2{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.set2 span{font:600 12.5px "JetBrains Mono",monospace;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.set2 span b{color:var(--k)}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--k) 12%,var(--card));font-size:15.5px;line-height:1.5}
+.tip svg{flex:none;width:22px;height:22px;color:var(--k);margin-top:2px}
+.logos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:18px 0 0}
+.logos img{height:30px;width:auto}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.sc{padding:16px 18px;border-left:5px solid var(--sc)}
+.sc .n{font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--sc)}
+.sc b{display:block;font-size:17px;margin:4px 0 4px}
+.sc span{font-size:14.5px;color:var(--mute);line-height:1.45}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start;margin-top:34px}
+.demo .v16{margin:0}
+.demo h3{margin:0 0 6px;font-size:22px}
+.demo .cr{font:600 12px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--mute)}
+.stp li:before{background:color-mix(in srgb,var(--k,var(--v)) 14%,transparent);color:var(--k,var(--v))}
+.rules li:before{background:color-mix(in srgb,var(--pk) 14%,transparent);color:var(--pk)}
+.chk input{accent-color:var(--hw)}
+.done{margin-top:12px;font-weight:800;color:var(--hw);min-height:1.5em}
+.specs .sp:nth-child(1) .big{color:var(--hw)}.specs .sp:nth-child(2) .big{color:var(--pk)}.specs .sp:nth-child(3) .big{color:var(--am)}
+@media(max-width:860px){.secs{grid-template-columns:1fr}.demo{grid-template-columns:1fr}}
+
+</style></head><body>
+<div class="w">
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · 7 déc. 2026</span></div>
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · HappyWan sur Higgsfield</div>
+  <h1><span class="serif s1">Prompte la nouvelle IA d’Alibaba</span><span class="mg">HAPPYWAN</span><span class="blk s3">La méthode + 5 prompts prêts à copier</span></h1>
+  <p class="lead">HappyWan, c’est le nouveau modèle vidéo d’Alibaba, celui qui tournait en secret sous le nom de <b>Black Falcon</b> d’après les fuites. Je te donne <b>mon test complet avec le prompt exact</b>, la structure qui marche, et <b>4 autres prompts réécrits proprement</b> d’après les meilleurs tests qui tournent sur X.</p>
+ </div>
+ <div style="position:relative">
+  <div class="reel"><video id="reel" src="media/reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Son</span></button></div>
+ </div>
+</header>
+<nav class="nav" aria-label="Sommaire"><a href="#infos">Ce qu’on sait</a><a href="#methode">La méthode</a><a href="#mon-test">Mon test</a><a href="#prompts">4 prompts</a><a href="#check">Checklist</a></nav>
+<div class="intro"><div class="r">
+ <div class="get"><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15l3-4 3 2 4-6"/></svg>La structure de prompt qui sort des plans de cinéma</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Mon test de 20 s et son prompt complet</div><div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M8 20h8M6 8h12v8H6z"/></svg>4 prompts prêts à copier et un gabarit vide</div></div>
+ <div class="bio card"><img src="media/avatar.jpg" alt=""><div><b>Mathias · m_wrld_d</b>, AI filmmaker. Je teste chaque nouveau modèle vidéo dès sa sortie et je te donne mes prompts exacts.</div></div>
+</div><div class="ill pop" style="--c1:#ddd6fe;--c2:#f9a8d4"><img src="media/perso/p0_pointe.webp" alt=""></div></div>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p4_diplome.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p5_phone.webp" alt=""></a>
+</div>
+
+<section id="infos" style="--k:#6D28D9"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#6D28D9"><i></i>00 · Ce qu’on sait</div>
+ <h2 class="serif">HappyWan, c’est quoi ?<span class="blk">Wan + HappyHorse, les deux équipes vidéo d’Alibaba</span></h2>
+ <p>HappyWan est déjà utilisable <b>sur Higgsfield</b> (modèle « HappyWan »), et fal a annoncé son arrivée pour le <b>8 décembre</b>. D’après les fuites, c’est lui qui a fini <b>n°1 du classement à l’aveugle de Higgsfield Arena sous le faux nom Black Falcon</b>, devant Seedance 2.5, avec un gros point fort sur les effets spéciaux.</p>
+ <div class="logos"><img src="media/logo/happywan.png" alt="HappyWan"><img src="media/logo/alibaba.png" alt="Alibaba"><img src="media/logo/higgsfield.png" alt="Higgsfield" style="height:34px"><img src="media/logo/fal.png" alt="fal"></div>
+</div><div class="ill pop" style="--c1:#e9d5ff;--c2:#c4b5fd"><img src="media/perso/p7_loupe.webp" alt=""></div></div>
+<div class="r">
+ <div class="specs"><div class="card sp"><div class="big">45 s</div><p>par génération d’après les fuites. Seedance 2.5 et Wan 3.0 montent à 30 s.</p></div><div class="card sp"><div class="big">50</div><p>fichiers de référence d’après les fuites : images, audio, PDF.</p></div><div class="card sp"><div class="big">1080p</div><p>en sortie, avec texte, première et dernière image, et références image, vidéo et audio en entrée.</p></div></div>
+ <div class="tip" style="--k:#6D28D9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>Les specs viennent de fuites qu’Alibaba n’a pas encore confirmées. Mon test, lui, est réel : <b>20 secondes en 16:9, généré sur Higgsfield</b> avec deux planches de personnages en référence.</div></div>
+</div></section>
+
+<section id="methode" style="--k:#EC4899"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#EC4899"><i></i>01 · La méthode</div>
+ <h2 class="serif">La structure qui marche<span class="blk">Un vrai découpage de réalisateur, pas un paragraphe</span></h2>
+ <p>HappyWan est de la famille Wan. La méthode officielle d’Alibaba pour Wan 3.0 : <b>une description d’ensemble, les références citées par leur numéro, puis des plans horodatés de 2 à 5 secondes</b>, les dialogues entre guillemets. Je l’ai poussée plus loin en 8 blocs, et c’est ce qui donne mon test.</p>
+</div><div class="ill pop" style="--c1:#fbcfe8;--c2:#f472b6"><img src="media/perso/p3_laptop.webp" alt=""></div></div>
+<div class="r">
+ <div class="secs"><div class="card sc" style="--sc:#7C3AED"><span class="n">01</span><b>SCENE CONTEXT</b><span>La durée, le format, le moment, le lieu et toute l’histoire du plan en deux phrases. Le nombre de plans et « hard cuts only where listed ».</span></div><div class="card sc" style="--sc:#EC4899"><span class="n">02</span><b>ACTIVE REFERENCES</b><span>Chaque référence citée par son numéro (&lt;&lt;&lt;image_1&gt;&gt;&gt; sur Higgsfield, « Image 1 » chez Wan) et ce qu’on lui prend : visage, tenue, couleurs.</span></div><div class="card sc" style="--sc:#F59E0B"><span class="n">03</span><b>RENDER STYLE</b><span>Le rendu en mots concrets (photoréaliste blockbuster, anime, peint à la main) et ce qu’on ne veut pas.</span></div><div class="card sc" style="--sc:#65A30D"><span class="n">04</span><b>LOCATION MAP</b><span>Le lieu précis, qui est où. Les références de décor servent de repères, jamais d’angle à copier.</span></div><div class="card sc" style="--sc:#2563EB"><span class="n">05</span><b>LIGHTING</b><span>D’où vient la lumière, sa couleur, et ce qui change pendant le plan (une explosion devient la lumière principale).</span></div><div class="card sc" style="--sc:#0E7490"><span class="n">06</span><b>CAMERA RULES</b><span>Angles radicaux, compositions décentrées, jamais de regard caméra, caméra toujours en mouvement.</span></div><div class="card sc" style="--sc:#DB2777"><span class="n">07</span><b>ACTION TIMING</b><span>Le cœur : chaque plan horodaté (2 à 5 s), avec l’angle, le mouvement caméra, l’action seconde par seconde, l’objectif et la mise au point.</span></div><div class="card sc" style="--sc:#4D7C0F"><span class="n">08</span><b>PHYSICS · AUDIO · CONSTRAINTS</b><span>Le poids des corps, les sons horodatés (dialogues entre guillemets), et ce qui doit rester stable d’un plan à l’autre.</span></div></div>
+ <h3 style="margin-top:34px">Les 5 règles</h3>
+ <ol class="rules">
+  <li><b>Un plan = une ligne de temps.</b> « 0:00 to 0:03 | SHOT 1 », puis l’action à la demi-seconde près. Sans horodatage, le modèle invente le rythme.</li>
+  <li><b>Les références par leur numéro, jamais par un prénom.</b> Sur Higgsfield : &lt;&lt;&lt;image_1&gt;&gt;&gt;. Et ne décris pas ce qui est déjà sur la planche : cite-la.</li>
+  <li><b>Des chiffres, pas des adjectifs.</b> Angle de champ (47°, 84°), distance, hauteur de caméra, dutch en degrés, durée de chaque mouvement.</li>
+  <li><b>Un temps de respiration par plan important.</b> Un moment où rien ne bouge sauf la cape, la fumée, le souffle : c’est ce qui fait cinéma.</li>
+  <li><b>Les cuts seulement là où tu les écris.</b> « HARD CUT » au début de chaque plan, et « no dissolves » dans le contexte.</li>
+ </ol>
+ <div class="card pr2" style="--tc:#EC4899"><div class="ph"><div><span class="tg2">Gabarit</span><b>Le gabarit vide</b><p>Remplis les crochets. Garde les blocs dans cet ordre.</p></div><button class="btn vi" data-copy="p-tpl">Copier le prompt</button></div><pre id="p-tpl">SCENE CONTEXT
+[durée] seconds, [format 16:9 / 9:16], [moment de la journée], [lieu en une phrase]. [L&#x27;histoire du plan en une phrase.] [N] shots, hard cuts only where listed, no dissolves. Every frame is alive.
+
+ACTIVE REFERENCES
+&lt;&lt;&lt;image_1&gt;&gt;&gt;: character sheet. Face, body, outfit, colors 100% from &lt;&lt;&lt;image_1&gt;&gt;&gt;.
+&lt;&lt;&lt;image_2&gt;&gt;&gt;: location reference, used as a guide for the place only, not for the camera angle or framing.
+
+RENDER STYLE
+[le rendu : photoréaliste blockbuster, anime, peint à la main…] No video-game look, no plastic gloss.
+
+LOCATION MAP
+[Le lieu précis : où est chaque élément, qui est où.] Grounded and simple, no storm.
+
+LIGHTING
+[D&#x27;où vient la lumière, la couleur, ce qui change pendant le plan.] High contrast, no flat front light.
+
+CAMERA RULES
+Radical angles, off-center compositions, never a centered front view. Nobody looks into the lens. Camera always moving.
+
+ACTION TIMING
+
+0:00 to 0:03 | SHOT 1 | [titre]
+Opens on [mouvement caméra fort : crash zoom, pull-back…]. [Ce qui se passe, avec &lt;&lt;&lt;image_1&gt;&gt;&gt;.]
+Lens [47° / 84°]. [Où est la mise au point, ce qui est flou.]
+
+0:03 to 0:06 | SHOT 2 | [titre]
+HARD CUT. [Angle, action, caméra.]
+Lens [..]. [Mise au point.]
+
+PHYSICS
+Real weight and inertia, debris in parabolic arcs, no floating motion.
+
+AUDIO
+[Son du plan, horodaté. Dialogue entre guillemets si besoin.] No music.
+
+POSITIVE CONSTRAINTS
+[Ce qui doit rester stable : persos, côtés de l&#x27;écran, couleurs.] No flickering, no morphing.</pre></div>
+</div></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p2_casque.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p5_phone.webp" alt=""></a>
+</div>
+
+<section id="mon-test" style="--k:#7C3AED"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#7C3AED"><i></i>02 · Mon test</div>
+ <h2 class="serif">Mon test, prompt exact<span class="blk">20 secondes, 9 plans, deux persos peints à la main</span></h2>
+ <p>Un justicier sur un toit, une voiture qui s’encastre dans un arbre et explose, un plongeon, une embuscade, un face-à-face. Tout ça <b>en une seule génération</b>.</p>
+</div><div class="ill pop" style="--c1:#ddd6fe;--c2:#a78bfa"><img src="media/perso/p1_tour.webp" alt=""></div></div>
+<div class="r">
+ <figure class="card v16"><video class="auto" src="media/ex_batman.mp4" poster="media/ex_batman_poster.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>Généré avec HappyWan sur Higgsfield.</b> Une seule génération de 20 s, sans retouche.</figcaption></figure>
+ <div class="set2" style="--k:#7C3AED"><span>Modèle <b>HappyWan</b></span><span>Durée <b>20 s</b></span><span>Format <b>16:9</b></span><span>&lt;&lt;&lt;image_1&gt;&gt;&gt; <b>planche du héros</b></span><span>&lt;&lt;&lt;image_2&gt;&gt;&gt; <b>planche du méchant</b></span></div>
+ <div class="card pr2" style="--tc:#7C3AED"><div class="ph"><div><span class="tg2">HappyWan · 20 s</span><b>Mon prompt, tel quel</b><p>Mets tes deux planches de personnages en référence, dans le même ordre. Pour un autre univers, change le contexte, le lieu et les actions, garde tout le reste.</p></div><button class="btn vi" data-copy="p-mine">Copier le prompt</button></div><pre id="p-mine">SCENE CONTEXT
+20-second action sequence, 16:9, night, gothic dark city in the spirit of the Arkham City games. &lt;&lt;&lt;image_1&gt;&gt;&gt; watches from a rooftop, sees a speeding car crash into a corner tree and explode, dives down to inspect it, and is ambushed by &lt;&lt;&lt;image_2&gt;&gt;&gt; bursting from behind the burning car. Ends on a standoff. 9 shots, hard cuts only where listed, no dissolves. Every frame is alive: wind, smoke, embers, debris, cloth and hair always moving.
+
+ACTIVE REFERENCES
+&lt;&lt;&lt;image_1&gt;&gt;&gt;: character sheet. Face, cowl, body, costume, cape, belt, colors and caricatured proportions 100% from &lt;&lt;&lt;image_1&gt;&gt;&gt;.
+&lt;&lt;&lt;image_2&gt;&gt;&gt;: character sheet. Face, hair, body, outfit, oversized right fist, revolver, colors and caricatured proportions 100% from &lt;&lt;&lt;image_2&gt;&gt;&gt;. The giant fist is always his right hand; the revolver is always in his left hand.
+Take only the characters from the sheets, not their cream background, turnaround layout or bust crop. The sheets are also the style reference. Push each caricature slightly further, grounded in a believable world. Only these two characters, no extras.
+
+RENDER STYLE
+Hand-painted 2D animation matching the two sheets: loose sketchy ink outlines, visible brush strokes, flat painted color planes with soft painted shading, colored rim edges, light paper texture. The environment is painted by the same hand, like moving concept art. Weighty, fluid animation. No 3D CG render, no photoreal look, no plastic gloss.
+
+LOCATION MAP
+Gothic stone district: soot-black 8-floor buildings, gargoyles, iron fire escapes, rusted water towers, steam from roof vents, sodium-orange street lamps, damp asphalt with reflective puddles, thin mist, cold teal sky, pale moon. A wide avenue ends at a street corner where one leafless tree stands on the sidewalk. &lt;&lt;&lt;image_1&gt;&gt;&gt;&#x27;s rooftop is on the building across the avenue from that tree. Grounded and simple, no storm.
+
+LIGHTING
+Before the explosion: cold moonlight from upper screen-left, orange street lamps below, teal rim on &lt;&lt;&lt;image_1&gt;&gt;&gt;, face in shadow. From 0:06.3: the burning car is the key, flickering orange-red from low, hard warm rim on both characters, dancing shadows; teal moonlight stays as cool fill. Deep blacks, high contrast, no flat front light.
+
+CAMERA RULES
+Radical angles in every shot, compositions off-center, never a centered front view. Neither character ever looks into the lens. Camera always moving with intention.
+
+ACTION TIMING
+
+0:00 to 0:03 | SHOT 1 | Rooftop watch, breathing beat
+Opens on an extreme close-up of &lt;&lt;&lt;image_1&gt;&gt;&gt;&#x27;s eyes in three-quarter profile, face turned screen-right, eyes scanning the street below. Instantly a fast crash pull-back: the camera rockets backward and drops 5 meters in 0.8 s, then eases to a stop on an extreme low angle from the roof gravel, behind and left of him. Revealed: &lt;&lt;&lt;image_1&gt;&gt;&gt; crouched on the stone ledge beside a gargoyle, one hand on its head, on the right third of frame, moon above, city depth behind. 0:01 to 0:02.4: he stays perfectly still; only the cape snaps and ripples in the wind, steam drifts across the foreground. 0:02.4: headlights sweep up across his jaw from below; his head snaps down toward the street.
+Lens 47°. Razor focus on his eyes, then on him; foreground gravel and steam soft, city background in soft painted blur.
+
+0:03 to 0:05 | SHOT 2 | What he sees, vertical top-down
+HARD CUT. Steep top-down view over &lt;&lt;&lt;image_1&gt;&gt;&gt;&#x27;s shoulder: the edge of his cowl and cape fills the top-right corner as a dark out-of-focus shape. Eight floors below, a dark sedan tears down the wet avenue at full speed toward the corner, headlights blazing, rear end fishtailing, tires throwing spray and white smoke; it clips a trash can that spins away. Camera pushes slowly down.
+Lens 47°. Focus on the car; foreground cape edge blurred.
+
+0:05 to 0:07.5 | SHOT 3 | Crash and explosion
+HARD CUT. Camera 30 cm above the wet asphalt at the corner, 2 meters beside the tree, dutch angle 15°. The sedan roars toward the lens, jumps the kerb with a hard bounce, and at 0:05.6 slams nose-first into the tree trunk: the hood folds like paper, the windshield bursts into shards flying toward the lens, bark and splinters explode, the tree shakes, the rear of the car lifts and crashes down. 0:06.3: the car explodes; an orange fireball blooms up through the branches, the shockwave blasts glass, burning fragments and puddle water across the asphalt, a hubcap rolls past the lens, the camera shudders from the blast. High in the background, &lt;&lt;&lt;image_1&gt;&gt;&gt;&#x27;s small silhouette on the rooftop ledge is lit orange.
+Lens 84°, wide spatial context, deep focus, foreground debris slightly soft.
+
+0:07.5 to 0:10 | SHOT 4 | The angel dive
+HARD CUT. Extreme low angle from the building facade 3 floors below the ledge, looking straight up the wall, dutch 10°. &lt;&lt;&lt;image_1&gt;&gt;&gt; reacts instantly: legs drive hard against the ledge, he launches outward into a swan dive, arms spread wide, the cape unfurls fully like great wings and snaps taut, edges lit orange by the fire below, moon behind him. 0:08.0 to 0:08.8: speed ramp to half speed at the apex of the leap, then back to real speed as he plunges toward the street. He dives past the camera and his spread cape fills the frame as a near-black shape at 0:09.8. Camera tilts to follow him.
+Lens 84°. Focus on him; foreground bricks and windows soft.
+
+0:10 to 0:12 | SHOT 5 | Superhero landing
+HARD CUT. Camera on the asphalt 3 meters from the impact point, extreme low angle, dutch 10°, burning car midground screen-right. &lt;&lt;&lt;image_1&gt;&gt;&gt; drops into frame from the top, cape flared to brake, and slams down in a three-point superhero landing: one knee down, one fist punching the asphalt, the other arm back. Impact: the asphalt cracks in a spider-web from his fist, puddle water erupts in a ring, embers and glass shards blast toward the lens, the camera jolts. The cape lands last and settles over his back. 0:10.8 to 0:11.4: he holds the pose, head low, breathing. 0:11.4: he rises slowly to full height and walks toward the burning car, heavy steps.
+Lens 84°. He is sharp; burning car slightly soft but readable.
+
+0:12 to 0:14 | SHOT 6 | The empty car, breathing beat
+HARD CUT. Camera inside the wrecked car, low in the empty passenger seat, looking across the cabin toward the shattered driver window. Deflated airbag, crushed dashboard, glass on the seats, smoke curling inside, flames beyond the windshield matching the fire outside. &lt;&lt;&lt;image_1&gt;&gt;&gt; leans into the driver window frame from screen-left, three-quarter profile, face lit by flickering fire. His eyes sweep the driver seat, then the back seat: the cabin is empty, no one inside.
+Lens 47°. Razor focus on his eyes; foreground headrest a soft dark blur, fire beyond a soft orange wash.
+
+0:14 to 0:16 | SHOT 7 | The ambush
+HARD CUT. Exterior, low angle from the asphalt behind &lt;&lt;&lt;image_1&gt;&gt;&gt;&#x27;s left heel, dutch 12°. &lt;&lt;&lt;image_1&gt;&gt;&gt; in the left foreground, back three-quarter, still leaning toward the driver window. 0:14.2: &lt;&lt;&lt;image_2&gt;&gt;&gt; erupts from behind the far side of the burning car, vaulting up through smoke and flames, airborne above the roof, hair whipping, his giant right fist cocked back then driven down at &lt;&lt;&lt;image_1&gt;&gt;&gt;&#x27;s head, jaw clenched, embers swirling. 0:15.2 to 0:15.6: speed ramp to half speed; &lt;&lt;&lt;image_1&gt;&gt;&gt; twists away at the very last instant and the giant fist passes centimeters from his cowl.
+Lens 47°. Focus shifts from &lt;&lt;&lt;image_1&gt;&gt;&gt; to &lt;&lt;&lt;image_2&gt;&gt;&gt; midair; fire behind in soft blur.
+
+0:16 to 0:17.5 | SHOT 8 | Crossing over the car, vertical top-down
+HARD CUT. Camera 6 meters straight above the car, rotating slowly 10°. The car lies diagonally in frame, nose crushed into the tree, flames and smoke rising toward the lens. &lt;&lt;&lt;image_1&gt;&gt;&gt; rolls over the trunk lid in a tight shoulder roll to the far side, cape whipping around him, and drops into a crouch. At the same instant &lt;&lt;&lt;image_2&gt;&gt;&gt; crashes down where &lt;&lt;&lt;image_1&gt;&gt;&gt; stood: his giant right fist smashes into the asphalt, cracks radiate, the driver door crumples, debris and water explode outward, the car rocks on its suspension. One clear, readable crossing of the two bodies.
+Lens 47°, deep focus, everything sharp.
+
+0:17.5 to 0:20 | SHOT 9 | Standoff, final breathing beat
+HARD CUT. Low angle close behind &lt;&lt;&lt;image_2&gt;&gt;&gt;&#x27;s left shoulder, camera at his hip height 1 meter from him. &lt;&lt;&lt;image_2&gt;&gt;&gt; on the left of frame, still crouched from the landing, smoke rising from his fist; he straightens, spins his torso and snaps his left arm out across the car roof, revolver aimed at &lt;&lt;&lt;image_1&gt;&gt;&gt;. Revolver sharp in the screen-left foreground; his thumb cocks the hammer at 0:18.3. Across the burning car, on the right third, &lt;&lt;&lt;image_1&gt;&gt;&gt; rises from his crouch behind the trunk, cape settling, body squared, staring hard at &lt;&lt;&lt;image_2&gt;&gt;&gt;. 0:18.6: focus racks from the revolver to &lt;&lt;&lt;image_1&gt;&gt;&gt;&#x27;s eyes. 0:18.6 to 0:20: tension hold, very slow push-in, fire flickering between them, embers drifting, smoke crossing. Both stay locked on each other. End on this frame.
+Lens 47°. Revolver soft after the rack, street behind in soft painted blur.
+
+PHYSICS
+Real weight and inertia: landings compress knees, cape and hair lag and follow through, debris flies in parabolic arcs, fire and smoke follow the wind. No floating motion.
+
+AUDIO
+Diegetic sound only, no music, no dialogue, no voice-over, no subtitles. 0:00 cold wind, cape flapping, distant city hum. 0:02.4 engine roar, tire screech. 0:05.6 metal crunch, glass burst, wood crack. 0:06.3 deep explosion boom, debris raining. 0:07.5 cape snapping open like a sail, rushing wind. 0:10 heavy landing thud, asphalt crack, splash. 0:12 fire crackle, ticking metal, slow breathing. 0:14.2 short effort roar from &lt;&lt;&lt;image_2&gt;&gt;&gt;, whoosh of the fist. 0:16 body impact, door crumpling. 0:18.3 hammer click. Fire crackle to the end.
+
+POSITIVE CONSTRAINTS
+Both characters match their sheets in every shot. Screen geography: the burning car stays screen-right of &lt;&lt;&lt;image_1&gt;&gt;&gt; until the crossing, then &lt;&lt;&lt;image_2&gt;&gt;&gt; is screen-left and &lt;&lt;&lt;image_1&gt;&gt;&gt; screen-right. Sharp painted clarity, no flickering, no morphing.</pre></div>
+ <div class="tip" style="--k:#7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>Pourquoi ça marche :</b> les planches donnent les persos ET le style, la carte du lieu fixe qui est où, et chaque plan a son angle, son objectif, sa mise au point et son son. Le modèle n’a plus rien à deviner.</div></div>
+</div></section>
+
+<section id="prompts" style="--k:#DC2626"><div class="r">
+ <div class="mono sk2" style="--k:#DC2626"><i></i>03 · 4 prompts</div>
+ <h2 class="serif">4 tests, réécrits proprement<span class="blk">Les meilleurs tests qui tournent, avec un prompt qui suit la méthode</span></h2>
+ <p>Ces vidéos ont été faites par d’autres testeurs : je n’ai pas leurs prompts. Je les ai donc <b>réécrits plan par plan avec la méthode</b>, en texte seul, pour que tu puisses refaire le même genre de scène tout de suite.</p>
+ <div class="demo">
+ <figure class="card v16"><video class="auto" src="media/d1.mp4" poster="media/d1_poster.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>Le mecha contre le kaiju.</b> <span class="cr">Test Black Falcon repéré sur X</span></figcaption></figure>
+ <div><div class="card pr2" style="--tc:#DC2626"><div class="ph"><div><span class="tg2">Photoréaliste blockbuster · 15 s · 5 plans</span><b>Le prompt réécrit proprement</b><p>Recrée ce genre de plan : copie, change le sujet, garde la structure.</p></div><button class="btn vi" data-copy="p-mecha">Copier le prompt</button></div><pre id="p-mecha">SCENE CONTEXT
+15-second action sequence, 16:9, overcast day, dense downtown of glass and concrete skyscrapers. A 40-meter red humanoid combat mech is hurled through a skyscraper by a kaiju, crashes into the avenue, gets back up and lands a glowing punch. 5 shots, hard cuts only where listed, no dissolves. Every frame is alive: dust, glass, paper, debris always moving.
+
+RENDER STYLE
+Photoreal live-action blockbuster: anamorphic lens character, fine 35 mm grain, real-world scale and weight. The mech is glossy red armor with scratched edges and exposed black pistons; the kaiju is a 50-meter grey-brown beast with rock-like hide and long clawed fingers. No video-game look, no plastic CG.
+
+LOCATION MAP
+A six-lane avenue between 30-floor office towers, a glass bus shelter on the sidewalk, parked cars, traffic lights, street trees. The kaiju stands at the far end of the avenue; the mech lands in the middle of it. Grounded and simple, no storm.
+
+LIGHTING
+Flat grey overcast daylight from above, thick dust haze diffusing everything, cool blue-grey palette. The mech&#x27;s red armor is the only saturated color, plus the orange glow of the reactor in its right palm. No flat front light on the creatures, soft rim from the sky.
+
+CAMERA RULES
+Human-scale camera: always from street level or from a window, like a witness filming. Radical low angles, off-center compositions, never a centered front view. Camera always moving.
+
+ACTION TIMING
+
+0:00 to 0:03 | SHOT 1 | The mech comes through the tower
+Opens on a fast crash zoom-in from a wide view of the tower facade, handheld from the sidewalk, extreme low angle, 24 mm. At 0:00.6 the mech bursts out through the side of the tower 20 floors up, back first, glass and concrete exploding outward in a cloud; it tumbles through the air toward the street, arms flailing, debris raining around it. The camera tilts down to follow the fall.
+Lens 84°. Focus on the mech; foreground lamp post soft.
+
+0:03 to 0:06 | SHOT 2 | Impact on the avenue
+HARD CUT. Camera 40 cm above the sidewalk behind the bus shelter, dutch 12°. At 0:03.4 the mech slams into the avenue on its back: the asphalt caves in, cars flip, the shelter glass bursts into shards flying toward the lens, a dust wave rolls over the camera. The camera jolts from the impact.
+Lens 84°, deep focus, foreground shelter frame slightly soft.
+
+0:06 to 0:09 | SHOT 3 | The claw in the dust, breathing beat
+HARD CUT. Low tracking shot gliding sideways behind a parked car. Inside the settling dust, the kaiju&#x27;s giant clawed hand reaches down from the top of the frame toward the mech, fingers spreading, rubble trickling from its knuckles. The mech&#x27;s head turns toward it, eye lights flaring.
+Lens 47°. Focus on the claw; car in the foreground a dark soft blur.
+
+0:09 to 0:11 | SHOT 4 | The glowing fist
+HARD CUT. Macro close-up on the mech&#x27;s right hand, slow push-in: the palm reactor glows hot orange, armor plates slide, pistons compress, the fingers close into a fist with a heavy metallic clank, sparks spitting from the joints.
+Lens 29°. Razor-thin focus on the reactor, background a grey blur.
+
+0:11 to 0:15 | SHOT 5 | The punch, final beat
+HARD CUT. Wide extreme low angle from the middle of the avenue, the mech on the left third, the kaiju on the right. At 0:11.4 the mech drives the glowing fist into the kaiju&#x27;s jaw: a shockwave ripples through the dust, windows burst along the street, the kaiju staggers back into a tower that cracks behind it. 0:12.5 to 0:15: slow push-in, debris still falling, the mech holds its stance, steam venting from its shoulders. Neither creature looks into the lens. End on this frame.
+Lens 84°. Deep focus, everything readable.
+
+PHYSICS
+Real mass: every step and impact shakes the camera, debris flies in parabolic arcs, dust follows the wind, glass falls in sheets. No floating motion.
+
+AUDIO
+Diegetic sound only, no music, no dialogue. 0:00 glass and concrete exploding, wind. 0:03.4 massive ground impact, car alarms. 0:06 rubble trickling, deep breathing of the kaiju. 0:09 metallic clank, servo whine, sparks. 0:11.4 colossal punch impact, windows shattering, roar. Falling debris to the end.
+
+POSITIVE CONSTRAINTS
+The mech is always red with an orange reactor in its right palm; the kaiju always grey-brown. The mech stays screen-left of the kaiju. Sharp, stable, no flickering, no morphing.</pre></div></div>
+</div><div class="demo">
+ <figure class="card v16"><video class="auto" src="media/d2.mp4" poster="media/d2_poster.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>La base attaquée de nuit.</b> <span class="cr">Test de @caravfxaigc sur X</span></figcaption></figure>
+ <div><div class="card pr2" style="--tc:#EA580C"><div class="ph"><div><span class="tg2">Film de créature · 15 s · 5 plans</span><b>Le prompt réécrit proprement</b><p>Recrée ce genre de plan : copie, change le sujet, garde la structure.</p></div><button class="btn vi" data-copy="p-scorp">Copier le prompt</button></div><pre id="p-scorp">SCENE CONTEXT
+15-second action sequence, 16:9, night, a fenced military base next to an oil refinery in the desert. Soldiers run through the fog, a giant scorpion breaks through the fence, catches fire, the refinery explodes, and a colossal ape-like kaiju walks out of the flames. 5 shots, hard cuts only where listed, no dissolves. Every frame is alive: fog, sparks, embers, sand always moving.
+
+RENDER STYLE
+Photoreal live-action creature film: anamorphic lens flares, deep blacks, fine grain. The scorpion is 6 meters long, black-blue chitin with wet highlights; the kaiju is 40 meters tall, dark fur and scarred hide. No video-game look.
+
+LOCATION MAP
+A chain-link fence with barbed wire, floodlight towers, military trucks, sand and gravel ground, thin ground fog. Behind the base, the steel towers and pipes of a refinery. Grounded and simple, no storm.
+
+LIGHTING
+Cold white floodlights from high, red warning lights on the trucks, thick fog catching the beams. From 0:06: fire is the key light, orange from low, hard warm rim on the creatures, dancing shadows. High contrast, no flat front light.
+
+CAMERA RULES
+Handheld war-reporter camera at soldier height. Radical angles, off-center compositions, never a centered front view. No one looks into the lens. Camera always moving.
+
+ACTION TIMING
+
+0:00 to 0:03 | SHOT 1 | Soldiers in the fog
+Opens on a fast push-in through the fog, handheld, behind three soldiers running along the fence toward the floodlights, rifles up, boots kicking sand. The floodlights flare into the lens. At 0:02.5 the fence ahead shakes violently.
+Lens 47°. Focus on the soldiers; fog and lights in soft blur.
+
+0:03 to 0:06 | SHOT 2 | The scorpion breaks in
+HARD CUT. Low angle from the ground beside a truck tire, dutch 12°. The giant scorpion tears through the fence, wire snapping, posts flying, its claws slamming into the gravel, the tail arching high above the truck. A soldier on the left fires; muzzle flashes light its chitin.
+Lens 84°. Focus on the claws; foreground tire soft.
+
+0:06 to 0:08.5 | SHOT 3 | The scorpion on fire, breathing beat
+HARD CUT. Close side view, slow dolly: the scorpion is engulfed in fire, flames pouring over its shell, it thrashes and screeches, legs scraping, embers swirling around it.
+Lens 47°. Razor focus on its head; flames soft in the foreground.
+
+0:08.5 to 0:11 | SHOT 4 | The refinery explodes
+HARD CUT. Wide from the base, camera low behind sandbags. At 0:08.8 the refinery towers explode in a huge orange fireball that rises into the night sky, the shockwave blasts sand and debris toward the lens, the camera shudders.
+Lens 84°, deep focus.
+
+0:11 to 0:15 | SHOT 5 | The kaiju walks out of the fire, final beat
+HARD CUT. Extreme low angle through the twisted fence, headlights of a truck in the foreground. Through the wall of fire and smoke, the giant ape-like kaiju walks forward, its silhouette slowly lit by the flames, then caught in the headlights. 0:13 to 0:15: very slow push-in, it stops and breathes heavily, embers falling. End on this frame.
+Lens 47°. Focus on the kaiju; headlights flaring soft in the foreground.
+
+PHYSICS
+Real weight: claws dig into the gravel, the ground shakes under the kaiju&#x27;s steps, debris flies in arcs, smoke follows the wind. No floating motion.
+
+AUDIO
+Diegetic sound only, no music, no dialogue. 0:00 boots on gravel, radio chatter, wind. 0:02.5 fence rattling. 0:03 wire snapping, gunfire, screech. 0:06 roaring fire, creature screams. 0:08.8 huge explosion boom. 0:11 heavy footsteps, deep breathing. Fire crackle to the end.
+
+POSITIVE CONSTRAINTS
+One scorpion and one kaiju only. Soldiers small in frame, never looking into the lens. Sharp, stable, no flickering, no morphing.</pre></div></div>
+</div><div class="demo">
+ <figure class="card v16"><video class="auto" src="media/d3.mp4" poster="media/d3_poster.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>Le combat d’anime.</b> <span class="cr">Test Black Falcon repéré sur X</span></figcaption></figure>
+ <div><div class="card pr2" style="--tc:#E11D48"><div class="ph"><div><span class="tg2">Anime TV haut de gamme · 15 s · 6 plans</span><b>Le prompt réécrit proprement</b><p>Recrée ce genre de plan : copie, change le sujet, garde la structure.</p></div><button class="btn vi" data-copy="p-anime">Copier le prompt</button></div><pre id="p-anime">SCENE CONTEXT
+15-second anime fight, 16:9, daytime, an empty city avenue between office towers. A young woman with white hair and a red hooded jacket charges red energy against a tall man in black, blasts a beam from her mouth that tears through a building, then he grabs her and throws her to the asphalt. 6 shots, hard cuts only where listed, no dissolves. Every frame is alive: hair, clothes, dust and sparks always moving.
+
+RENDER STYLE
+High-end Japanese TV anime: clean black line art, cel shading with two tones, painted backgrounds, glowing red energy effects with bloom, speed lines on impacts, smear frames on fast moves. No 3D CG look.
+
+CHARACTERS
+The woman: early twenties, messy shoulder-length white hair, glowing red eyes when she powers up, oversized red hooded jacket, white sneakers. The man: thirties, tall, dark skin, black hair tied back, black high-collar coat, calm and cold. Only these two characters, no extras.
+
+LOCATION MAP
+A wide avenue with a yellow center line, office towers on both sides, an elevated highway pillar on the left, a few parked cars. Bright blue sky with white clouds.
+
+LIGHTING
+Clear daylight from upper screen-right. When she powers up, the red energy becomes the key light on both faces, red rim on the man.
+
+CAMERA RULES
+Dynamic anime camera: radical angles, dutch tilts, fast push-ins, off-center compositions, never a centered front view. Neither character looks into the lens.
+
+ACTION TIMING
+
+0:00 to 0:02 | SHOT 1 | The energy orb
+Opens on a fast push-in, low angle over her shoulder: her right hand stretched toward the man, a red energy orb growing in her palm, crackling, wind whipping her hair. He stands on the right third, unmoved.
+Focus on the orb; the man slightly soft.
+
+0:02 to 0:04 | SHOT 2 | Her eyes, breathing beat
+HARD CUT. Extreme close-up of her face in three-quarter profile, eyes turning glowing red, teeth clenched, a red reflection sweeping across her cheek.
+Razor focus on her eyes.
+
+0:04 to 0:06 | SHOT 3 | His reaction
+HARD CUT. Close-up of the man in profile, dutch 10°, his eyes narrowing, a single drop of sweat, red light flickering on his face.
+
+0:06 to 0:09 | SHOT 4 | The beam
+HARD CUT. Side view, she opens her mouth and fires a thick red energy beam; it passes just beside the man&#x27;s head and tears straight through an office tower behind him, which explodes in orange fire and glass. Speed lines, camera shake.
+
+0:09 to 0:12 | SHOT 5 | The grab
+HARD CUT. Low angle under the highway pillar: the man dashes through the smoke in a smear frame, grabs her by the collar and lifts her off the ground, her feet kicking, energy sparks bursting around them.
+
+0:12 to 0:15 | SHOT 6 | On the asphalt, final beat
+HARD CUT. Ground-level shot, camera lying on the asphalt: she slams down and slides toward the lens, the energy orb rolling away from her hand. 0:13 to 0:15: she lifts her head, glaring up at him off-screen, panting. Slow push-in. End on this frame.
+Focus on her eyes; the asphalt in the foreground soft.
+
+PHYSICS
+Anime timing with real weight: anticipation before each hit, overshoot on landings, hair and jacket follow through.
+
+AUDIO
+No music, no dialogue. 0:00 electric crackle, wind. 0:06 energy beam roar, building explosion. 0:09 whoosh, cloth grab. 0:12 body slam, sliding on asphalt, panting.
+
+POSITIVE CONSTRAINTS
+Same two characters in every shot, consistent outfits and colors. Clean lines, no flickering, no morphing.</pre></div></div>
+</div><div class="demo">
+ <figure class="card v16"><video class="auto" src="media/d4.mp4" poster="media/d4_poster.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>Les araignées géantes sur la foule.</b> <span class="cr">Test Black Falcon repéré sur X</span></figcaption></figure>
+ <div><div class="card pr2" style="--tc:#0E7490"><div class="ph"><div><span class="tg2">Plan-séquence sans coupe · 15 s</span><b>Le prompt réécrit proprement</b><p>Recrée ce genre de plan : copie, change le sujet, garde la structure.</p></div><button class="btn vi" data-copy="p-spider">Copier le prompt</button></div><pre id="p-spider">SCENE CONTEXT
+15-second single continuous take, 16:9, overcast late afternoon, a New York-style avenue. Giant spider-like creatures with tentacles climb over the buildings while a crowd flees toward the camera. No cut: one handheld shot from start to finish. Every frame is alive: people, debris, smoke and dust always moving.
+
+RENDER STYLE
+Photoreal live-action disaster film, handheld documentary look, fine grain, slight motion blur. The creatures are 30 meters tall: eight long jointed legs, dark grey glossy carapace, bundles of thick tentacles hanging from the body. No video-game look.
+
+LOCATION MAP
+A wide avenue lined with brick buildings, fire escapes and rooftop water towers, a restaurant awning on the right, cars stopped at random angles, small fires on the street. Two creatures: one straddling the avenue ahead, one climbing a building on the left. Grounded and simple, no storm.
+
+LIGHTING
+Grey overcast sky, smoke diffusing the light, orange glow from the street fires, cool palette. Soft rim on the creatures from the sky. No flat front light.
+
+CAMERA RULES
+One continuous take, no cut. Shoulder-height handheld camera moving backward through the crowd as if the operator is running with them. Off-center compositions, never a centered front view. Nobody looks into the lens.
+
+ACTION TIMING
+
+0:00 to 0:03 | Opening
+The take starts on a fast tilt up from the panicked crowd to the first creature straddling the avenue, its legs planted between the buildings, tentacles swinging. A water tower on a roof bursts under one of its legs.
+
+0:03 to 0:07 | The run, breathing beat
+The camera tilts back down and runs backward with the crowd: dozens of people sprinting toward and past the lens, a woman glancing over her shoulder, a man stumbling, phones held up. The creature&#x27;s leg slams down behind them, shaking the frame.
+
+0:07 to 0:11 | The second creature
+The camera pans left while still moving: the second creature crawls down a brick facade, fire escapes bending under it, bricks and glass raining onto the street. A car is crushed under a falling chunk of wall.
+
+0:11 to 0:15 | Final beat
+The camera stops behind a stopped car, low, and holds as the first creature steps over the avenue, its shadow sweeping over the fleeing crowd, tentacles dragging across the awning. Slow push-in toward it. End on this frame.
+
+PHYSICS
+Real weight: each leg impact shakes the camera, debris falls in parabolic arcs, people move with real panic and momentum. No floating motion.
+
+AUDIO
+Diegetic sound only, no music, no dialogue. Constant screams and running footsteps, car alarms, deep creature clicks and groans, metal bending at 0:07, a crash of rubble at 0:09, heavy footstep boom at 0:12.
+
+POSITIVE CONSTRAINTS
+One continuous take, no cut. Two creatures only. Sharp, stable, no flickering, no morphing.</pre></div></div>
+</div>
+</div></section>
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p3_laptop.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p5_phone.webp" alt=""></a>
+</div>
+
+<section id="check" style="--k:#6D28D9"><div class="shd"><div class="r">
+ <div class="mono sk2" style="--k:#6D28D9"><i></i>04 · Checklist</div>
+ <h2 class="serif">Avant de lancer<span class="blk">Coche tout, puis génère</span></h2>
+ <div class="card five"><div class="chk" id="chk">
+  <label><input type="checkbox"><span>Le contexte tient en deux phrases, avec la durée et le nombre de plans</span></label>
+  <label><input type="checkbox"><span>Mes références sont citées par leur numéro, sans les redécrire</span></label>
+  <label><input type="checkbox"><span>Chaque plan est horodaté, avec son angle, son objectif et sa mise au point</span></label>
+  <label><input type="checkbox"><span>Le premier plan s’ouvre sur un mouvement de caméra fort</span></label>
+  <label><input type="checkbox"><span>Personne ne regarde l’objectif, aucune image centrée de face</span></label>
+  <label><input type="checkbox"><span>Le son est horodaté, sans musique si je la mets au montage</span></label>
+ </div><div class="done" id="done" aria-live="polite"></div></div>
+</div><div class="ill pop" style="--c1:#ddd6fe;--c2:#f9a8d4"><img src="media/perso/p6_pouces.webp" alt=""></div></div></section>
+
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia/about?ref=1b14dccadb8f4226a67512711862c695" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p4_diplome.webp" alt=""></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="media/perso/p5_phone.webp" alt=""></a>
+</div>
+<div class="sig"><div class="serif">Mathias Durante</div><div class="mono" style="margin-top:6px">m_wrld_d · AI Filmmaker · 2026</div></div>
+<footer>Guide du 7 décembre 2026. Mon test : HappyWan sur Higgsfield. Specs et lien avec Black Falcon : fuites relayées par WaveSpeed, TestingCatalog et SandBase, non confirmées par Alibaba. Démos : testeurs Black Falcon sur X et @caravfxaigc. Méthode de prompt Wan 3.0 : guide officiel d’Alibaba Cloud.</footer>
+</div>
+<script>
+
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte pour le copier";setTimeout(()=>{btn.textContent=o},1800);
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.copy);copyText(t.textContent,b)}));
+const hv=$("#reel"),sb=$("#snd");
+if(hv&&sb)sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* onglets */
+$$(".tabs").forEach(t=>{const tabs=$$("[role=tab]",t),pans=$$("[role=tabpanel]",t);
+  const sel=i=>{tabs.forEach((x,j)=>{x.setAttribute("aria-selected",String(i===j));x.tabIndex=i===j?0:-1});pans.forEach((p,j)=>{p.hidden=i!==j})};
+  tabs.forEach((x,i)=>{x.addEventListener("click",()=>sel(i));x.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){const n=(i+(ev.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus()}})});sel(0)});
+/* vidéos qui jouent seulement à l'écran */
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const av=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!red)v.play().catch(()=>{})}else v.pause()}},{threshold:.3});
+$$("video.auto").forEach(v=>av.observe(v));
+/* comparateurs */
+const vis=new IntersectionObserver(es=>{for(const e of es){const c=e.target;if(e.isIntersecting){if(!c.dataset.user){c._play()}}else c._pause()}},{threshold:.35});
+for(const c of $$(".cmp")){
+  const a=$(".va",c),b=$(".vb",c),st=$(".stage",c),rg=$("input",st),pl=$("[data-play]",c),tm=$(".tm",c),md=$$("[data-m]",c);
+  const setX=v=>st.style.setProperty("--x",v+"%");
+  const mode=m=>{md.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)));if(m==="a")setX(100);else if(m==="b")setX(0);else setX(+rg.value)};
+  rg.addEventListener("input",()=>{mode("w")});
+  md.forEach(x=>x.addEventListener("click",()=>mode(x.dataset.m)));
+  c._play=()=>{a.play().catch(()=>{});b.play().catch(()=>{})};
+  c._pause=()=>{a.pause();b.pause()};
+  pl.addEventListener("click",()=>{c.dataset.user="1";if(a.paused)c._play();else c._pause()});
+  a.addEventListener("play",()=>{pl.textContent="Pause"});a.addEventListener("pause",()=>{pl.textContent="Lecture"});
+  a.addEventListener("timeupdate",()=>{if(Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;tm.textContent=a.currentTime.toFixed(1).replace(".",",")+" s"});
+  if(!red)vis.observe(c);
+}
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+}
+
+</script>
+<script>
+{
+const box=document.getElementById("chk"),done=document.getElementById("done");
+if(box){const cs=[...box.querySelectorAll("input")];const up=()=>{const n=cs.filter(c=>c.checked).length;done.textContent=n===cs.length?"Tout est coché. Lance ta génération et tague-moi !":n?n+" / "+cs.length:""};cs.forEach(c=>c.addEventListener("change",up))}
+}
+</script>
+</body></html>
