@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOUVEMENTS · show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: écran de démo à filmer au téléphone, lisible de loin
+   IDEA: la caméra en pâte à modeler enchaîne 20 mouvements de cinéma autour du perso et laisse ses trajets en couleur
+   PICTURE: au centre le plateau 3D qui se remplit de traînées, à gauche et à droite les planches de mini-clips qui tournent
+   COLOUR and TYPE: blanc à pois, encre #111114, une couleur par famille de mouvements ; Archivo étendu, JetBrains Mono
+   LAYOUT: une seule page 100vh sans défilement, en-tête et compteurs en haut, trois colonnes en dessous */
+:root{--bg:#fbfaff;--ink:#111114;--mute:#6b6880;--line:#e6e3f0;--card:#fff;--v:#6d28d9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;background-image:radial-gradient(rgba(17,17,20,.09) 1.5px,transparent 2px);background-size:28px 28px;cursor:default}
+.mono{font:500 clamp(10px,.8vw,13px) "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:1.6vh;padding:2.6vh 2.6vw 3vh}
+.top{display:flex;align-items:center;gap:14px}
+.lgi{width:clamp(40px,3.4vw,58px);height:auto;margin:-6px -4px -6px -8px;filter:drop-shadow(0 8px 8px rgba(60,20,140,.28));transform:rotate(-6deg)}
+.top b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(15px,1.3vw,20px);line-height:1.1;letter-spacing:-.01em}
+.top .sp{flex:1}
+.st{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.6vh 1.1vw;font-weight:700;font-size:clamp(12px,1vw,16px);white-space:nowrap}
+.st i{width:9px;height:9px;border-radius:50%;background:#ec4899;animation:bl 1.1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.cnt{display:flex;gap:1.2vw;align-items:stretch}
+.kc{position:relative;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto auto;column-gap:.9vw;align-items:center;padding:1.3vh 1.2vw 1.4vh 1vw;border-radius:20px;background:radial-gradient(circle at 92% -30%,color-mix(in srgb,var(--c) 14%,#fff),#fff 55%);border:1px solid var(--line);box-shadow:0 18px 34px -26px color-mix(in srgb,var(--c) 70%,transparent),inset 0 -3px 0 color-mix(in srgb,var(--c) 10%,transparent);transition:transform .25s cubic-bezier(.2,.9,.25,1.6),box-shadow .25s}
+.kc.bump{transform:translateY(-3px) scale(1.025);box-shadow:0 22px 40px -22px color-mix(in srgb,var(--c) 90%,transparent),0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.kim{grid-row:1/3;width:clamp(50px,4.7vw,86px);height:auto;margin:-10px -4px -10px -10px;filter:drop-shadow(0 10px 10px color-mix(in srgb,var(--c) 45%,transparent));transition:transform .3s cubic-bezier(.2,.9,.25,1.7)}
+.kc.bump .kim{transform:rotate(-7deg) scale(1.1)}
+.kv{display:flex;align-items:baseline;gap:.3vw;line-height:1}
+.odo{display:inline-flex;font-weight:900;font-stretch:125%;font-size:clamp(30px,3.6vw,64px);letter-spacing:-.04em;color:var(--c);height:1em;line-height:1;overflow:hidden;font-variant-numeric:tabular-nums}
+.dg{display:block;height:1em;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.dg span{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
+.dg span i{font-style:normal;display:block;height:1em;line-height:1}
+.dg.z{opacity:.16}
+.kv small{font:600 clamp(11px,1vw,17px) "JetBrains Mono",monospace;color:#a6a3b6}
+.kl{grid-column:2;font:500 clamp(9.5px,.78vw,13px) "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:.5vh;white-space:nowrap}
+.kb{grid-column:1/3;display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,#f1eff7);margin-top:1.1vh;overflow:hidden}
+.kb em{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--c2),var(--c));box-shadow:0 0 10px var(--c2);transition:width .3s}
+.ttl{margin-left:auto;text-align:right;font-weight:900;font-stretch:118%;font-size:clamp(22px,2.5vw,44px);line-height:1;letter-spacing:-.03em}
+.ttl em{font-style:normal;background:linear-gradient(90deg,#7c3aed,#ec4899 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl small{display:block;font:500 clamp(10px,.85vw,14px) "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:1vh}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr) minmax(0,1fr);gap:1.6vw;min-height:0}
+.board{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.6vh 1vw;box-shadow:0 30px 60px -42px rgba(60,20,140,.45);display:flex;flex-direction:column;justify-content:space-evenly;gap:1.2vh;min-height:0;
+ background-image:linear-gradient(rgba(109,40,217,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(109,40,217,.06) 1px,transparent 1px);background-size:22px 22px}
+.cat{display:flex;flex-direction:column;gap:.9vh}
+.ch{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:.55vw;row-gap:.45vh;align-items:center;padding:.7vh .6vw .8vh .45vw;border-radius:13px;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 7%,#fff));border:1px solid color-mix(in srgb,var(--c) 26%,transparent);box-shadow:0 8px 14px -12px var(--c);transition:background .35s,box-shadow .35s}
+.cbi{grid-row:1/3;width:clamp(32px,2.7vw,46px);height:auto;margin:-12px -2px -8px -6px;filter:drop-shadow(0 6px 6px rgba(30,10,60,.28));transition:transform .35s cubic-bezier(.2,.9,.25,1.6);transform:rotate(-6deg)}
+.ch.tick .cbi{transform:rotate(6deg) scale(1.15)}
+.cn{grid-column:2;font-weight:900;font-stretch:110%;font-size:clamp(11px,.95vw,16px);letter-spacing:-.01em;color:#1d1b26;white-space:nowrap;line-height:1.1}
+.cc{grid-column:3;grid-row:1;font:600 clamp(9px,.72vw,12px) "JetBrains Mono",monospace;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cc s{text-decoration:none;color:#b3b0c2}
+.cg{grid-column:2/4;grid-row:2;height:4px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#eeeaf6);overflow:hidden}
+.cg b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--c2),var(--c));transition:width .3s cubic-bezier(.2,.9,.25,1.2)}
+.cat.full .ch{background:linear-gradient(135deg,var(--c2),var(--c));border-color:transparent;box-shadow:0 10px 18px -10px var(--c),inset 0 1.5px 0 rgba(255,255,255,.35)}
+.cat.full .cn,.cat.full .cc,.cat.full .cc s{color:#fff}.cat.full .cg{background:rgba(255,255,255,.3)}.cat.full .cg b{background:#fff;box-shadow:0 0 8px #fff}
+.ch.tick{animation:tk .35s cubic-bezier(.2,.9,.25,1.6)}@keyframes tk{50%{transform:scale(1.05)}}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6vw}
+.cell{position:relative}
+.clip{aspect-ratio:16/9;border-radius:8px;border:1.5px dashed rgba(17,17,20,.14);background-repeat:no-repeat;background-size:1000% 100%;transition:transform .3s cubic-bezier(.2,.9,.25,1.5),box-shadow .3s}
+.cell.on .clip{border:0;box-shadow:0 7px 14px -7px rgba(0,0,0,.4);animation:land .45s cubic-bezier(.2,.9,.25,1.6),spr 1.5s steps(10,jump-none) .45s infinite}
+@keyframes land{0%{transform:scale(1.3)}100%{transform:none}}
+@keyframes spr{from{background-position:0% 0}to{background-position:100% 0}}
+.cl{display:block;margin-top:.45vh;font-weight:800;font-stretch:106%;font-size:clamp(9.5px,.74vw,13px);line-height:1.1;color:#b3b0c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.cm{display:block;font:600 clamp(8.5px,.62vw,11px) "JetBrains Mono",monospace;color:transparent;white-space:nowrap;transition:color .3s}
+.cell.on .cl{color:#1d1b26}.cell.on .cm{color:var(--c)}
+.cell.hero .clip{transform:scale(1.05);box-shadow:0 0 0 3px #7c3aed,0 18px 30px -10px rgba(124,58,237,.7);z-index:3;position:relative}
+.mid{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#fff 0%,#f3eefe 70%,#ece4fd 100%);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(60,20,140,.45)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .35s}
+.mvl{position:absolute;left:22px;top:18px;right:22px;display:flex;align-items:baseline;gap:12px;pointer-events:none;transition:opacity .3s;opacity:0}
+.mvl b{font-weight:900;font-stretch:118%;letter-spacing:-.02em;font-size:clamp(20px,2.1vw,38px);line-height:1;color:var(--ink)}
+.mvl span{font:600 clamp(11px,.9vw,15px) "JetBrains Mono",monospace;color:#fff;background:var(--c,#7c3aed);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pip{opacity:0;position:absolute;right:16px;bottom:16px;border-radius:14px;box-shadow:0 0 0 3px #fff,0 20px 34px -14px rgba(30,10,60,.55);pointer-events:none;transition:opacity .3s}
+.pip i{position:absolute;width:14px;height:14px;border:2px solid rgba(255,255,255,.9)}
+.pip .a{left:8px;top:8px;border-right:0;border-bottom:0}.pip .b{right:8px;top:8px;border-left:0;border-bottom:0}.pip .c{left:8px;bottom:8px;border-right:0;border-top:0}.pip .d{right:8px;bottom:8px;border-left:0;border-top:0}
+.pip span{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:6px;color:#fff;font:600 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.pip span em{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:bl 1s infinite}
+.spark{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--c,#a78bfa),0 0 18px 6px color-mix(in srgb,var(--c,#a78bfa) 80%,transparent);pointer-events:none;z-index:40}
+.vfo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.vfo.on{opacity:1}
+.vfo .cr{position:absolute;width:26px;height:26px;border:2.5px solid rgba(255,255,255,.92)}
+.cr.a{left:16px;top:16px;border-right:0;border-bottom:0}.cr.b{right:16px;top:16px;border-left:0;border-bottom:0}.cr.c{left:16px;bottom:16px;border-right:0;border-top:0}.cr.d{right:16px;bottom:16px;border-left:0;border-top:0}
+.rec{position:absolute;left:26px;top:24px;display:flex;align-items:center;gap:8px;color:#fff;font:600 13px "JetBrains Mono",monospace;letter-spacing:.12em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.rec i{width:10px;height:10px;border-radius:50%;background:#ff3b3b;animation:bl 1s infinite}
+.tc{position:absolute;right:26px;top:24px;color:#fff;font:600 13px "JetBrains Mono",monospace;text-shadow:0 1px 6px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
+.shotl{position:absolute;left:26px;right:26px;top:52px;color:#fff;font-weight:900;font-stretch:112%;letter-spacing:-.015em;font-size:clamp(14px,1.3vw,23px);line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.lensl{position:absolute;right:26px;top:52px;color:#fff;font:600 13px "JetBrains Mono",monospace;text-shadow:0 1px 6px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,6,30,.42))}
+.pc{position:absolute;left:14px;right:14px;bottom:14px;border-radius:18px;background:rgba(15,14,20,.93);color:#e9e6f5;padding:14px 16px 16px;transform:translateY(120%);transition:transform .6s cubic-bezier(.2,.9,.25,1.1);backdrop-filter:blur(8px)}
+.pc.on{transform:none}
+.pc .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:600 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:#c4b5fd}
+.pc .h b{font:800 12px Archivo,sans-serif;color:#111114;background:#fff;padding:6px 12px;border-radius:999px}
+.pc pre{margin:0;font:clamp(10px,.8vw,13px)/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;max-height:23vh;overflow:hidden}
+.pc pre .cur{display:inline-block;width:7px;height:13px;background:#ec4899;vertical-align:-2px;animation:bl .7s infinite}
+.tlb{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin:0 0 10px;overflow:hidden}
+.tlb b{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#a78bfa,#7c3aed 25%,#7c3aed 75%,#a78bfa)}
+.tlb i{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;border-radius:2px}
+.hint{position:fixed;left:50%;bottom:1.4vh;transform:translateX(-50%);font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--mute);background:rgba(255,255,255,.9);border:1px solid var(--line);padding:7px 14px;border-radius:999px;transition:opacity .4s;cursor:pointer;z-index:60}
+.hint.off{opacity:0;pointer-events:none}
+</style></head><body>
+<div id="app">
+ <div class="top"><img class="lgi" src="ic/k1.webp" alt=""><div><b>MOUVEMENTS</b><span class="mono">par m_wrld_d</span></div><span class="sp"></span><span class="st"><i></i><span id="status">Chargement du plateau…</span></span></div>
+ <div class="cnt">
+  <div class="kc" id="kc1" style="--c:#7c3aed;--c2:#b794ff"><img class="kim" src="ic/low.webp" alt=""><div class="kv"><b class="odo" id="k1"></b><small>/20</small></div><span class="kl">Mouvements testés</span><i class="kb"><em id="kb1"></em></i></div>
+  <div class="kc" id="kc2" style="--c:#e11d74;--c2:#ff8cc6"><img class="kim" src="ic/tele.webp" alt=""><div class="kv"><b class="odo" id="k2"></b><small>m</small></div><span class="kl">Mètres parcourus</span><i class="kb"><em id="kb2"></em></i></div>
+  <div class="kc" id="kc3" style="--c:#4d8a0a;--c2:#a3e635"><img class="kim" src="ic/k3.webp" alt=""><div class="kv"><b class="odo" id="k3"></b><small>/20</small></div><span class="kl">Prompts prêts</span><i class="kb"><em id="kb3"></em></i></div>
+  <div class="ttl">La caméra qui bouge<br>comme <em>au cinéma</em><small>et écrit le prompt vidéo à ta place</small></div>
+ </div>
+ <main>
+  <section class="board" id="bL"></section>
+  <section class="mid" id="mid"><canvas id="cv"></canvas>
+   <div class="mvl" id="mvl"><b id="mvn"></b><span id="mvm"></span></div>
+   <div class="pip" id="pip"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><span><em></em>VISEUR</span></div>
+   <div class="vfo" id="vfo"><div class="vig"></div><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i><div class="rec"><i></i>REC</div><div class="tc" id="tc">00:00:00</div><div class="shotl" id="shotl"></div><div class="lensl" id="lensl"></div></div>
+   <div class="pc" id="pc"><div class="h"><span>PROMPT CAMÉRA VIDÉO · SEEDANCE</span><b>Copié ✓</b></div><div class="tlb" id="tlb"></div><pre id="pre"></pre></div>
+  </section>
+  <section class="board" id="bR"></section>
+ </main>
+</div>
+<div class="hint" id="hint">ESPACE pour lancer · F pour le plein écran</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const D2R=Math.PI/180,R2D=180/Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,llog=(a,b,t)=>Math.exp(lerp(Math.log(a),Math.log(b),t));
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eoe=t=>t>=1?1:1-Math.pow(2,-10*t),eob=t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const fr=(x,d=1)=>(+x.toFixed(d)).toString().replace('.',','),fe=(x,d=1)=>(+x.toFixed(d)).toString();
+/* profil de vitesse en trapèze : accélère sur a, roule, freine sur b */
+function trap(t,a,b){t=clamp(t,0,1);const v=2/(2-a-b);if(t<a)return v*t*t/(2*a);if(t>1-b)return 1-v*(1-t)*(1-t)/(2*b);return v*(t-a/2)}
+
+
+/* ---------- scène ---------- */
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog('#f6eef9',18,60);
+const SKY=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new THREE.Color()},bot:{value:new THREE.Color()}},
+ vertexShader:'varying vec3 vp;void main(){vp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vp,1.);}',
+ fragmentShader:'uniform vec3 top;uniform vec3 bot;varying vec3 vp;void main(){float h=clamp(normalize(vp).y*1.5+.12,0.,1.);gl_FragColor=vec4(mix(bot,top,h),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
+const sky=new THREE.Mesh(new THREE.SphereGeometry(110,32,16),SKY);scene.add(sky);
+function noiseTex(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const im=g.createImageData(256,256);for(let i=0;i<im.data.length;i+=4){const v=128+(Math.random()-.5)*70;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);g.filter='blur(1.2px)';g.drawImage(c,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);return t}
+const BUMP=noiseTex();
+const clay=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.82,metalness:0,bumpMap:BUMP,bumpScale:1.2},o));
+function dotsTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#f7f5fc';g.fillRect(0,0,128,128);g.fillStyle='rgba(60,50,90,.22)';g.beginPath();g.arc(64,64,7,0,7);g.fill();const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(160,160);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:dotsTex(),roughness:.95}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const pop=[];const WIN=new THREE.MeshStandardMaterial({color:'#ffb347',emissive:'#ff9f2e',emissiveIntensity:1.3,roughness:.6});
+function add(mesh,x,y,z,delay){mesh.position.set(x,y,z);mesh.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});scene.add(mesh);pop.push({o:mesh,y,delay});return mesh}
+const cap=(r,l,m)=>new THREE.Mesh(new THREE.CapsuleGeometry(r,l,8,16),m);
+
+/* le perso, bras et jambes articulés pour marcher */
+const SUIT=clay('#5b21b6'),SKIN=clay('#e9b393'),BLK=clay('#16151b',{roughness:.5}),SHIRT=clay('#f3f0fa'),GLS=new THREE.MeshStandardMaterial({color:'#0b0b10',roughness:.15,metalness:.4});
+const P=new THREE.Group(),LEGS=[],ARMS=[];
+for(const k of[-1,1]){const g=new THREE.Group();g.position.set(k*.12,.62,0);const l=cap(.1,.42,SUIT);l.position.y=-.26;g.add(l);const sh=cap(.088,.14,BLK);sh.rotation.x=Math.PI/2;sh.position.set(0,-.535,.06);g.add(sh);P.add(g);LEGS.push(g)}
+const tor=cap(.25,.3,SUIT);tor.scale.set(1.08,1,.82);tor.position.y=.92;P.add(tor);
+const sht=new THREE.Mesh(new THREE.ConeGeometry(.1,.28,3),SHIRT);sht.rotation.x=Math.PI;sht.position.set(0,1.08,.19);sht.scale.z=.35;P.add(sht);
+const tie=cap(.03,.14,clay('#ec4899'));tie.position.set(0,1.0,.215);P.add(tie);
+for(const k of[-1,1]){const g=new THREE.Group();g.position.set(k*.3,1.1,.02);const a=cap(.075,.38,SUIT);a.position.set(k*.03,-.2,0);a.rotation.z=k*.18;g.add(a);const h=new THREE.Mesh(new THREE.SphereGeometry(.078,16,12),SKIN);h.position.set(k*.07,-.48,.03);g.add(h);P.add(g);ARMS.push(g)}
+const HEAD=new THREE.Group();HEAD.position.y=1.23;P.add(HEAD);
+const nk=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,.1,16),SKIN);HEAD.add(nk);
+const hd=new THREE.Mesh(new THREE.SphereGeometry(.2,40,28),SKIN);hd.scale.set(1,1.05,.97);hd.position.y=.22;HEAD.add(hd);
+for(const k of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),SKIN);e.position.set(k*.2,.21,0);HEAD.add(e)}
+const nose=new THREE.Mesh(new THREE.SphereGeometry(.035,16,12),SKIN);nose.position.set(0,.18,.2);HEAD.add(nose);
+const cp=new THREE.Mesh(new THREE.SphereGeometry(.21,40,20,0,Math.PI*2,0,Math.PI/2),BLK);cp.position.y=.27;HEAD.add(cp);
+const br=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.022,32),BLK);br.scale.z=1.2;br.rotation.x=-.12;br.position.set(0,.28,.16);HEAD.add(br);
+for(const k of[-1,1]){const g=new THREE.Mesh(new THREE.BoxGeometry(.11,.055,.03),GLS);g.position.set(k*.068,.235,.19);g.rotation.y=k*.18;HEAD.add(g)}
+const bdg=new THREE.Mesh(new THREE.BoxGeometry(.05,.012,.02),GLS);bdg.position.set(0,.245,.205);HEAD.add(bdg);
+add(P,0,0,0,0);
+
+/* la tour violette */
+const T=new THREE.Group();
+const tb=new THREE.Mesh(new THREE.BoxGeometry(1.5,4.4,1.5),clay('#7c3aed'));tb.position.y=2.35;T.add(tb);
+const base=new THREE.Mesh(new THREE.BoxGeometry(1.7,.16,1.7),clay('#84cc16'));base.position.y=.08;T.add(base);
+const ant=cap(.03,.5,clay('#ec4899'));ant.position.y=4.85;T.add(ant);
+{const dark=clay('#1e1b4b',{roughness:.4});const wg=new THREE.BoxGeometry(.2,.24,.04);let k=0;
+ for(let r=0;r<11;r++)for(let c=0;c<4;c++)for(const f of[0,1]){const on=((r*7+c*3+f*5+k++)%5)<2;const w=new THREE.Mesh(wg,on?WIN:dark);
+  const x=-.5+c*.333,y=.75+r*.36;if(f===0){w.position.set(x,y,.76)}else{w.position.set(.76,y,-x);w.rotation.y=Math.PI/2}T.add(w)}}
+T.rotation.y=.35;add(T,-2.7,0,-4.2,.18);
+/* lampadaire et accessoires, écartés de l'axe de marche */
+const L=new THREE.Group();
+const pole=cap(.045,2.9,clay('#2b2a33'));pole.position.y=1.5;L.add(pole);
+const arm=cap(.035,.45,clay('#2b2a33'));arm.rotation.z=Math.PI/2;arm.position.set(-.22,2.95,0);L.add(arm);
+const lamp=new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),new THREE.MeshStandardMaterial({color:'#fff6d8',emissive:'#ffd38a',emissiveIntensity:2.2}));lamp.position.set(-.45,2.86,0);L.add(lamp);
+add(L,2.6,0,-2.6,.3);
+const lampL=new THREE.PointLight('#ffc477',6,7,1.6);lampL.position.set(2.15,2.7,-2.6);scene.add(lampL);
+const cube=new THREE.Mesh(new THREE.BoxGeometry(.7,.7,.7),clay('#2563eb'));cube.rotation.y=.6;add(cube,1.85,.35,1.15,.4);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.38,32,24),clay('#ec4899'));add(ball,-1.45,.38,2.4,.48);
+const cyl=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.9,32),clay('#f59e0b'));add(cyl,-2,.45,-.6,.55);
+const tor2=new THREE.Mesh(new THREE.TorusGeometry(.34,.13,16,40),clay('#84cc16'));tor2.rotation.x=Math.PI/2;add(tor2,2.15,.13,-.7,.62);
+const moon=new THREE.Mesh(new THREE.TorusGeometry(.32,.12,16,40,Math.PI*1.25),clay('#facc15'));moon.rotation.z=.4;add(moon,-1.2,.5,-1.9,.7);
+/* une petite ville tout autour, pour les révélations */
+{const cols=['#c4b5fd','#fbcfe8','#fde68a','#bae6fd','#d9f99d','#e9d5ff','#fecaca','#a5f3fc'];
+ const B=[[-8,-6,2.2,6],[-11.5,-1,2.6,4],[-9.5,3.6,2,3.2],[8,-5.5,2.4,7],[11.5,.2,2.2,4.5],[9.6,4,1.8,3],[-3.6,-10,2.6,8.5],[2.8,-11,2.4,5.5],[0,-15,3,9.5],[7,-10.5,2.2,4],[-7.4,-11,2,5],[-14,-7,3,6],[14,-6,3,5]];
+ B.forEach(([x,z,w,h],i)=>{const g=new THREE.Group();const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),clay(cols[i%cols.length]));m.position.y=h/2;g.add(m);
+  const rf=new THREE.Mesh(new THREE.BoxGeometry(w*.5,.3,w*.5),clay('#2b2a33'));rf.position.y=h+.15;g.add(rf);
+  const wg=new THREE.BoxGeometry(.28,.34,.05);for(let r=0;r<Math.floor(h/1.1);r++)for(let c=0;c<2;c++){const w2=new THREE.Mesh(wg,(r+c+i)%3?clay('#3b3456',{roughness:.4}):WIN);w2.position.set((c-.5)*w*.45,.9+r*1.05,w/2+.02);g.add(w2)}
+  g.rotation.y=Math.atan2(-x,-z);add(g,x,0,z,.75+i*.03)})}
+
+/* lumières */
+const hemi=new THREE.HemisphereLight('#ffffff','#d6cdee',.75);scene.add(hemi);
+const key=new THREE.DirectionalLight('#fff0e0',2.7);key.position.set(5,8,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40});key.shadow.bias=-.0004;key.shadow.radius=4;scene.add(key);key.target.position.set(0,0,0);scene.add(key.target);
+const rim=new THREE.DirectionalLight('#b79cff',1.6);rim.position.set(-5,4,-6);scene.add(rim);
+const cyan=new THREE.DirectionalLight('#35e0ff',0);cyan.position.set(6,3,-5);scene.add(cyan);
+const fill=new THREE.DirectionalLight('#ffc2e2',.45);fill.position.set(-6,3,5);scene.add(fill);
+const MOOD=[{top:'#c4b2ff',bot:'#fdf4fa',fog:'#f7eef8',hemi:.75,hs:'#ffffff',hg:'#d6cdee',key:2.7,kc:'#fff0e0',rim:1.6,rc:'#b79cff',cy:0,fill:.45,lamp:6,win:1.3,floor:'#ffffff',exp:1},
+ {top:'#04030c',bot:'#2c1560',fog:'#1b1038',hemi:.22,hs:'#6a5cff',hg:'#0b0820',key:.45,kc:'#8fa8ff',rim:3.2,rc:'#ff4fd8',cy:2.2,fill:.15,lamp:22,win:3.4,floor:'#4a4266',exp:1.12}];
+let moodT=0,moodK=0;const CA=new THREE.Color(),CB=new THREE.Color();
+const lc=(a,b,k)=>CA.set(a).lerp(CB.set(b),k);
+function applyMood(k){const a=MOOD[0],b=MOOD[1];SKY.uniforms.top.value.copy(lc(a.top,b.top,k));SKY.uniforms.bot.value.copy(lc(a.bot,b.bot,k));scene.fog.color.copy(lc(a.fog,b.fog,k));
+ hemi.intensity=lerp(a.hemi,b.hemi,k);hemi.color.copy(lc(a.hs,b.hs,k));hemi.groundColor.copy(lc(a.hg,b.hg,k));key.intensity=lerp(a.key,b.key,k);key.color.copy(lc(a.kc,b.kc,k));
+ rim.intensity=lerp(a.rim,b.rim,k);rim.color.copy(lc(a.rc,b.rc,k));cyan.intensity=lerp(a.cy,b.cy,k);fill.intensity=lerp(a.fill,b.fill,k);lampL.intensity=lerp(a.lamp,b.lamp,k);
+ WIN.emissiveIntensity=lerp(a.win,b.win,k);floor.material.color.copy(lc(a.floor,b.floor,k));rV.toneMappingExposure=rS.toneMappingExposure=lerp(a.exp,b.exp,k)}
+
+/* ---------- la caméra de tournage dans le plateau ---------- */
+const shot=new THREE.PerspectiveCamera(40,16/9,.03,200);shot.filmGauge=36;
+const RIG=new THREE.Group();scene.add(RIG);
+{const body=new THREE.Mesh(new THREE.BoxGeometry(.24,.2,.34),clay('#16151b',{roughness:.45}));RIG.add(body);
+ const lensM=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.2,24),clay('#7c3aed'));lensM.rotation.x=Math.PI/2;lensM.position.z=-.26;RIG.add(lensM);
+ const glass=new THREE.Mesh(new THREE.CircleGeometry(.068,24),new THREE.MeshStandardMaterial({color:'#0c0a18',roughness:.05,metalness:.6}));glass.position.z=-.361;glass.rotation.y=Math.PI;RIG.add(glass);
+ const hdl=cap(.025,.2,clay('#ec4899'));hdl.rotation.x=Math.PI/2;hdl.position.y=.15;RIG.add(hdl);
+ const recL=new THREE.Mesh(new THREE.SphereGeometry(.022,12,8),new THREE.MeshBasicMaterial({color:'#ff3b3b'}));recL.position.set(.08,.07,-.17);RIG.add(recL);}
+RIG.scale.setScalar(1.6);RIG.traverse(o=>o.layers.set(1));
+const FR=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#7c3aed',transparent:true,opacity:.95}));
+FR.geometry.setAttribute('position',new THREE.Float32BufferAttribute(new Array(16*3).fill(0),3));FR.layers.set(1);FR.frustumCulled=false;scene.add(FR);
+const FM=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:'#a78bfa',transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));
+FM.geometry.setAttribute('position',new THREE.Float32BufferAttribute(new Array(12*3).fill(0),3));FM.layers.set(1);FM.frustumCulled=false;scene.add(FM);
+const NP=96;
+const PATH=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:'#ec4899',dashSize:.16,gapSize:.1}));
+PATH.geometry.setAttribute('position',new THREE.Float32BufferAttribute(new Array(NP*3).fill(0),3));PATH.layers.set(1);PATH.frustumCulled=false;scene.add(PATH);
+const mkDot=c=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),new THREE.MeshBasicMaterial({color:c}));m.layers.set(1);scene.add(m);return m};
+const DA=mkDot('#65a30d'),DB=mkDot('#ec4899');
+/* la trace des pas quand il marche */
+const WALK=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineDashedMaterial({color:'#2563eb',dashSize:.2,gapSize:.12}));WALK.layers.set(1);WALK.frustumCulled=false;scene.add(WALK);
+
+
+/* ---------- état ---------- */
+const W=1.2;/* vitesse de marche, m/s */
+const S={m:'push',i:'tension',dur:6,amp:1.4,dir:1,fmt:'16/9',subj:'the subject'};
+const fmtN=()=>{const[a,b]=S.fmt.split('/').map(Number);return a/b};
+const fovH=(f,asp)=>2*Math.atan(18*Math.min(asp,1)/f*(asp>=1?1:1))*R2D;/* champ sur le grand côté, plein format 36 mm */
+
+/* ---------- les mouvements (chiffres : méthode testée sur Seedance 2.5) ---------- */
+const M={
+ push:{n:'Push in',en:'a slow push in on a dolly',fx:'Quelque chose se fait jour, on se penche avec sa pensée : la réaction avant la révélation.',fxen:'something dawns on the subject; we lean in with their thought',trap:'Pousser à chaque plan. Garde-le pour le moment qui compte.',
+  dur:[3,10,6],amp:{l:'Distance',u:'m',min:.6,max:2.2,def:1.4,dec:1},
+  st:e=>({az:28,d:3.0-S.amp*e,h:1.5,f:50}),
+  line:x=>`the camera dollies straight toward ${x.S} on a track, ${x.m(x.len)} in ${x.s(x.dur)} (${x.mps}), the perspective and the background parallax changing as it travels`,
+  guard:'This is a physical camera move, not a zoom: the focal length never changes.',
+  check:x=>x.v>.42?[0,`Trop rapide pour un push émotionnel (${fr(x.v,2)} m/s). Vise 0,15 à 0,4 m/s : allonge la durée ou réduis la distance.`]:x.v<.14?[1,`${fr(x.v,2)} m/s : un push presque imperceptible, ça se ressent plus que ça se voit.`]:[1,`${fr(x.v,2)} m/s : la vitesse d'un vrai push émotionnel.`]},
+ pushcu:{n:'Push jusqu’au gros plan',en:'a push in all the way to a close-up on a slider',fx:'On avance jusqu’à ce qu’il ne reste que le visage.',fxen:'we move in until only the face remains',trap:'Aller au-delà du visage. On s’arrête tant que les deux yeux sont dans le cadre.',
+  dur:[4,10,6],amp:{l:'Distance',u:'m',min:.4,max:1.1,def:1.1,dec:1},
+  st:e=>({az:22,d:2.6-S.amp*e,h:1.55,f:85}),
+  line:x=>`the camera keeps creeping forward on a slider, ${x.m(x.len)} in ${x.s(x.dur)} (${x.mps}), until only the face remains, both eyes always inside the frame`,
+  guard:'The camera stops at least 1.5 m from the face, so the features never look distorted.',
+  check:x=>x.v>.4?[0,`${fr(x.v,2)} m/s, c’est trop rapide : ça doit se sentir, pas se voir.`]:[1,`${fr(x.v,2)} m/s, arrêt à 1,5 m du visage : pas de nez déformé.`]},
+ creep:{n:'Zoom lent',en:'a slow creeping zoom in',fx:'Quelque chose se referme sur lui sans qu’il le sache.',fxen:'something is closing in on the subject without them knowing',trap:'Un zoom rapide, ou un zoom pendant qu’il marche vers nous.',
+  dur:[4,10,6],amp:{l:'Zoom jusqu’à',u:'mm',min:60,max:135,def:85,dec:0},
+  st:e=>({az:30,d:3.6,h:1.45,f:llog(35,S.amp,e)}),
+  line:x=>`the camera itself does not move; the lens zooms slowly from ${x.f0} mm to ${x.f1} mm over ${x.s(x.dur)}, the frame tightening on ${x.S} with no parallax at all`,
+  guard:'This is an optical zoom, not a dolly: the camera position never changes.',
+  check:x=>[1,`La caméra ne bouge pas d’un centimètre : seul l’objectif passe de ${x.f0} à ${x.f1} mm.`]},
+ pullout:{n:'Pull out',en:'a reveal pull out',fx:'On découvre où il est, et combien il est petit.',fxen:'we discover where the subject is, and how small they are in it',trap:'Finir sur un cadre vide : il faut une info nouvelle à la fin.',
+  dur:[5,10,8],amp:{l:'Recul',u:'m',min:4,max:12,def:9.6,dec:1},
+  st:e=>({az:-30,d:1.4+S.amp*e,h:1.6+.8*e,f:60}),
+  line:x=>`the camera pulls straight back on a long track, ${x.m(x.len)} in ${x.s(x.dur)} (${x.mps}), rising slightly, and the surroundings enter the frame layer by layer`,
+  guard:'The last frame reveals something new about the place.',
+  check:x=>x.v>1.6?[0,`${fr(x.v,2)} m/s : le recul devient une fuite. Allonge la durée.`]:[1,`${fr(x.v,2)} m/s : le lieu entre dans le cadre couche par couche.`]},
+ rise:{n:'Drone qui monte',en:'a vertical drone rise',fx:'On monte à la verticale : combien tout est petit.',fxen:'we rise straight up and feel how small everything is',trap:'Dériver sur le côté. La montée reste bien verticale.',
+  dur:[5,12,8],amp:{l:'Hauteur finale',u:'m',min:8,max:26,def:18,dec:0},
+  st:e=>({az:20,d:lerp(1.6,.55,e),h:lerp(2.2,S.amp,e),f:24,shk:.06}),
+  line:x=>`a drone rises vertically from ${x.m(x.h0)} to ${x.m(x.h1)} in ${x.s(x.dur)} (${x.mps}), the camera tilting down until it looks almost straight down on ${x.S}, who becomes tiny in their surroundings`,
+  guard:'One clean vertical rise, no sideways drift.',
+  check:x=>x.v>2.9?[0,`${fr(x.v,1)} m/s : trop vite pour une révélation (1,8 à 2,7 m/s).`]:x.v<1.6?[1,`${fr(x.v,1)} m/s : montée contemplative, très lente.`]:[1,`${fr(x.v,1)} m/s : la vitesse d’une vraie révélation au drone.`]},
+ orbit:{n:'Orbite',en:'an orbit around the subject',fx:'Tout tourne autour de lui : décision, face-à-face, moment héroïque.',fxen:'everything turns around the subject: a decision, a standoff, a heroic moment',trap:'Orbiter juste pour bouger. Il faut un vrai moment au centre.',
+  dur:[4,12,7],amp:{l:'Angle',u:'°',min:60,max:270,def:120,dec:0},dir:['Vers sa gauche','Vers sa droite'],
+  st:e=>({az:-S.dir*S.amp/2+S.dir*S.amp*e+(S.amp>200?0:0),d:3.0,h:1.5,f:35}),
+  line:x=>`the camera orbits around ${x.S} ${x.arc}, ${x.deg} degrees in ${x.s(x.dur)} (${x.dps}), at a constant ${x.m(x.d0)} and a constant height, the lens locked on the eyes, one continuous movement`,
+  guard:'A single smooth orbit at constant distance and height, never a cut.',
+  check:x=>x.w>30?[0,`${fr(x.w,0)}°/s : au-delà de 30°/s le fond bave. Allonge la durée.`]:[1,`${fr(x.w,0)}°/s : rapide sans que le fond bave (moins de 30°/s).`]},
+ heroarc:{n:'Arc en contre-plongée',en:'a low hero arc',fx:'Le voilà, plus grand que nature.',fxen:'there they are, larger than life',trap:'Monter la caméra : tout le plan vient de la hauteur au ras du sol.',
+  dur:[5,12,9],amp:{l:'Angle',u:'°',min:40,max:120,def:80,dec:0},dir:['Vers sa gauche','Vers sa droite'],
+  st:e=>({az:-S.dir*S.amp/2+S.dir*S.amp*e,d:1.8,h:.45,f:21}),
+  line:x=>`the camera, ${x.m(x.h0)} above the ground and looking up at about ${x.pitch0} degrees, arcs around ${x.S} ${x.arc}, ${x.deg} degrees in ${x.s(x.dur)} (${x.dps})`,
+  guard:'The lens stays low the whole time; the subject towers over the frame.',
+  check:x=>x.w>14?[0,`${fr(x.w,0)}°/s : trop vif, l’arc héroïque se savoure autour de 9°/s.`]:[1,`${fr(x.w,1)}°/s : le rythme d’un vrai arc héroïque (autour de 9°/s).`]},
+ arcrise:{n:'Arc qui monte',en:'an arc combined with a rise',fx:'Un moment qui devient paysage : il reste seul au monde.',fxen:'a moment turns into a landscape; the subject is left alone in the world',trap:'Monter puis tourner. Les deux axes démarrent et s’arrêtent ensemble.',
+  dur:[5,10,7],amp:{l:'Angle',u:'°',min:60,max:180,def:120,dec:0},dir:['Vers sa gauche','Vers sa droite'],
+  st:e=>({az:-S.dir*S.amp/2+S.dir*S.amp*e,d:3.2,h:1.4+3*e,f:28}),
+  line:x=>`the camera arcs around ${x.S} ${x.arc}, ${x.deg} degrees, while rising ${x.m(x.h1-x.h0)}, both in ${x.s(x.dur)} as one single gesture, the two axes starting and stopping together, the lens tilting down to stay on the eyes`,
+  guard:'One combined movement, never a rise followed by a turn.',
+  check:x=>x.w>30?[0,`${fr(x.w,0)}°/s : trop rapide, le fond bave.`]:[1,`${fr(x.w,0)}°/s et ${fr((x.h1-x.h0)/x.dur,2)} m/s de montée, ensemble.`]},
+ vertigo:{n:'Vertigo',en:'a dolly zoom (vertigo effect)',fx:'Le sol se dérobe : effroi, vertige, une révélation qui change tout.',fxen:'the ground gives way: dread, vertigo, a revelation that changes everything',trap:'L’utiliser plus d’une fois par film.',
+  dur:[3,8,5],amp:{l:'Zoom jusqu’à',u:'mm',min:50,max:135,def:90,dec:0},
+  st:e=>{const f=llog(32,S.amp,e);return{az:25,d:1.6*f/32,h:1.5,f}},
+  line:x=>`dolly zoom: the camera pulls back from ${x.m(x.d0)} to ${x.m(x.d1)} while the lens zooms from ${x.f0} mm to ${x.f1} mm in perfect sync, over ${x.s(x.dur)}`,
+  guard:'The subject keeps exactly the same size in the frame from start to end, while the background stretches and grows behind them.',
+  check:x=>{const r=x.f1/x.f0;return r<1.5?[1,`Ratio ${fr(r,1)} : effet subtil.`]:[1,`Ratio ${fr(r,1)} (${x.f0} → ${x.f1} mm) : un vertigo bien franc.`]}},
+ revvertigo:{n:'Vertigo inversé',en:'a reverse dolly zoom',fx:'La pièce s’ouvre derrière lui, le monde s’en va.',fxen:'the space opens up behind the subject, the world slips away',trap:'Laisser la taille du sujet varier : elle doit rester fixe.',
+  dur:[3,8,5],amp:{l:'Départ à',u:'mm',min:50,max:135,def:90,dec:0},
+  st:e=>{const f=llog(S.amp,32,e);return{az:-25,d:1.6*f/32,h:1.5,f}},
+  line:x=>`reverse dolly zoom: the camera moves in from ${x.m(x.d0)} to ${x.m(x.d1)} while the lens widens from ${x.f0} mm to ${x.f1} mm in perfect sync, over ${x.s(x.dur)}`,
+  guard:'The subject keeps exactly the same size in the frame while the background pulls away and opens up behind them.',
+  check:x=>[1,`${x.f0} → ${x.f1} mm, caméra et zoom synchronisés : le sujet ne change pas de taille.`]},
+ handpush:{n:'Épaule qui avance',en:'a handheld push in',fx:'Peur, secret, ce qu’on ne devrait pas voir.',fxen:'fear and secrecy, as if we should not be seeing this',trap:'Trop secouer. Une respiration, pas un séisme.',
+  dur:[3,8,5],amp:{l:'Distance',u:'m',min:.5,max:1.2,def:.9,dec:1},
+  st:e=>({az:-25,d:2.5-S.amp*e,h:1.55,f:40,shk:.55}),
+  line:x=>`a handheld camera on the operator's shoulder pushes in ${x.m(x.len)} in ${x.s(x.dur)}, with a light organic shake made mostly of small rotations, like breathing`,
+  guard:'The shake stays subtle: a breath, never an earthquake.',
+  check:x=>[1,`Tremblement en rotation, petite amplitude, sur ${fr(x.len,1)} m.`]},
+ follow:{n:'Steadicam qui suit',en:'a steadicam follow',walk:1,fx:'On entre dans son monde avec lui.',fxen:'we enter the subject’s world with them',trap:'Rester trop longtemps sur la nuque.',
+  dur:[4,9,6],amp:{l:'Distance',u:'m',min:2.5,max:5,def:3.5,dec:1},
+  st:(e,t)=>({az:166,d:S.amp,h:1.6,f:32,sz:W*(t-S.T/2),csz:W*(t-.5-S.T/2),shk:.12}),
+  line:x=>`${x.S} walks forward at a steady ${fe(W,1)} m/s, every step planted; the camera follows from behind on a steadicam at a constant ${x.m(x.d0)}, ${x.m(x.h0)} high, about half a second behind their rhythm, covering ${x.m(x.len)} in ${x.s(x.T)}`,
+  guard:'The framing stays the same from the first frame to the last.',
+  check:x=>[1,`Il marche à 1,2 m/s, la caméra suit à ${fr(x.d0,1)} m avec un demi-temps de retard.`]},
+ lead:{n:'Steadicam de face',en:'a steadicam lead',walk:1,fx:'Il vient vers nous : détermination, confrontation.',fxen:'the subject comes toward us: determination, confrontation',trap:'Il lui faut un point où regarder, hors caméra.',
+  dur:[4,9,6],amp:{l:'Distance',u:'m',min:2,max:5,def:3,dec:1},
+  st:(e,t)=>({az:14,d:S.amp,h:1.55,f:40,sz:W*(t-S.T/2),shk:.12}),
+  line:x=>`${x.S} walks toward the camera at a steady ${fe(W,1)} m/s; the camera retreats in front of them on a steadicam at the same pace, keeping a constant ${x.m(x.d0)} and the same framing for ${x.s(x.T)}, while ${x.S} looks past the lens at something off-screen`,
+  guard:'The camera keeps its distance, the subject never catches up with it.',
+  check:x=>[1,`Caméra et sujet à la même vitesse : ${fr(x.d0,1)} m gardés tout du long.`]},
+ lateral:{n:'Travelling latéral',en:'a lateral tracking shot',walk:1,fx:'On voyage à égalité, le monde défile derrière.',fxen:'we travel alongside as equals while the world slides past behind',trap:'Perdre l’espace devant lui : garde de l’air côté marche.',
+  dur:[4,9,6],amp:{l:'Distance',u:'m',min:2.5,max:5,def:3.5,dec:1},dir:['Profil gauche','Profil droit'],
+  st:(e,t)=>({az:S.dir*90,d:S.amp,h:1.5,f:50,sz:W*(t-S.T/2),csz:W*(t-S.T/2)+.5}),
+  line:x=>`${x.S} walks at a steady ${fe(W,1)} m/s, seen in profile from their ${x.sideW}; the camera tracks sideways alongside on a straight rail at exactly the same speed, ${x.m(x.d0)} away, keeping half a meter of space in front of them while the foreground and the background slide past`,
+  guard:'The camera speed matches the walk exactly: the subject stays at the same place in the frame.',
+  check:x=>[1,`Rail parallèle à 1,2 m/s, ${fr(x.d0,1)} m de côté, de l’air devant lui.`]},
+ crash:{n:'Crash zoom',en:'a crash zoom',snap:1,hold:[.5,2],fx:'Le choc, la punchline.',fxen:'the shock, the punchline',trap:'Zoomer sur une seule image : ça se lit comme une coupe.',
+  dur:[.25,.6,.3],amp:{l:'Zoom jusqu’à',u:'mm',min:85,max:200,def:150,dec:0},
+  st:e=>({az:24,d:4.6,h:1.5,f:llog(24,S.amp,e)}),
+  line:x=>`the camera stays locked off; the lens crash-zooms from ${x.f0} mm to ${x.f1} mm in ${x.s(x.dur)}, landing on the eyes`,
+  guard:'A real zoom, not a cut: the frame visibly races in.',
+  check:x=>[1,`Large tenu ${fr(x.h0s,1)} s, zoom en ${fr(x.dur,2)} s, gros plan tenu ${fr(x.h1s,1)} s.`]},
+ whip:{n:'Whip pan',en:'a whip pan',snap:1,hold:[1,2],fx:'Attention soudaine : une pensée qui saute.',fxen:'sudden attention, a thought that jumps',trap:'Atterrir sur un cadre non composé.',
+  dur:[.25,.5,.35],amp:{l:'Angle',u:'°',min:45,max:120,def:80,dec:0},dir:['Depuis sa droite','Depuis sa gauche'],
+  st:e=>({az:20,d:3,h:1.5,f:35,yaw:S.dir*S.amp*(1-e)}),
+  line:x=>`the shot opens on the empty space beside ${x.S}; the camera whip-pans ${x.deg} degrees in ${x.s(x.dur)} with heavy motion blur and lands precisely on ${x.S}`,
+  guard:'Both the opening frame and the landing frame are composed and held.',
+  check:x=>[1,`Bascule de ${fr(x.dur,2)} s entre deux cadres tenus : la jonction se fait dans le flou.`]},
+ craneup:{n:'Grue qui monte',en:'a crane up',fx:'Libération : on s’élève et on voit vers quoi il va.',fxen:'release: we rise and see where the subject is heading',trap:'Monter vers rien : il faut quelque chose à découvrir en haut.',
+  dur:[5,10,7],amp:{l:'Hauteur finale',u:'m',min:4,max:10,def:7.2,dec:1},
+  st:e=>({az:-20,d:4,h:lerp(1.2,S.amp,e),f:28}),
+  line:x=>`the camera rises on a crane arm from ${x.m(x.h0)} to ${x.m(x.h1)} in ${x.s(x.dur)} (${x.mps}), tilting down to keep ${x.S} in frame as the place opens up around them`,
+  guard:'The camera keeps the subject framed during the whole rise.',
+  check:x=>x.v>1.05?[0,`${fr(x.v,2)} m/s : un bras de grue monte entre 0,3 et 1 m/s.`]:[1,`${fr(x.v,2)} m/s : la vitesse réelle d’un bras de grue.`]},
+ cranedown:{n:'Grue qui descend',en:'a crane down',fx:'On arrive du ciel pour le rejoindre.',fxen:'we arrive from the sky to join the subject',trap:'Atterrir sur rien : la grue se pose sur lui.',
+  dur:[5,10,7],amp:{l:'Départ à',u:'m',min:5,max:14,def:10,dec:0},
+  st:e=>({az:30,d:lerp(4.6,2.1,e),h:lerp(S.amp,1.6,e),f:28}),
+  line:x=>`the camera descends on a crane from ${x.m(x.h0)} to eye level (${x.m(x.h1)}) in ${x.s(x.dur)}, moving in from ${x.m(x.d0)} to ${x.m(x.d1)}, tilting up to land on ${x.S}`,
+  guard:'The descent ends on a composed medium framing of the subject.',
+  check:x=>x.v>1.6?[0,`${fr(x.v,2)} m/s : trop rapide pour une grue.`]:[1,`${fr(x.v,2)} m/s : une vraie descente de grue.`]},
+ dive:{n:'Drone en piqué',en:'a drone dive',ease:[.12,.5],fx:'On tombe du ciel sur lui.',fxen:'we fall from the sky onto the subject',trap:'S’arrêter trop tôt : le piqué freine juste devant lui.',
+  dur:[4,8,6],amp:{l:'Départ à',u:'m',min:12,max:30,def:25,dec:0},
+  st:e=>({az:-25,d:lerp(14,3.4,e),h:lerp(S.amp,1.8,e),f:llog(24,50,e),shk:.05}),
+  line:x=>`a drone dives from ${x.m(x.h0)} high and ${x.m(x.d0)} away down to ${x.m(x.h1)} high, ${x.m(x.d1)} from ${x.S}, in ${x.s(x.dur)}, the lens going from ${x.f0} mm to ${x.f1} mm, braking hard at the end`,
+  guard:'The dive keeps accelerating and only brakes in the last part, like gravity letting go.',
+  check:x=>[1,`${fr(x.len,0)} m en ${fr(x.dur,1)} s, freinage sur la fin.`]},
+ dutch:{n:'Dutch qui avance',en:'a dutch push in',fx:'Malaise : ça déraille dans sa tête.',fxen:'unease; something is going off the rails in the subject’s head',trap:'Revenir à l’horizontale à la fin.',
+  dur:[4,9,6],amp:{l:'Inclinaison',u:'°',min:8,max:30,def:16,dec:0},
+  st:e=>({az:-28,d:3.0-1.3*e,h:1.5,f:35,roll:S.amp*e}),
+  line:x=>`the camera pushes in from ${x.m(x.d0)} to ${x.m(x.d1)} in ${x.s(x.dur)} while slowly rolling from level to a ${x.roll}-degree dutch tilt, the slant growing as it gets closer`,
+  guard:'The tilt keeps growing until the end and never comes back to level.',
+  check:x=>x.roll>25?[0,`${x.roll}° : extrême, à réserver à un vrai pétage de plombs.`]:[1,`${x.roll}° : ${x.roll<15?'subtil':'net'}, le malaise s’installe.`]}
+};
+const INT=[
+ {k:'tension',n:'Tension qui monte',c:'#7c3aed',m:['push','pushcu','creep']},
+ {k:'reveal',n:'Révéler le lieu',c:'#2563eb',m:['pullout','rise']},
+ {k:'hero',n:'Moment héroïque',c:'#f59e0b',m:['orbit','heroarc','arcrise']},
+ {k:'vertige',n:'Le sol se dérobe',c:'#ec4899',m:['vertigo','revvertigo']},
+ {k:'urgence',n:'Urgence',c:'#ef4444',m:['handpush','follow']},
+ {k:'choc',n:'Choc',c:'#111114',m:['crash','whip']},
+ {k:'arrivee',n:'Arrivée',c:'#65a30d',m:['cranedown','dive']},
+ {k:'libre',n:'Libération',c:'#0ea5e9',m:['craneup','rise']},
+ {k:'avec',n:'Aller avec lui',c:'#14b8a6',m:['follow','lead','lateral']},
+ {k:'malaise',n:'Malaise',c:'#a855f7',m:['dutch','creep']}];
+const HOLD=[.6,.9];
+const holds=()=>{const m=M[S.m];return m.walk?[0,0]:m.hold||HOLD};
+const total=()=>{const[a,b]=holds();return a+S.dur+b};
+const easeOf=()=>{const m=M[S.m];return m.ease||(m.snap?null:[.25,.25])};
+function progress(t){const m=M[S.m],[h0]=holds();if(m.walk)return clamp(t/S.dur,0,1);const u=clamp((t-h0)/S.dur,0,1);if(m.snap)return S.m==='whip'?clamp(eob(u),0,1.04):eoe(u);const[a,b]=easeOf();return trap(u,a,b)}
+function stateAt(t){const m=M[S.m];const s=m.st(progress(t),t);s.t=t;return s}
+
+/* ---------- placer la caméra ---------- */
+const TGT=new THREE.Vector3(),VV=new THREE.Vector3(),FWD=new THREE.Vector3(0,0,1),SUB=new THREE.Vector3();
+function subjDist(s){const sz=s.sz||0,cz=s.csz!==undefined?s.csz:sz,az=s.az*D2R;const cx=Math.sin(az)*s.d,czz=cz+Math.cos(az)*s.d;return Math.hypot(cx,s.h-1.4,czz-sz)}
+function ratio(s,asp){const vfov=asp>=1?2*Math.atan(18/asp/s.f):2*Math.atan(18/s.f);return 2*subjDist(s)*Math.tan(vfov/2)/1.72}
+/* les yeux sur le tiers haut du cadre */
+const aimY=(s,asp)=>clamp(1.47-ratio(s,asp)*1.72/6,.85,1.47);
+function place(cam,s,asp,noShake){
+ const sz=s.sz||0,cz=s.csz!==undefined?s.csz:sz,az=s.az*D2R;
+ cam.position.set(Math.sin(az)*s.d,s.h,cz+Math.cos(az)*s.d);
+ const ty=aimY(s,asp);
+ TGT.set(0,ty,sz);cam.up.set(0,1,0);cam.lookAt(TGT);
+ /* règle des tiers : le sujet du côté opposé à son regard (calculé avant le whip et le tremblement) */
+ cam.updateMatrixWorld();VV.copy(FWD).applyQuaternion(cam.quaternion.clone().invert());
+ const lead=-clamp(VV.x*2.2,-1,1);s.lead=lead;
+ if(s.yaw)cam.rotateY(s.yaw*D2R);
+ if(s.shk&&!noShake){const t=s.t||0,a=s.shk;cam.rotateY((Math.sin(t*1.7)*.6+Math.sin(t*3.3+.4)*.25)*a*D2R);cam.rotateX((Math.sin(t*2.3+1)*.45+Math.sin(t*4.1)*.15)*a*D2R);cam.rotateZ(Math.sin(t*1.1+2)*.3*a*D2R)}
+ if(s.roll)cam.rotateZ(-s.roll*D2R);
+ cam.fov=asp>=1?2*Math.atan(18/asp/s.f)*R2D:2*Math.atan(18/s.f)*R2D;cam.aspect=asp;
+ const fw=36*Math.min(asp,1);cam.filmOffset=-lead*fw*2*Math.tan(cam.fov*D2R/2)*asp/6;
+ cam.updateProjectionMatrix();cam.updateMatrixWorld();return s}
+
+/* ---------- textes ---------- */
+const SIZE=[[.12,'Très gros plan','an extreme close-up on the eyes'],[.3,'Gros plan','a close-up, the face filling the frame'],[.5,'Plan poitrine','a medium close-up, the frame cutting at the chest'],[.75,'Plan taille','a medium shot, the frame cutting at the waist'],[1.05,'Plan américain','a medium-wide shot, the frame cutting at mid-thigh'],[1.9,'Plan pied','a full shot, head to toe'],[3.2,'Plan large','a wide shot, the subject small in their surroundings'],[1e9,'Plan très large','an extreme wide shot, the place itself is the subject']];
+const sizeOf=(s,asp)=>{const r=ratio(s,asp);return SIZE.find(z=>r<z[0])};
+function pitchOf(s,asp){const ty=aimY(s,asp);return Math.atan2(s.h-ty,Math.max(Math.abs(s.d),.02))*R2D}
+const norm=a=>((a+540)%360)-180;
+function sideEn(az,S0){const a=norm(az),A=Math.abs(a),sd=a<0?'right':'left';return A<20?'a near-frontal view, slightly off-axis':A<65?`a three-quarter front view from ${S0}'s ${sd}`:A<115?`a profile view from ${S0}'s ${sd}`:A<160?`a three-quarter back view from ${S0}'s ${sd}`:`a view from behind ${S0}`}
+function heightEn(s,asp){const p=pitchOf(s,asp),h=fe(s.h,2);if(p>70)return `the lens ${h} m above the ground, looking almost straight down`;if(p>12)return `a high angle, the lens ${h} m above the ground looking down at about ${Math.round(p)} degrees`;if(p<-12)return `a low angle, the lens ${h} m above the ground looking up at about ${Math.round(-p)} degrees`;return `eye level, the lens ${h} m above the ground`}
+function lensLook(f,d){if(f<=18)return d<1.3?'Strong ultra-wide perspective: whatever is closest to the lens looks bigger, lines bend toward the edges.':'Ultra-wide perspective with deep, stretched space.';if(f<=28)return 'Wide perspective with deep space: the background stays readable behind the subject.';if(f<=45)return 'Natural perspective, close to the human eye.';if(f<=100)return 'Slightly compressed perspective that flatters the face; the background sits closer behind the subject.';return 'Strongly compressed perspective: the background looks big and close, stacked right behind the subject.'}
+function dof(f,d){if(f>=85||(f>=50&&d<4))return 'Shallow depth of field: the eyes in crisp focus, the background melting into soft bokeh.';if(f<=24)return 'Deep focus: foreground and background both sharp.';return 'Moderate depth of field: the subject sharp, the background slightly soft.'}
+const fovOf=(f,asp)=>Math.round((asp>=1?2*Math.atan(18/f):2*Math.atan(18*asp/f))*R2D);
+
+/* toutes les mesures du plan */
+const pcam=new THREE.PerspectiveCamera();
+function measure(){
+ const m=M[S.m],asp=fmtN(),[h0s,h1s]=holds(),T0=total();S.T=T0;
+ const A=stateAt(m.walk?0:h0s),B=stateAt(m.walk?S.dur:h0s+S.dur);
+ let len=0,prev=null;const pts=[];
+ for(let i=0;i<NP;i++){const t=m.walk?i/(NP-1)*S.dur:h0s+i/(NP-1)*S.dur;const s=stateAt(t);place(pcam,s,asp,true);const p=pcam.position.clone();pts.push(p);if(prev)len+=p.distanceTo(prev);prev=p}
+ const deg=S.m==='whip'?Math.round(S.amp):Math.round(Math.abs(B.az-A.az)),dur=S.dur;
+ const SS=S.subj.trim()||'the subject';
+ const x={S:SS,A,B,len,deg,dur,T:S.dur,h0s,h1s,pts,asp,
+  v:len/dur,w:deg/dur,f0:Math.round(A.f),f1:Math.round(B.f),d0:A.d,d1:B.d,h0:A.h,h1:B.h,roll:Math.round(B.roll||0),
+  pitch0:Math.round(-pitchOf(A,asp)),m:v=>`${fe(v,v<1?2:1)} m`,s:v=>`${fe(v,v<1?2:1)} s`,
+  arc:'',sideW:S.dir>0?'left':'right'};
+ x.mps=`${fe(x.v,2)} m/s`;x.dps=`${fe(x.w,1)} degrees per second`;
+ if(m.dir){const a0=norm(A.az),a1=norm(B.az);const s0=a0<0?'right':'left',s1=a1<0?'right':'left';x.arc=`from their ${s0} side${Math.sign(a0)!==Math.sign(a1)?` to their ${s1} side, passing in front of them`:` toward their ${a1<0?'right':'left'} side`}`}
+ x.sizeA=sizeOf(A,asp);x.sizeB=sizeOf(B,asp);
+ return x}
+
+function promptText(){
+ const m=M[S.m],x=measure(),asp=x.asp,SS=x.S;
+ const fmtTxt={'16/9':'Horizontal 16:9 frame.','9/16':'Vertical 9:16 frame.','4/3':'4:3 frame.'}[S.fmt];
+ const zoom=x.f0!==x.f1;
+ const lens=zoom?`Zoom lens on a full-frame cinema camera, going from ${x.f0} mm (${fovOf(x.f0,asp)}-degree field of view) to ${x.f1} mm (${fovOf(x.f1,asp)} degrees) during the shot.`:`${x.f0} mm lens on a full-frame cinema camera (${fovOf(x.f0,asp)}-degree field of view across the long side of the frame).`;
+ const dEnd=subjDist(x.B);
+ const third=s=>Math.abs(s.lead||0)>.3?`, ${SS} on the ${s.lead<0?'left':'right'} third of the frame`:'';
+ const t0=0,t1=x.h0s,t2=x.h0s+x.dur,t3=t2+x.h1s;const ts=v=>v.toFixed(1);const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+ const L=['OPTICS',lens,lensLook(x.f0,subjDist(x.A))+' '+dof(Math.max(x.f0,x.f1),dEnd),'','CAMERA',`${fmtTxt} Single continuous take from the first frame to the last, no cut. One camera movement only: ${m.en}.`];
+ place(pcam,x.A,asp,true);place(pcam,x.B,asp,true);
+ if(m.walk){L.push(`${ts(0)}–${ts(x.dur)} s: ${m.line(x)}.`);L.push(`The framing holds all along: ${x.sizeA[2]}, ${sideEn(x.A.az,SS)}, ${heightEn(x.A,asp)}${third(x.A)}.`)}
+ else{
+  L.push(S.m==='whip'?`${ts(t0)}–${ts(t1)} s: the camera holds on the empty space about ${x.deg} degrees to the side of ${SS}, a composed frame on its own.`:`${ts(t0)}–${ts(t1)} s: the camera holds on ${x.sizeA[2]}, ${sideEn(x.A.az,SS)}, ${heightEn(x.A,asp)}, ${fe(subjDist(x.A),1)} m from ${SS}${third(x.A)}.`);
+  const ez=easeOf();
+  L.push(`${ts(t1)}–${ts(t2)} s: ${m.line(x)}${ez?`, easing in over the first ${fe(ez[0]*x.dur,1)} s and easing out over the last ${fe(ez[1]*x.dur,1)} s`:''}.`);
+  L.push(`${ts(t2)}–${ts(t3)} s: it settles and holds on ${x.sizeB[2]}, ${pitchOf(x.B,asp)>70?`looking almost straight down on ${SS} from ${fe(x.B.h,1)} m above`:sideEn(x.B.az,SS)+third(x.B)}.`)}
+ L.push(`Feeling: ${m.fxen.replace(/the subject/g,SS)}.`);
+ if(m.guard)L.push(m.guard.replace(/the subject/g,SS));
+ if(!m.walk)L.push(`${cap1(SS)} stays alive in their performance: natural breathing, small weight shifts, a slight turn of the head.`);
+ L.push(`${cap1(SS)} never looks at the camera.`);
+ return L.join('\n')}
+
+
+/* ================= SHOW ================= */
+const mid=$('#mid');
+const R=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setClearColor(0x000000,0);R.autoClear=false;
+const rV=R,rS=R;applyMood(0);
+scene.fog=null;sky.visible=false;
+{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,128,70,128,128,128);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,256,256);
+ floor.geometry.dispose();floor.geometry=new THREE.CircleGeometry(17,96);floor.material.alphaMap=new THREE.CanvasTexture(c);floor.material.transparent=true;floor.material.map.repeat.set(46,46)}
+PATH.visible=DA.visible=DB.visible=WALK.visible=false;
+const obs=new THREE.PerspectiveCamera(32,1,.1,300);obs.layers.enable(1);
+
+/* familles de mouvements */
+const CATS=[
+ {k:'tension',n:'Tension',ic:'close',c:'#e11d74',c2:'#ff8cc6',m:['push','pushcu','creep','handpush']},
+ {k:'hero',n:'Héroïque',ic:'low',c:'#7c3aed',c2:'#b794ff',m:['orbit','heroarc','arcrise']},
+ {k:'vertige',n:'Vertige',ic:'dutch',c:'#0e7490',c2:'#5ee0f5',m:['vertigo','revvertigo','dutch']},
+ {k:'reveal',n:'Révéler',ic:'high',c:'#e07a00',c2:'#ffc34d',m:['pullout','rise','craneup','cranedown','dive']},
+ {k:'avec',n:'Avec lui',ic:'wide',c:'#4d8a0a',c2:'#a3e635',m:['follow','lead','lateral']},
+ {k:'choc',n:'Choc',ic:'tele',c:'#1d4ed8',c2:'#7aa7ff',m:['crash','whip']}];
+const SHOWAMP={pullout:5,rise:9,craneup:5,cranedown:6,dive:12};
+const LIST=[];CATS.forEach((c,ci)=>c.m.forEach((k,j)=>LIST.push({k,ci,j,c:c.c,c2:c.c2})));
+const NM=LIST.length;
+/* ordre de tournage : une famille après l'autre, en alternance */
+const ORDER=[];{const q=CATS.map(c=>c.m.slice());let any=true;while(any){any=false;q.forEach(l=>{if(l.length){const k=l.shift();ORDER.push(LIST.findIndex(x=>x.k===k));any=true}})}}
+const HERO='vertigo';
+function useMove(k){S.m=k;S.dur=M[k].dur[2];S.amp=SHOWAMP[k]??M[k].amp.def;S.dir=1;S.fmt='16/9';S.T=total()}
+function measTxt(k,x){const m=M[k];return m.walk?`${fr(W*S.dur,1)} m · ${fr(W,1)} m/s`:(x.f0!==x.f1&&x.len<.05)?`${x.f0} → ${x.f1} mm`:k==='whip'?`${x.deg}° · ${fr(S.dur,2)} s`:m.dir&&k!=='lateral'?`${x.deg}° · ${fr(S.dur,1)} s`:`${fr(x.len,1)} m · ${fr(S.dur,1)} s`}
+function poseSubject(s,tt){const m=M[S.m];
+ if(m.walk){P.position.z=s.sz;const ph=s.sz/.65*Math.PI;LEGS[0].rotation.x=Math.sin(ph)*.45;LEGS[1].rotation.x=-Math.sin(ph)*.45;ARMS[0].rotation.x=-Math.sin(ph)*.35;ARMS[1].rotation.x=Math.sin(ph)*.35;P.position.y=Math.abs(Math.cos(ph))*.035;HEAD.rotation.y=0}
+ else{P.position.z=0;P.position.y=0;LEGS.forEach(l=>l.rotation.x=0);ARMS.forEach((a,i)=>a.rotation.x=Math.sin(tt*1.1+i)*.03);HEAD.rotation.y=-clamp(norm(s.az)/40,-1,1)*.32}
+ key.position.set(5,8,4+P.position.z);key.target.position.set(0,0,P.position.z)}
+function tOf(u){const m=M[S.m];return m.walk?u*S.dur:holds()[0]+u*S.dur}
+
+/* trajets : un tube coloré par mouvement, révélé pendant qu'on le tourne */
+const MV=LIST.map(L=>{useMove(L.k);const x=measure();const pts=x.pts.map(p=>p.clone());let mesh=null,cnt=0;
+ if(x.len>.08){const curve=new THREE.CatmullRomCurve3(pts);const g=new THREE.TubeGeometry(curve,140,.045,8,false);cnt=g.index.count;g.setDrawRange(0,0);
+  mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:L.c,transparent:true,opacity:.92}))}
+ else{mesh=new THREE.Mesh(new THREE.TorusGeometry(.32,.05,10,40),new THREE.MeshBasicMaterial({color:L.c,transparent:true,opacity:.92}));mesh.position.copy(pts[0]);mesh.lookAt(0,1.4,0);mesh.scale.setScalar(.001)}
+ mesh.layers.set(1);mesh.visible=false;scene.add(mesh);
+ const bb=new THREE.Box3();pts.forEach(p=>bb.expandByPoint(p));bb.expandByPoint(new THREE.Vector3(0,1.7,x.A.sz||0));bb.expandByPoint(new THREE.Vector3(0,0,x.B.sz||0));
+ return{...L,len:x.len,mesh,cnt,bb,txt:measTxt(L.k,x),name:M[L.k].n,sprite:null}});
+const ALLBB=new THREE.Box3();MV.forEach(m=>ALLBB.union(m.bb));
+
+/* planches */
+const shown3=new Set();
+function boards(){for(const[el,from]of[[$('#bL'),0],[$('#bR'),3]]){el.innerHTML=CATS.slice(from,from+3).map((c,x)=>`<div class="cat" id="cat${from+x}" style="--c:${c.c};--c2:${c.c2}"><div class="ch"><img class="cbi" src="ic/${c.ic}.webp" alt=""><span class="cn">${c.n}</span><span class="cc"><em>0</em><s>/${c.m.length}</s></span><span class="cg"><b></b></span></div><div class="cells">${c.m.map(k=>{const v=MV.find(z=>z.k===k);return `<div class="cell" id="cl_${k}" style="--c:${c.c}"><div class="clip"></div><span class="cl">${v.name}</span><span class="cm">${v.txt}</span></div>`}).join('')}</div></div>`).join('')}}
+boards();
+
+/* mini-clips : 10 images par mouvement, rendues sur le même plateau */
+const NF=10,SW=224,SHH=126;
+function renderSprites(done){const rT=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rT.setPixelRatio(1);rT.toneMapping=THREE.ACESFilmicToneMapping;rT.outputColorSpace=THREE.SRGBColorSpace;rT.shadowMap.enabled=true;rT.shadowMap.type=THREE.PCFSoftShadowMap;rT.setSize(SW,SHH,false);
+ const tcam=new THREE.PerspectiveCamera(40,16/9,.03,200);tcam.filmGauge=36;const cv=document.createElement('canvas');cv.width=SW*NF;cv.height=SHH;const g=cv.getContext('2d');
+ let i=0;const step=()=>{if(i>=NM){rT.dispose();done();return}const v=MV[i];useMove(v.k);sky.visible=true;scene.fog=new THREE.Fog('#f7eef8',22,70);
+  for(let f=0;f<NF;f++){const t=tOf(f/(NF-1));const s=stateAt(t);poseSubject(s,t);place(tcam,s,16/9);rT.render(scene,tcam);g.drawImage(rT.domElement,f*SW,0)}
+  v.sprite=cv.toDataURL('image/jpeg',.82);sky.visible=false;scene.fog=null;
+  i++;st(`Préparation des mouvements… ${Math.round(i/NM*100)} %`);requestAnimationFrame(step)};step()}
+
+/* compteurs à rouleaux */
+const K={k1:0,k2:0,k3:0},MAXK={k1:NM,k2:1,k3:NM},DIGN={k1:2,k2:3,k3:2};
+const DIG='<span>'+Array.from({length:10},(_,d)=>`<i>${d}</i>`).join('')+'</span>';
+for(const k in DIGN)$('#'+k).innerHTML=Array.from({length:DIGN[k]},()=>`<i class="dg z">${DIG}</i>`).join('');
+const shownK={k1:-1,k2:-1,k3:-1},bumpT={};
+function setOdo(k,v){const el=$('#'+k),ds=el.querySelectorAll('.dg'),s=String(v).padStart(DIGN[k],'0');
+ let lead=true;ds.forEach((d,i)=>{d.firstChild.style.transform=`translateY(${-(+s[i])}em)`;if(s[i]!=='0'||i===ds.length-1)lead=false;d.classList.toggle('z',lead||(v===0))});
+ const n=k.slice(1);$('#kb'+n).style.width=(Math.min(1,v/MAXK[k])*100)+'%';
+ if(v>0){const c=$('#kc'+n);c.classList.add('bump');clearTimeout(bumpT[k]);bumpT[k]=setTimeout(()=>c.classList.remove('bump'),160)}}
+function counters(){for(const k in K){const v=Math.round(K[k]);if(v!==shownK[k]){shownK[k]=v;setOdo(k,v)}}}
+const TOTM=MV.reduce((a,v)=>a+v.len,0);MAXK.k2=Math.ceil(TOTM);
+
+/* séquence */
+let phase='load',TS=0,cur=-1,metBase=0,view='obs',loopT=0;
+const st=t=>$('#status').textContent=t;
+const PER=.95;/* secondes par mouvement pendant la démo */
+const OBT=new THREE.Vector3(0,2,0),OBT2=new THREE.Vector3(0,2,0);let orbA=.85,obD=16,obD2=16;
+function fitTo(bb){const c=bb.getCenter(new THREE.Vector3());c.y=clamp(c.y,1.2,6);OBT2.copy(c);const r=bb.getSize(new THREE.Vector3()).length()/2;obD2=clamp(r/Math.sin(16*D2R)*.82+2.5,8,34)}
+function placeObs(){obs.position.set(OBT.x+Math.sin(orbA)*obD,OBT.y+obD*.42,OBT.z+Math.cos(orbA)*obD);obs.lookAt(OBT)}
+function sparkTo(v){const p=RIG.position.clone().project(obs),mr=mid.getBoundingClientRect();const x0=mr.left+(p.x*.5+.5)*mr.width,y0=mr.top+(-p.y*.5+.5)*mr.height;
+ const cell=$('#cl_'+v.k),r=cell.querySelector('.clip').getBoundingClientRect(),x1=r.left+r.width/2,y1=r.top+r.height/2;
+ const s=document.createElement('div');s.className='spark';s.style.setProperty('--c',v.c);s.style.left=x0+'px';s.style.top=y0+'px';document.body.appendChild(s);
+ s.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.4)`}],{duration:300,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>{s.remove();land(v)}}
+function land(v){const cell=$('#cl_'+v.k);cell.querySelector('.clip').style.backgroundImage=`url(${v.sprite})`;cell.classList.add('on');K.k3++;
+ const cat=$('#cat'+v.ci),em=cat.querySelector('.cc em'),hd=cat.querySelector('.ch');const nn=+em.textContent+1;em.textContent=nn;cat.querySelector('.cg b').style.width=(nn/CATS[v.ci].m.length*100)+'%';hd.classList.remove('tick');void hd.offsetWidth;hd.classList.add('tick');if(nn===CATS[v.ci].m.length)cat.classList.add('full')}
+function start(){phase='intro';TS=performance.now();cur=-1;metBase=0;view='obs';K.k1=K.k2=K.k3=0;clearTimeout(loopT);
+ $('#hint').classList.add('off');$('#vfo').classList.remove('on');$('#pc').classList.remove('on');$('#pip').style.opacity=0;$('#mvl').style.opacity=0;$('#cv').style.opacity=1;sky.visible=false;
+ boards();MV.forEach(v=>{v.mesh.visible=false;if(v.cnt)v.mesh.geometry.setDrawRange(0,0);else v.mesh.scale.setScalar(.001)});
+ pop.forEach(p=>p.o.scale.setScalar(.001));OBT.set(0,1.5,0);obD=26;fitTo(MV[ORDER[0]].bb);st('La caméra teste 20 mouvements…')}
+function next(){cur++;if(cur>=NM){phase='reveal';TS=performance.now();fitTo(ALLBB);$('#mvl').style.opacity=0;$('#pip').style.opacity=0;st('20 mouvements tournés');return}
+ const v=MV[ORDER[cur]];useMove(v.k);v.mesh.visible=true;K.k1=cur+1;fitTo(v.bb);TS=performance.now();
+ $('#mvn').textContent=v.name;$('#mvm').textContent=v.txt;$('#mvl').style.setProperty('--c',v.c);$('#mvl').style.opacity=1;$('#pip').style.opacity=1}
+function final(){phase='final';st('Ton prompt vidéo est prêt');$('#cl_'+HERO).classList.add('hero');$('#cv').style.opacity=0;
+ setTimeout(()=>{view='shot';useMove(HERO);sky.visible=true;TS=performance.now();$('#cv').style.opacity=1;$('#vfo').classList.add('on');$('#mvl').style.opacity=0;$('#pip').style.opacity=0;
+  const x=measure();$('#shotl').textContent=`${M[HERO].n} · ${x.f0} → ${x.f1} mm · ${fr(S.dur,1)} s`;
+  const[a,b]=holds(),T=total();$('#tlb').innerHTML=`<b style="left:${a/T*100}%;width:${S.dur/T*100}%"></b><i id="tlp"></i>`;
+  setTimeout(()=>{$('#pc').classList.add('on');typeP()},500)},380);
+ if(AUTO)loopT=setTimeout(start,12000)}
+function typeP(){const full=promptText();const t=full.slice(full.indexOf('CAMERA')+7).split('\n').filter(Boolean).join('\n');const pre=$('#pre');let n=0;const s=()=>{n=Math.min(t.length,n+6);pre.innerHTML=t.slice(0,n).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'<span class="cur"></span>';if(n<t.length&&phase==='final')requestAnimationFrame(s)};s()}
+
+/* boucle */
+let last=performance.now();const tmpBox=new THREE.Box3();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+ const w=mid.clientWidth,h=mid.clientHeight,c=R.domElement;if(c.width!==Math.round(w*R.getPixelRatio())||c.height!==Math.round(h*R.getPixelRatio()))R.setSize(w,h,false);
+ const el=(now-TS)/1000;R.setScissorTest(false);R.setViewport(0,0,w,h);R.clear();
+ if(view==='shot'){/* le plan héros en vrai temps */
+  const T=total(),t=el%T,s=stateAt(t);poseSubject(s,t);sky.visible=true;place(shot,s,w/h);R.render(scene,shot);
+  $('#tc').textContent=`00:${String(Math.floor(t)).padStart(2,'0')}:${String(Math.floor((t%1)*24)).padStart(2,'0')}`;$('#lensl').textContent=`${Math.round(s.f)} mm`;const tp=$('#tlp');if(tp)tp.style.left=(t/T*100)+'%';
+  counters();lamp.material.emissiveIntensity=2+Math.sin(now/300)*.25;return}
+ let s=null;
+ if(phase==='intro'){for(const p of pop){const k=clamp((el-p.delay*.6)/.6,0,1);p.o.scale.setScalar(Math.max(.001,k<=0?.001:eob(k)));p.o.position.y=p.y+(1-eoe(k))*2.5}
+  useMove(MV[ORDER[0]].k);s=stateAt(0);if(el>1.4){pop.forEach(p=>{p.o.scale.setScalar(1);p.o.position.y=p.y});phase='shoot';next()}}
+ else if(phase==='shoot'){const v=MV[ORDER[cur]];const u=clamp(el/PER,0,1);const t=tOf(M[v.k].walk?u:clamp(u*1.08,0,1));s=stateAt(t);poseSubject(s,t);
+  if(v.cnt){const n=Math.floor(v.cnt*u/6)*6;v.mesh.geometry.setDrawRange(0,n)}else{v.mesh.scale.setScalar(Math.max(.001,eob(clamp(u*1.6,0,1))))}
+  K.k2=metBase+v.len*u;
+  if(u>=1){metBase+=v.len;K.k2=metBase;sparkTo(v);next()}}
+ else if(phase==='reveal'){s=stateAt(tOf(1));if(el>1.9)final()}
+ else{useMove(MV[ORDER[0]].k);s=stateAt(0);poseSubject(s,0)}
+ /* plateau vu de loin */
+ OBT.lerp(OBT2,.05);obD=lerp(obD,obD2,.045);orbA+=dt*(phase==='shoot'?.09:.05);placeObs();obs.aspect=w/h;obs.updateProjectionMatrix();
+ if(s){place(shot,s,16/9);RIG.position.copy(shot.position);RIG.quaternion.copy(shot.quaternion);RIG.scale.setScalar(1.6*clamp(obD/14,1,2.2));shot.updateMatrixWorld();frustum(shot,clamp(shot.position.distanceTo(TGT)*1.02,.6,5.5))}
+ RIG.visible=FR.visible=FM.visible=phase!=='load';
+ sky.visible=false;R.render(scene,obs);
+ /* le viseur en incrustation */
+ if(phase==='shoot'&&s){const pw=Math.round(w*.34),ph=Math.round(pw*9/16),pip=$('#pip');pip.style.width=pw+'px';pip.style.height=ph+'px';
+  R.setScissorTest(true);R.setViewport(w-pw-16,16,pw,ph);R.setScissor(w-pw-16,16,pw,ph);R.clearDepth();sky.visible=true;place(shot,s,16/9);R.render(scene,shot);sky.visible=false;R.setScissorTest(false)}
+ counters();lamp.material.emissiveIntensity=2+Math.sin(now/300)*.25}
+/* cône de visée */
+const C4=[[-1,-1],[1,-1],[1,1],[-1,1]],tmp=new THREE.Vector3();
+function frustum(cam,len){const o=cam.position,pos=FR.geometry.attributes.position.array,fm=FM.geometry.attributes.position.array;const cs=C4.map(([x,y])=>{tmp.set(x,y,.5).unproject(cam).sub(o).normalize().multiplyScalar(len).add(o);return tmp.clone()});
+ let k=0;for(let i=0;i<4;i++){pos.set([o.x,o.y,o.z,cs[i].x,cs[i].y,cs[i].z],k);k+=6}for(let i=0;i<4;i++){const a=cs[i],b=cs[(i+1)%4];pos.set([a.x,a.y,a.z,b.x,b.y,b.z],k);k+=6}
+ FR.geometry.attributes.position.needsUpdate=true;let m=0;for(let i=0;i<4;i++){const a=cs[i],b=cs[(i+1)%4];fm.set([o.x,o.y,o.z,a.x,a.y,a.z,b.x,b.y,b.z],m);m+=9}FM.geometry.attributes.position.needsUpdate=true}
+
+const go=()=>{if(phase==='load')return;start()};
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();go()}if(e.key==='f'||e.key==='F'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}});
+$('#hint').onclick=go;
+const AUTO=location.hash==='#auto';
+fitTo(ALLBB);OBT.copy(OBT2);obD=obD2;placeObs();
+renderSprites(()=>{phase='idle';MV.forEach(v=>{v.mesh.visible=true;if(v.cnt)v.mesh.geometry.setDrawRange(0,v.cnt);else v.mesh.scale.setScalar(1)});st('Prêt · appuie sur Espace');if(AUTO)setTimeout(start,800)});
+requestAnimationFrame(frame);
+}
+</script>
+</body></html>
