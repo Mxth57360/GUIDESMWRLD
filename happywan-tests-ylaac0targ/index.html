@@ -384,6 +384,38 @@ h1 .mg{background:linear-gradient(105deg,#4C1D95 0 18%,#7C3AED 32%,#EC4899 46%,#
 .lim b{display:block;font:900 30px Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:-.03em;color:var(--k)}
 .lim span{font-size:14px;color:var(--mute)}
 @media(max-width:860px){.lim{grid-template-columns:1fr}}
+/* v2 : icônes pâte à modeler */
+.stp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.hws{position:relative;padding:20px 20px 22px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(40,10,90,.35);transition:transform .25s ease}
+.hws:hover{transform:translateY(-3px)}
+.hws img{display:block;width:84px;height:84px;object-fit:contain;margin:-4px 0 10px -6px;filter:drop-shadow(0 12px 14px rgba(40,10,90,.16))}
+.hws .n{position:absolute;top:18px;right:20px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--k)}
+.hws b{display:block;font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.hws p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.hws p b{display:inline;font-size:inherit;color:var(--ink);margin:0}
+.lim div{display:flex;align-items:center;gap:14px}
+.lim img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 10px 12px rgba(40,10,90,.15))}
+.lim p{margin:0}
+.specs .sp{position:relative;overflow:visible}
+.specs .spi{position:absolute;top:-26px;right:-6px;width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(40,10,90,.18));transform:rotate(6deg)}
+.tidx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 10px}
+.tidx a{display:block;color:inherit;text-decoration:none;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(40,10,90,.35);transition:transform .25s ease}
+.tidx a:hover{transform:translateY(-4px)}
+.tidx .im{position:relative}
+.tidx .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:21px 21px 0 0}
+.tidx .ic{position:absolute;right:6px;bottom:-30px;width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(20,5,40,.28))}
+.tidx .tx{padding:14px 16px 18px}
+.tidx .tx span{display:block;max-width:62%;font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--k);margin-bottom:6px}
+.tidx .tx b{display:block;font-size:16px;line-height:1.3;max-width:80%}
+.thd{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.thd img{width:92px;height:92px;object-fit:contain;flex:none;filter:drop-shadow(0 12px 14px rgba(40,10,90,.18))}
+.thd h3{margin:2px 0 0}
+.pr2 pre{max-height:300px;transition:max-height .3s ease}
+.pr2 pre.open{max-height:none}
+.more{margin-top:10px;font:600 13px "JetBrains Mono",monospace;letter-spacing:.06em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--tc);cursor:pointer}
+.more:hover{background:color-mix(in srgb,var(--tc) 10%,transparent)}
+@media(max-width:960px){.stp3{grid-template-columns:repeat(2,minmax(0,1fr))}.tidx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stp3{grid-template-columns:1fr}.thd img{width:70px;height:70px}.specs .spi{width:50px;height:50px;top:-22px;right:-4px}}
 
 </style></head><body>
 <div class="w">
@@ -416,7 +448,7 @@ h1 .mg{background:linear-gradient(105deg,#4C1D95 0 18%,#7C3AED 32%,#EC4899 46%,#
  <div class="logos"><img src="media/logo/happywan.png" alt="HappyWan"><img src="media/logo/higgsfield.png" alt="Higgsfield" style="height:34px"></div>
 </div><div class="ill pop" style="--c1:#e9d5ff;--c2:#c4b5fd"><img src="media/perso/p7_loupe.webp" alt=""></div></div>
 <div class="r">
- <div class="specs"><div class="card sp"><div class="big">45 s</div><p>par génération, d’une seule traite. Mes tests 1, 2 et 3 font 45 s chacun.</p></div><div class="card sp"><div class="big">50</div><p>images de référence maximum, plus 10 vidéos et 10 sons.</p></div><div class="card sp"><div class="big">1080p</div><p>en sortie, de 480p à 1080p, dans tous les formats du 21:9 au 9:16.</p></div></div>
+ <div class="specs"><div class="card sp"><img class="spi" src="media/ic/s_time.webp" alt=""><div class="big">45 s</div><p>par génération, d’une seule traite. Mes tests 1, 2 et 3 font 45 s chacun.</p></div><div class="card sp"><img class="spi" src="media/ic/s_refs.webp" alt=""><div class="big">50</div><p>images de référence maximum, plus 10 vidéos et 10 sons.</p></div><div class="card sp"><img class="spi" src="media/ic/l_img.webp" alt=""><div class="big">1080p</div><p>en sortie, de 480p à 1080p, dans tous les formats du 21:9 au 9:16.</p></div></div>
 </div></section>
 
 <section id="reglages" style="--k:#EC4899"><div class="shd"><div class="r">
@@ -425,15 +457,8 @@ h1 .mg{background:linear-gradient(105deg,#4C1D95 0 18%,#7C3AED 32%,#EC4899 46%,#
  <p>Les réglages ci-dessous sont ceux de la fiche du modèle sur Higgsfield au 8 décembre 2026.</p>
 </div><div class="ill pop" style="--c1:#fbcfe8;--c2:#f472b6"><img src="media/perso/p3_laptop.webp" alt=""></div></div>
 <div class="r">
- <ol class="stp2">
-  <li><div>Va sur <b>Higgsfield</b>, ouvre la création vidéo et choisis le modèle <b>HappyWan</b>.</div></li>
-  <li><div>Garde le mode <b>Generate</b> pour créer une vidéo. <b>Edit</b> modifie une vidéo existante, <b>Extend</b> la prolonge.</div></li>
-  <li><div>Règle la <b>durée</b> (de 2 à 45 s), la <b>résolution</b> (480p, 720p ou 1080p) et le <b>format</b> (21:9, 16:9, 4:3, 1:1, 3:4 ou 9:16). Le son est activé par défaut.</div></li>
-  <li><div><b>Importe toutes tes références</b> : tes planches de personnages, ton décor, une vidéo de mouvement, une musique.</div></li>
-  <li><div><b>Colle ton prompt</b> en citant chaque référence par son numéro, dans l’ordre où tu les as importées.</div></li>
-  <li><div>Clique sur <b>Générer</b>. Ensuite, tu peux <b>modifier</b> ta vidéo ou <b>l’étendre</b> avec les modes Edit et Extend.</div></li>
- </ol>
- <div class="lim"><div><b>50</b><span>images de référence</span></div><div><b>10</b><span>vidéos, 45 s au total</span></div><div><b>10</b><span>sons, de 2 à 45 s chacun</span></div></div>
+ <div class="stp3"><div class="hws"><span class="n">01</span><img src="media/ic/s_click.webp" alt=""><b>Choisis HappyWan</b><p>Va sur <b>Higgsfield</b>, ouvre la création vidéo et sélectionne le modèle <b>HappyWan</b>.</p></div><div class="hws"><span class="n">02</span><img src="media/ic/s_modes.webp" alt=""><b>Reste sur Generate</b><p><b>Generate</b> crée une vidéo. <b>Edit</b> modifie une vidéo existante, <b>Extend</b> la prolonge.</p></div><div class="hws"><span class="n">03</span><img src="media/ic/s_time.webp" alt=""><b>Règle la vidéo</b><p>Durée de <b>2 à 45 s</b>, résolution <b>480p à 1080p</b>, format du 21:9 au 9:16. Le son est activé par défaut.</p></div><div class="hws"><span class="n">04</span><img src="media/ic/s_refs.webp" alt=""><b>Importe tes références</b><p>Tes planches de persos, ton décor, une vidéo de mouvement, une musique : tout ce qui doit rester fidèle.</p></div><div class="hws"><span class="n">05</span><img src="media/ic/s_prompt.webp" alt=""><b>Colle ton prompt</b><p>Cite chaque référence par son numéro, dans l’ordre où tu les as importées. Mes 4 prompts sont plus bas.</p></div><div class="hws"><span class="n">06</span><img src="media/ic/s_gen.webp" alt=""><b>Génère, puis retouche</b><p>Clique sur <b>Générer</b>. Ensuite, <b>Edit</b> pour modifier ta sortie, <b>Extend</b> pour la rallonger.</p></div></div>
+ <div class="lim"><div><img src="media/ic/l_img.webp" alt=""><p><b>50</b><span>images de référence</span></p></div><div><img src="media/ic/l_vid.webp" alt=""><p><b>10</b><span>vidéos, 45 s au total</span></p></div><div><img src="media/ic/l_son.webp" alt=""><p><b>10</b><span>sons, de 2 à 45 s chacun</span></p></div></div>
  <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>Le piège :</b> une première image (start frame) ne se combine pas avec des références. Soit tu pars d’une image, soit tu donnes tes références. La dernière image (end frame) peut s’utiliser seule.</div></div>
 </div></section>
 <div class="cta">
@@ -462,9 +487,10 @@ h1 .mg{background:linear-gradient(105deg,#4C1D95 0 18%,#7C3AED 32%,#EC4899 46%,#
  <div class="mono sk2" style="--k:#DC2626"><i></i>03 · Mes 4 tests</div>
  <h2 class="serif">Mes 4 tests, prompts exacts<span class="blk">Copie, change le sujet, garde la structure</span></h2>
  <p>Les quatre vidéos sortent chacune d’<b>une seule génération HappyWan</b>, sans retouche. Les prompts sont ceux que j’ai lancés, mot pour mot.</p>
- <div class="tst" style="--k:#DC2626">
- <span class="tnum">TEST 1</span>
- <h3>Le justicier, le démon et le sorcier</h3>
+ <div class="tidx"><a href="#t1" style="--k:#DC2626"><div class="im"><img class="ph" src="media/t1_poster.jpg" alt="" loading="lazy"><img class="ic" src="media/ic/t_boom.webp" alt=""></div><div class="tx"><span>TEST 1 · 45 S</span><b>Le justicier, le démon et le sorcier</b></div></a><a href="#t2" style="--k:#B91C1C"><div class="im"><img class="ph" src="media/t2_poster.jpg" alt="" loading="lazy"><img class="ic" src="media/ic/t_ginger.webp" alt=""></div><div class="tx"><span>TEST 2 · 45 S</span><b>Les titans de Noël à New York</b></div></a><a href="#t3" style="--k:#7C3AED"><div class="im"><img class="ph" src="media/t3_poster.jpg" alt="" loading="lazy"><img class="ic" src="media/ic/t_cow.webp" alt=""></div><div class="tx"><span>TEST 3 · 45 S</span><b>Le reporter et la vache sur Paris</b></div></a><a href="#t4" style="--k:#DB2777"><div class="im"><img class="ph" src="media/t4_poster.jpg" alt="" loading="lazy"><img class="ic" src="media/ic/t_boa.webp" alt=""></div><div class="tx"><span>TEST 4 · 22 S</span><b>Le duel du royal rumble</b></div></a></div>
+ <div class="tst" id="t1" style="--k:#DC2626">
+ <div class="thd"><img src="media/ic/t_boom.webp" alt=""><div><span class="tnum">TEST 1</span>
+ <h3>Le justicier, le démon et le sorcier</h3></div></div>
  <p class="what">Animation peinte à la main, 20 plans en 45 secondes : une voiture qui explose, une embuscade, un revolver coupé en deux, puis un sorcier qui plante les deux héros dans le bitume.</p>
  <figure class="card v16 v16"><video class="auto" src="media/t1.mp4" poster="media/t1_poster.jpg" muted loop playsinline controls preload="metadata"></video><figcaption><b>Généré avec HappyWan sur Higgsfield.</b> Une seule génération, son compris. Active le son pour l’entendre.</figcaption></figure>
  <div class="set2"><span>Durée <b>45 s</b></span><span>Format <b>16:9</b></span><span>&lt;&lt;&lt;image_1&gt;&gt;&gt; <b>planche du justicier</b></span><span>&lt;&lt;&lt;image_2&gt;&gt;&gt; <b>planche du démon</b></span><span>&lt;&lt;&lt;image_3&gt;&gt;&gt; <b>planche du sorcier</b></span></div>
@@ -560,9 +586,9 @@ Diegetic sound only, no music, no subtitles. Only the written lines are spoken, 
 POSITIVE CONSTRAINTS
 All characters match their sheets in every shot. Sharp painted clarity, no flickering, no morphing.</pre></div>
  <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>À retenir :</b> 20 plans, et chacun a son horodatage, son angle de champ en degrés et son action. Le sorcier n’apparaît qu’à partir de 0:24 parce que le prompt le dit.</div></div>
-</div><div class="tst" style="--k:#B91C1C">
- <span class="tnum">TEST 2</span>
- <h3>Les titans de Noël à New York</h3>
+</div><div class="tst" id="t2" style="--k:#B91C1C">
+ <div class="thd"><img src="media/ic/t_ginger.webp" alt=""><div><span class="tnum">TEST 2</span>
+ <h3>Les titans de Noël à New York</h3></div></div>
  <p class="what">Found footage : un bonhomme en pain d’épices géant contre un casse-noisette géant, filmés par 9 téléphones différents dans Manhattan, de nuit sous la neige.</p>
  <figure class="card v16 v43"><video class="auto" src="media/t2.mp4" poster="media/t2_poster.jpg" muted loop playsinline controls preload="metadata"></video><figcaption><b>Généré avec HappyWan sur Higgsfield.</b> Une seule génération, son compris. Active le son pour l’entendre.</figcaption></figure>
  <div class="set2"><span>Durée <b>45 s</b></span><span>Format <b>4:3</b></span><span>&lt;&lt;&lt;image_1&gt;&gt;&gt; <b>le bonhomme en pain d’épices</b></span><span>&lt;&lt;&lt;image_2&gt;&gt;&gt; <b>planche du casse-noisette</b></span></div>
@@ -622,9 +648,9 @@ AUDIO — the track contains exactly this and only this: real human screams, cry
 
 LOCKS: nine shots, nine different eyewitness phones, hard cuts only. Every shot is handheld and moving. The titans always overflow the frame, never centred. Civilians fill the foreground of every shot, every face showing real terror, every person running away with the titans behind them; nobody looks into the lens. Both titans stay whole until 0:37; &lt;&lt;&lt;image_1&gt;&gt;&gt; loses its left arm at 0:37, &lt;&lt;&lt;image_2&gt;&gt;&gt; loses its hat and splits its face at 0:42. The titans&#x27; faces never change expression. Damage persists to the last frame. New York City at night before Christmas, snowing, lit only by the city.</pre></div>
  <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>À retenir :</b> les dégâts sont datés et restent jusqu’à la fin (le bras arraché à 0:37, le chapeau à 0:42), et la foule fuit toujours dos aux titans. C’est ce qui rend le chaos lisible.</div></div>
-</div><div class="tst" style="--k:#7C3AED">
- <span class="tnum">TEST 3</span>
- <h3>Le reporter et la vache sur Paris</h3>
+</div><div class="tst" id="t3" style="--k:#7C3AED">
+ <div class="thd"><img src="media/ic/t_cow.webp" alt=""><div><span class="tnum">TEST 3</span>
+ <h3>Le reporter et la vache sur Paris</h3></div></div>
  <p class="what">Un seul plan-séquence de 45 secondes, sans coupe : un direct télé à Paris qui part en pluie de pop-corn, une vache géante qui tombe sur un immeuble, puis une soucoupe volante.</p>
  <figure class="card v16 v16"><video class="auto" src="media/t3.mp4" poster="media/t3_poster.jpg" muted loop playsinline controls preload="metadata"></video><figcaption><b>Généré avec HappyWan sur Higgsfield.</b> Une seule génération, son compris. Active le son pour l’entendre.</figcaption></figure>
  <div class="set2"><span>Durée <b>45 s</b></span><span>Format <b>16:9</b></span><span>Plan-séquence <b>sans coupe</b></span><span>&lt;&lt;&lt;image_1&gt;&gt;&gt; <b>le reporter</b></span></div>
@@ -671,9 +697,9 @@ The camera&#x27;s own microphone: city traffic; soft patter of popcorn on roofs 
 POSITIVE CONSTRAINTS
 He speaks only the written English lines, each once, with the acting written next to each line; his mouth moves with every word and stays closed between lines. He is the only person who looks into the lens; everyone else stays inside their action, never looks at the camera and says no understandable words. Everyone except him moves away from the chaos. One reporter, one microphone, one giant cow, one saucer, one magnet. Injuries show only as dust and torn clothes, never blood. No subtitles, no on-screen text.</pre></div>
  <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>À retenir :</b> chaque réplique a son minutage au dixième de seconde et son jeu d’acteur écrit à côté. C’est le seul perso qui regarde l’objectif, parce qu’il est reporter.</div></div>
-</div><div class="tst" style="--k:#DB2777">
- <span class="tnum">TEST 4</span>
- <h3>Le duel du royal rumble</h3>
+</div><div class="tst" id="t4" style="--k:#DB2777">
+ <div class="thd"><img src="media/ic/t_boa.webp" alt=""><div><span class="tnum">TEST 4</span>
+ <h3>Le duel du royal rumble</h3></div></div>
  <p class="what">Un showman au boa de plumes contre une brute en armure, dans un désert à l’heure bleue. 10 plans en 22 secondes, avec une fin absurde.</p>
  <figure class="card v16 v16"><video class="auto" src="media/t4.mp4" poster="media/t4_poster.jpg" muted loop playsinline controls preload="metadata"></video><figcaption><b>Généré avec HappyWan sur Higgsfield.</b> Une seule génération, son compris. Active le son pour l’entendre.</figcaption></figure>
  <div class="set2"><span>Durée <b>22 s</b></span><span>Format <b>16:9</b></span><span>&lt;&lt;&lt;image_1&gt;&gt;&gt; <b>planche du showman</b></span><span>&lt;&lt;&lt;image_2&gt;&gt;&gt; <b>planche de la brute</b></span><span>&lt;&lt;&lt;image_3&gt;&gt;&gt; <b>le décor</b></span></div>
@@ -790,6 +816,7 @@ $$(".pop").forEach(x=>pops.observe(x));
 {
 const box=document.getElementById("chk"),done=document.getElementById("done");
 if(box){const cs=[...box.querySelectorAll("input")];const up=()=>{const n=cs.filter(c=>c.checked).length;done.textContent=n===cs.length?"Tout est coché. Lance ta génération et tague-moi !":n?n+" / "+cs.length:""};cs.forEach(c=>c.addEventListener("change",up))}
+document.querySelectorAll(".pr2 pre").forEach(pre=>{const b=document.createElement("button");b.className="more";b.type="button";b.textContent="Afficher tout le prompt";b.addEventListener("click",()=>{const o=pre.classList.toggle("open");b.textContent=o?"Réduire":"Afficher tout le prompt";if(!o)pre.scrollTop=0});pre.after(b)});
 }
 </script>
 </body></html>
