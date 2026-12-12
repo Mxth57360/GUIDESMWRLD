@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var k="mwrld_lang",q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+try{if(q==="fr"||q==="en")localStorage.setItem(k,q);else q=localStorage.getItem(k)}catch(e){}
+if(q!=="fr"&&q!=="en"){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"fr").toLowerCase();q=n.slice(0,2)==="fr"?"fr":"en"}
+if(q==="en")location.replace("en/"+location.hash)})();</script>
+<link rel="alternate" hreflang="fr" href="https://mxth57360.github.io/GUIDESMWRLD/contenu-auto-k1hnesnh14/"><link rel="alternate" hreflang="en" href="https://mxth57360.github.io/GUIDESMWRLD/contenu-auto-k1hnesnh14/en/"><link rel="alternate" hreflang="x-default" href="https://mxth57360.github.io/GUIDESMWRLD/contenu-auto-k1hnesnh14/">
 <title>Contenu en auto · Higgsfield × Claude</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -327,6 +332,14 @@ code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var
 .calc .nb{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
 @media(max-width:760px){.demos{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.kb{grid-template-columns:minmax(0,1fr)}}
 
+
+/* sélecteur de langue */
+.lng{display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card);flex:none;box-shadow:0 10px 24px -18px var(--sh)}
+.lng svg{width:16px;height:16px;margin:0 4px 0 8px;color:var(--mute);flex:none}
+.lng a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:38px;padding:0 12px;border-radius:999px;text-decoration:none;font:700 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--mute);transition:color .2s,background .2s}
+.lng a[aria-current=true]{background:var(--v);color:#fff}
+.lng a:not([aria-current=true]):hover{color:var(--v)}
+@media(max-width:600px){.top .pill{display:none}}
 </style>
 <style>
 .pr2{margin-top:14px;padding:16px 18px}
@@ -367,7 +380,7 @@ code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var
 @media(max-width:600px){.calc2 .res{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div class="w">
-<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+<div class="top"><img src="media/avatar.jpg" alt="m_wrld_d"><div><b>m_wrld_d</b><span class="mono">AI Filmmaker</span></div><span class="sp"></span><nav class="lng" aria-label="Langue · Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><a href="./?lang=fr" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="en/?lang=en" hreflang="en" lang="en">EN</a></nav><span class="pill"><i></i>Guide · nov. 2026</span></div>
 <header class="hero">
  <div class="htxt">
   <div class="mono kick">Guide complet · Higgsfield × Claude</div>
@@ -400,7 +413,7 @@ code.in{font:600 13.5px "JetBrains Mono",monospace;color:var(--v);background:var
  <h2 class="serif">Brancher Claude à Higgsfield<span class="blk">Une fois, et c'est fait pour toujours</span></h2>
  <p>Ça passe par le <b>connecteur MCP</b> de Higgsfield : pas de code, pas de clé API. Il te faut un abonnement Higgsfield payant actif et un compte Claude.</p>
  <div class="card cpy"><code id="mcpurl">https://mcp.higgsfield.ai/mcp</code><button class="btn vi" data-copy="mcpurl">Copier l'adresse</button></div>
- <div class="card" style="padding:18px;margin-top:14px"><ol class="stp"><li><b>Ouvre les connecteurs de Claude</b><br>Sur claude.ai ou dans l'app Claude : Paramètres, puis Connecteurs.</li><li><b>Ajoute un connecteur personnalisé</b><br>Clique sur « Ajouter un connecteur personnalisé », nomme-le <b>Higgsfield</b> et colle l'adresse ci-dessous.</li><li><b>Connecte ton compte Higgsfield</b><br>Clique sur Connecter : une fenêtre Higgsfield s'ouvre. Connecte-toi et autorise. Si tu es déjà connecté sur higgsfield.ai, c'est automatique.</li><li><b>Fais un test</b><br>Ouvre une nouvelle conversation et demande : « Quel est mon solde de crédits Higgsfield ? ». Si Claude te répond avec ton solde, c'est branché.</li></ol></div>
+ <div class="card" style="padding:18px;margin-top:14px"><ol class="stp"><li><b>Ouvre les connecteurs de Claude</b><br>Sur claude.ai ou dans l'app Claude : Paramètres, puis Connecteurs.</li><li><b>Ajoute un connecteur personnalisé</b><br>Clique sur « Ajouter un connecteur personnalisé », nomme-le <b>Higgsfield</b> et colle l'adresse ci-dessus.</li><li><b>Connecte ton compte Higgsfield</b><br>Clique sur Connecter : une fenêtre Higgsfield s'ouvre. Connecte-toi et autorise. Si tu es déjà connecté sur higgsfield.ai, c'est automatique.</li><li><b>Fais un test</b><br>Ouvre une nouvelle conversation et demande : « Quel est mon solde de crédits Higgsfield ? ». Si Claude te répond avec ton solde, c'est branché.</li></ol></div>
  <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>Chaque génération lancée par Claude utilise tes crédits Higgsfield : les générations illimitées ou gratuites ne s'appliquent pas via le connecteur. Si Claude n'utilise pas Higgsfield, ouvre une nouvelle conversation et cite Higgsfield dans ta demande.</div></div>
 </div><div class="ill pop" style="--c1:#bae6fd;--c2:#a78bfa"><img src="media/perso/17_branche_mcp.webp" alt=""></div></div></section>
 <section id="concept"><div class="r">
@@ -598,5 +611,13 @@ function calc(){
 ["#k-nb","#k-dur","#k-img"].forEach(s=>$(s).addEventListener("input",calc));
 $$("#k-res button").forEach(b=>b.addEventListener("click",()=>{rate=+b.dataset.r;$$("#k-res button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));calc()}));calc();
 }
+</script>
+<script>
+document.querySelectorAll(".lng a").forEach(function(a){a.addEventListener("click",function(e){
+ if(a.getAttribute("aria-current")==="true"){e.preventDefault();return}
+ try{localStorage.setItem("mwrld_lang",a.getAttribute("hreflang"))}catch(_){}
+ var id="";document.querySelectorAll("section[id]").forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.35)id=s.id});
+ if(id){e.preventDefault();location.href=a.getAttribute("href")+"#"+id}
+})});
 </script>
 </body></html>
